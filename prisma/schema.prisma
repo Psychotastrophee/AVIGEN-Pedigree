@@ -1,0 +1,261 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+enum Sex {
+  MALE
+  FEMALE
+  UNKNOWN
+}
+enum Visibility {
+  PRIVATE
+  PUBLIC
+}
+enum VerificationStatus {
+  DRAFT
+  PENDING
+  VERIFIED
+  REJECTED
+}
+enum InheritanceType {
+  AUTOSOMAL_RECESSIVE
+  Z_LINKED_RECESSIVE
+}
+enum ClutchStatus {
+  PLANNED
+  LAID
+  HATCHED
+  CLOSED
+}
+
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  passwordHash String
+  role Role @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions Session[]
+  birds Bird[]
+  collections Collection[]
+  breedingPairs BreedingPair[]
+  simulations Simulation[]
+  auditLogs AuditLog[] @relation("AuditActor")
+}
+
+model Session {
+  id String @id @default(cuid())
+  tokenHash String @unique
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Species {
+  id String @id @default(cuid())
+  name String @unique
+  scientificName String
+  birds Bird[]
+  breeds Breed[]
+  geneticRules GeneticRule[]
+}
+model Breed {
+  id String @id @default(cuid())
+  speciesId String
+  species Species @relation(fields: [speciesId], references: [id], onDelete: Cascade)
+  name String
+  @@unique([speciesId, name])
+}
+model Bird {
+  id String @id @default(cuid())
+  name String
+  ringNumber String
+  ringAuthority String?
+  sex Sex @default(UNKNOWN)
+  color String?
+  pattern String?
+  breed String?
+  bloodline String?
+  country String?
+  region String?
+  loft String?
+  hatchDate DateTime?
+  birthYear Int?
+  notes String?
+  fatherId String?
+  motherId String?
+  father Bird? @relation("Father", fields:[fatherId], references:[id], onDelete:SetNull)
+  mother Bird? @relation("Mother", fields:[motherId], references:[id], onDelete:SetNull)
+  fatherOf Bird[] @relation("Father")
+  motherOf Bird[] @relation("Mother")
+  speciesId String
+  species Species @relation(fields:[speciesId],references:[id])
+  ownerId String?
+  owner User? @relation(fields:[ownerId],references:[id],onDelete:SetNull)
+  visibility Visibility @default(PRIVATE)
+  verificationStatus VerificationStatus @default(DRAFT)
+  reviewNote String?
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  aliases BirdAlias[]
+  images BirdImage[]
+  sources PedigreeSource[]
+  raceResults RaceResult[]
+  genotypes BirdGenotype[]
+  collectionBirds CollectionBird[]
+  sirePairs BreedingPair[] @relation("PairSire")
+  damPairs BreedingPair[] @relation("PairDam")
+  offspringRecords Offspring[]
+  @@index([name])
+  @@index([ringNumber])
+  @@index([speciesId,verificationStatus,visibility])
+  @@index([fatherId])
+  @@index([motherId])
+  @@index([ownerId])
+}
+model BirdAlias {
+  id String @id @default(cuid())
+  name String
+  birdId String
+  bird Bird @relation(fields:[birdId],references:[id],onDelete:Cascade)
+  @@unique([birdId,name])
+}
+model BirdImage {
+  id String @id @default(cuid())
+  birdId String
+  bird Bird @relation(fields:[birdId],references:[id],onDelete:Cascade)
+  fileName String
+  mimeType String
+  alt String?
+  isPrimary Boolean @default(false)
+  createdAt DateTime @default(now())
+}
+model PedigreeSource {
+  id String @id @default(cuid())
+  birdId String
+  bird Bird @relation(fields:[birdId],references:[id],onDelete:Cascade)
+  fileName String
+  page Int
+  sourceNote String?
+  verified Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@unique([birdId,fileName,page])
+}
+model RaceResult {
+  id String @id @default(cuid())
+  birdId String
+  bird Bird @relation(fields:[birdId],references:[id],onDelete:Cascade)
+  eventName String
+  distanceKm Float?
+  position Int?
+  totalEntrants Int?
+  date DateTime?
+  notes String?
+}
+model GeneticRule {
+  id String @id @default(cuid())
+  speciesId String
+  species Species @relation(fields:[speciesId],references:[id])
+  ruleKey String @unique
+  title String
+  inheritance InheritanceType
+  description String
+  sourceUrl String
+  enabled Boolean @default(true)
+  createdAt DateTime @default(now())
+}
+model BirdGenotype {
+  id String @id @default(cuid())
+  birdId String
+  bird Bird @relation(fields:[birdId],references:[id],onDelete:Cascade)
+  ruleKey String
+  genotype String
+  evidence String?
+  verified Boolean @default(false)
+  @@unique([birdId,ruleKey])
+}
+model Collection {
+  id String @id @default(cuid())
+  name String
+  description String?
+  ownerId String
+  owner User @relation(fields:[ownerId],references:[id],onDelete:Cascade)
+  createdAt DateTime @default(now())
+  birds CollectionBird[]
+  @@index([ownerId])
+}
+model CollectionBird {
+  collectionId String
+  birdId String
+  collection Collection @relation(fields:[collectionId],references:[id],onDelete:Cascade)
+  bird Bird @relation(fields:[birdId],references:[id],onDelete:Cascade)
+  addedAt DateTime @default(now())
+  @@id([collectionId,birdId])
+}
+model BreedingPair {
+  id String @id @default(cuid())
+  name String?
+  ownerId String
+  owner User @relation(fields:[ownerId],references:[id],onDelete:Cascade)
+  sireId String
+  damId String
+  sire Bird @relation("PairSire",fields:[sireId],references:[id])
+  dam Bird @relation("PairDam",fields:[damId],references:[id])
+  notes String?
+  createdAt DateTime @default(now())
+  clutches Clutch[]
+  @@index([ownerId])
+}
+model Clutch {
+  id String @id @default(cuid())
+  pairId String
+  pair BreedingPair @relation(fields:[pairId],references:[id],onDelete:Cascade)
+  laidAt DateTime?
+  eggs Int @default(0)
+  hatched Int @default(0)
+  status ClutchStatus @default(PLANNED)
+  notes String?
+  offspring Offspring[]
+}
+model Offspring {
+  id String @id @default(cuid())
+  clutchId String
+  birdId String
+  clutch Clutch @relation(fields:[clutchId],references:[id],onDelete:Cascade)
+  bird Bird @relation(fields:[birdId],references:[id])
+  @@unique([clutchId,birdId])
+}
+model Simulation {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields:[ownerId],references:[id],onDelete:Cascade)
+  ruleKey String
+  sireGenotype String
+  damGenotype String
+  resultJson Json
+  createdAt DateTime @default(now())
+}
+model AuditLog {
+  id String @id @default(cuid())
+  actorId String?
+  actor User? @relation("AuditActor",fields:[actorId],references:[id],onDelete:SetNull)
+  action String
+  entityType String
+  entityId String?
+  details Json?
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}

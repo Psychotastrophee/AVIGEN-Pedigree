@@ -1,0 +1,6 @@
+/* Clickable pedigree cards and the ancestor navigation buttons. */
+.flow-wrap .react-flow__node-bird { cursor: pointer; }
+.flow-wrap .react-flow__node-bird:hover .ped-node { border-color: #FF5722; box-shadow: 0 6px 22px #ff572227; }
+.flow-wrap .react-flow__node-bird:focus-visible .ped-node { outline: 3px solid #FF5722; outline-offset: 3px; }
+.ped-drawer-links { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.ped-drawer-links .button { justify-content: center; text-align: center; }

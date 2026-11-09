@@ -1,0 +1,34 @@
+{
+  "name": "avigen",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @avigen/shared && concurrently -k -n API,WEB -c green,cyan \"npm run dev -w @avigen/api\" \"npm run dev -w @avigen/web\"",
+    "dev:api": "npm run dev -w @avigen/api",
+    "dev:web": "npm run dev -w @avigen/web",
+    "build": "npm run build -w @avigen/shared && npm run build -w @avigen/api && npm run build -w @avigen/web",
+    "test": "npm run build -w @avigen/shared && npm run test -w @avigen/api",
+    "db:generate": "prisma generate --schema=prisma/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema=prisma/schema.prisma",
+    "db:dev": "prisma migrate dev --schema=prisma/schema.prisma",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio --schema=prisma/schema.prisma",
+    "admin:create": "tsx apps/api/src/bootstrap-admin.ts",
+    "setup": "npm run db:validate && npm run db:generate && npm run db:migrate && npm run db:seed",
+    "check": "npm run build -w @avigen/shared && npm run typecheck -w @avigen/api && npm run typecheck -w @avigen/web",
+    "db:validate": "prisma validate --schema=prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prisma": "6.19.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

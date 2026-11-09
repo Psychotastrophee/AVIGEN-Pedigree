@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 1,
+  "sourceFile": "INFO_COMBINED.pdf",
+  "sourcePolicy": "Only visually legible pedigree boxes were transcribed. Visible color is not converted into genotype. Ambiguous rings/labels remain flagged. Additional page relationships will need review.",
+  "birds": [
+    {
+      "key": "bluehope",
+      "ringNumber": "PK 25-927541",
+      "name": "Blue Hope",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": "bh_sire",
+      "mother": "bh_dam",
+      "color": "Checker Pied",
+      "loft": "U LOFT",
+      "country": "Pakistan",
+      "region": "Karachi",
+      "notes": "Direct to breeding. Source page 9 repeats this ring number with the distinct title BLUE BLADE; the conflicting title is flagged for manual review, not merged as a verified alias."
+    },
+    {
+      "key": "bh_sire",
+      "ringNumber": "BE 25-6116177",
+      "name": "Team Lemmens",
+      "sex": "MALE",
+      "page": 3,
+      "father": "bh_fath_gf1",
+      "mother": "bh_fath_gm1",
+      "color": "Blue Checkered",
+      "loft": "Team Lemmens",
+      "country": "Belgium"
+    },
+    {
+      "key": "bh_dam",
+      "ringNumber": "NL 17-1843096",
+      "name": "Lady Mika",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": "bh_moth_gf1",
+      "mother": "bh_moth_gm1",
+      "loft": "G. Beelen & Zn",
+      "country": "Netherlands"
+    },
+    {
+      "key": "bh_fath_gf1",
+      "ringNumber": "BE 23-6096205",
+      "name": "Inbred De Gust",
+      "sex": "MALE",
+      "page": 3,
+      "father": "bh_a1",
+      "mother": "bh_a2",
+      "loft": "Ulrich Lemmens",
+      "country": "Belgium",
+      "notes": "Source displays racing results including Nanteuil."
+    },
+    {
+      "key": "bh_fath_gm1",
+      "ringNumber": "BE 23-6208150",
+      "name": "Ulrich Lemmens — Hen",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": "bh_a3",
+      "mother": "bh_a4",
+      "loft": "Ulrich Lemmens",
+      "country": "Belgium"
+    },
+    {
+      "key": "bh_moth_gf1",
+      "ringNumber": "NL 13-1825914",
+      "name": "Mika",
+      "sex": "MALE",
+      "page": 3,
+      "father": "bh_a5",
+      "mother": "bh_a6",
+      "loft": "G. Beelen & Zn",
+      "country": "Netherlands"
+    },
+    {
+      "key": "bh_moth_gm1",
+      "ringNumber": "NL 16-1350431",
+      "name": "Sietse",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": "bh_a7",
+      "mother": "bh_a8",
+      "loft": "Gaby Vandenabeele",
+      "country": "Netherlands"
+    },
+    {
+      "key": "bh_a1",
+      "ringNumber": "BE 21-6176304",
+      "name": "Half Moledo Master",
+      "sex": "MALE",
+      "page": 3,
+      "father": "bh_b1",
+      "mother": "bh_b2",
+      "loft": "Ulrich Lemmens",
+      "country": "Belgium"
+    },
+    {
+      "key": "bh_a2",
+      "ringNumber": "BE 20-6060940",
+      "name": "Jacky’s Gust",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": "bh_b3",
+      "mother": "bh_b4",
+      "country": "Belgium"
+    },
+    {
+      "key": "bh_a3",
+      "ringNumber": "BE 19-6502227",
+      "name": "Brother Zwartkop",
+      "sex": "MALE",
+      "page": 3,
+      "father": "bh_b5",
+      "mother": "bh_b6",
+      "country": "Belgium"
+    },
+    {
+      "key": "bh_a4",
+      "ringNumber": "BE 20-6061200",
+      "name": "Sister Jacky",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": "bh_b7",
+      "mother": "bh_b2",
+      "country": "Belgium"
+    },
+    {
+      "key": "bh_a5",
+      "ringNumber": "NL 11-1367853",
+      "name": "De Vechter",
+      "sex": "MALE",
+      "page": 3,
+      "father": "bh_b8",
+      "mother": "bh_b9",
+      "country": "Netherlands"
+    },
+    {
+      "key": "bh_a6",
+      "ringNumber": "NL 11-2029146",
+      "name": "G. Beelen — Hen",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": "bh_b10",
+      "mother": "bh_b11",
+      "country": "Netherlands"
+    },
+    {
+      "key": "bh_a7",
+      "ringNumber": "BE 10-3047156",
+      "name": "Ijzeren As Jr",
+      "sex": "MALE",
+      "page": 3,
+      "father": "bh_b12",
+      "mother": "bh_b13",
+      "country": "Belgium"
+    },
+    {
+      "key": "bh_a8",
+      "ringNumber": "BE 14-3150585",
+      "name": "Blauwe Rudette",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": "bh_b14",
+      "mother": "bh_b15",
+      "country": "Belgium"
+    },
+    {
+      "key": "bh_b1",
+      "ringNumber": "BE 15-6222514",
+      "name": "Kenji Junior",
+      "sex": "MALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b2",
+      "ringNumber": "BE 13-6178805",
+      "name": "Mother Jacky",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b3",
+      "ringNumber": "BE 19-6249125",
+      "name": "Grandson of De Gust",
+      "sex": "MALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b4",
+      "ringNumber": "BE 16-6071542",
+      "name": "Golden Olr — Hen",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b5",
+      "ringNumber": "BE 16-6274300",
+      "name": "Grandfather of Super Marie",
+      "sex": "MALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b6",
+      "ringNumber": "BE 16-6163726",
+      "name": "Vervoort René — Hen",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b7",
+      "ringNumber": "BE 14-6307534",
+      "name": "Treasure Island",
+      "sex": "MALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b8",
+      "ringNumber": "NL 07-2145150",
+      "name": "Zlataan",
+      "sex": "MALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b9",
+      "ringNumber": "NL 04-1429801",
+      "name": "Wilkopje",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b10",
+      "ringNumber": "NL 04-1583072",
+      "name": "Kleine Evert",
+      "sex": "MALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b11",
+      "ringNumber": "NL 05-1976872",
+      "name": "J. D. Poortvliet — Hen",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b12",
+      "ringNumber": "BE 01-4424769",
+      "name": "Ijzeren As",
+      "sex": "MALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b13",
+      "ringNumber": "BE 02-3236477",
+      "name": "Rosa",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b14",
+      "ringNumber": "BE 06-3008003",
+      "name": "Rudy",
+      "sex": "MALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "bh_b15",
+      "ringNumber": "BE 10-3047071",
+      "name": "Geschelpte Neptunes",
+      "sex": "FEMALE",
+      "page": 3,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "hera",
+      "ringNumber": "NL 25-6420988",
+      "name": "Golden Hera",
+      "sex": "FEMALE",
+      "page": 4,
+      "father": "hera_sire",
+      "mother": "hera_dam",
+      "loft": "U LOFT",
+      "country": "Pakistan",
+      "region": "Karachi",
+      "notes": "PANO AQIL Racing Pigeon Club 2025–2026; page lists two 5th-place race results."
+    },
+    {
+      "key": "hera_sire",
+      "ringNumber": "NL 22-0558",
+      "name": "Sire of Golden Hera",
+      "sex": "MALE",
+      "page": 4,
+      "father": "hera_a1",
+      "mother": "hera_a2",
+      "country": "Netherlands",
+      "notes": "The sire box is named GOLDEN HERA; this is not necessarily a unique registered alias."
+    },
+    {
+      "key": "hera_dam",
+      "ringNumber": "24-28",
+      "name": "Dam of Golden Hera",
+      "sex": "FEMALE",
+      "page": 4,
+      "father": "hera_a3",
+      "mother": "hera_a4",
+      "notes": "Page 4 says RING NO: 24-28 F. Issuing organization and country not printed; identifier is incomplete and requires admin review.",
+      "reviewRequired": true
+    },
+    {
+      "key": "hera_a1",
+      "ringNumber": "NL 21-1500034",
+      "name": "Third Hercules",
+      "sex": "MALE",
+      "page": 4,
+      "father": "hera_b1",
+      "mother": "hera_b2",
+      "country": "Netherlands",
+      "loft": "Mast-Schoaper Pigeons"
+    },
+    {
+      "key": "hera_a2",
+      "ringNumber": "NL 21-1286647",
+      "name": "Van den Bulck / Heremans — Hen",
+      "sex": "FEMALE",
+      "page": 4,
+      "father": "hera_b3",
+      "mother": "hera_b4",
+      "country": "Netherlands"
+    },
+    {
+      "key": "hera_a3",
+      "ringNumber": "NL 18-1005511",
+      "name": "Gold Winner",
+      "sex": "MALE",
+      "page": 4,
+      "father": "hera_b5",
+      "mother": "hera_b6",
+      "country": "Netherlands"
+    },
+    {
+      "key": "hera_a4",
+      "ringNumber": "NL 27-2005614",
+      "name": "NPO St. Vincent 34",
+      "sex": "FEMALE",
+      "page": 4,
+      "father": "hera_b7",
+      "mother": "hera_b8",
+      "country": "Netherlands",
+      "notes": "The year prefix on page 4 is printed as NL 27; it may warrant verification before use as a year."
+    },
+    {
+      "key": "hera_b1",
+      "ringNumber": "NL 19-1237921",
+      "name": "Son of Hercules",
+      "sex": "MALE",
+      "page": 4,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "hera_b2",
+      "ringNumber": "NL 19-1237904",
+      "name": "Mast-Schaper — Hen",
+      "sex": "FEMALE",
+      "page": 4,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "hera_b3",
+      "ringNumber": "NL 18-3829599",
+      "name": "Hr Beautyful",
+      "sex": "MALE",
+      "page": 4,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "hera_b4",
+      "ringNumber": "NL 19-1797979",
+      "name": "Stefaan Lambrechts — Hen",
+      "sex": "FEMALE",
+      "page": 4,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "hera_b5",
+      "ringNumber": "NL 12-1279828",
+      "name": "Father of Gold Winner",
+      "sex": "MALE",
+      "page": 4,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "hera_b6",
+      "ringNumber": "NL 15-1719537",
+      "name": "New Black Gold 537",
+      "sex": "FEMALE",
+      "page": 4,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "hera_b7",
+      "ringNumber": "NL 16-1124343",
+      "name": "De 343",
+      "sex": "MALE",
+      "page": 4,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "hera_b8",
+      "ringNumber": "NL 16-1125429",
+      "name": "De 429",
+      "sex": "FEMALE",
+      "page": 4,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "harry",
+      "ringNumber": "PK-2023-113-1018",
+      "name": "Star Harry",
+      "sex": "FEMALE",
+      "page": 5,
+      "father": "harry_sire",
+      "mother": "harry_dam",
+      "loft": "Ashar Family Loft",
+      "country": "Pakistan",
+      "region": "Karachi",
+      "notes": "Prange/Koopman Eurostar lines combined with Jan Hooymans Harry line. Repeated on pages 5–7."
+    },
+    {
+      "key": "harry_sire",
+      "ringNumber": "DV 03415-20-2018",
+      "name": "Ringlose 12 — Inbred Line",
+      "sex": "MALE",
+      "page": 5,
+      "father": "harry_a1",
+      "mother": "harry_a2",
+      "loft": "WBS Breeding Station",
+      "country": "Germany"
+    },
+    {
+      "key": "harry_dam",
+      "ringNumber": "NL 19-1643001",
+      "name": "Jan Hooymans — Hen",
+      "sex": "FEMALE",
+      "page": 5,
+      "father": "harry_a3",
+      "mother": "harry_a4",
+      "loft": "Jan Hooymans",
+      "country": "Netherlands"
+    },
+    {
+      "key": "harry_a1",
+      "ringNumber": "03415-10-26",
+      "name": "Ringlose 12 — Descendant",
+      "sex": "MALE",
+      "page": 5,
+      "father": "harry_b1",
+      "mother": "harry_b2"
+    },
+    {
+      "key": "harry_a2",
+      "ringNumber": "03415-14-506",
+      "name": "Ringlose — Inbred Line",
+      "sex": "FEMALE",
+      "page": 5,
+      "father": "harry_b3",
+      "mother": "harry_b4"
+    },
+    {
+      "key": "harry_a3",
+      "ringNumber": "NL 09-1375380",
+      "name": "International Jonge Bliksem",
+      "sex": "MALE",
+      "page": 5,
+      "father": "harry_b5",
+      "mother": "harry_b6",
+      "country": "Netherlands"
+    },
+    {
+      "key": "harry_a4",
+      "ringNumber": "NL 14-1219657",
+      "name": "Gaby Gold",
+      "sex": "FEMALE",
+      "page": 5,
+      "father": "harry_b7",
+      "mother": "harry_b8",
+      "country": "Netherlands"
+    },
+    {
+      "key": "harry_b1",
+      "ringNumber": "02098-02-525",
+      "name": "Son of Ringlose 12",
+      "sex": "MALE",
+      "page": 5,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "harry_b2",
+      "ringNumber": "02098-04-1460",
+      "name": "Daughter of Ringlose 12",
+      "sex": "FEMALE",
+      "page": 5,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "harry_b3",
+      "ringNumber": "07237-05-700",
+      "name": "Euro Blitz",
+      "sex": "MALE",
+      "page": 5,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "harry_b4",
+      "ringNumber": "03415-11-69",
+      "name": "Grandchild of Eurostar 802",
+      "sex": "FEMALE",
+      "page": 5,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "harry_b5",
+      "ringNumber": "NL 08-1730432",
+      "name": "Witpen 32",
+      "sex": "MALE",
+      "page": 5,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "harry_b6",
+      "ringNumber": "NL 08-1730662",
+      "name": "Tweezentestigue",
+      "sex": "FEMALE",
+      "page": 5,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "harry_b7",
+      "ringNumber": "NL 12-1784621",
+      "name": "Beauty Harry",
+      "sex": "MALE",
+      "page": 5,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "harry_b8",
+      "ringNumber": "BEL 10-3179334",
+      "name": "Jason’s Daughter",
+      "sex": "FEMALE",
+      "page": 5,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver",
+      "ringNumber": "BE 23-6183621",
+      "name": "Silver Stone",
+      "sex": "MALE",
+      "page": 10,
+      "father": "silver_sire",
+      "mother": "silver_dam",
+      "color": "Silver",
+      "loft": "Van Rooy Racing Pigeons",
+      "country": "Belgium",
+      "notes": "Page 10: V/d Bulck paired with Black-line; two super lines come together."
+    },
+    {
+      "key": "silver_sire",
+      "ringNumber": "NL 20-1653837",
+      "name": "Bonte 37",
+      "sex": "MALE",
+      "page": 10,
+      "father": "silver_a1",
+      "mother": "silver_a2",
+      "loft": "V/d Bulck-Dierx",
+      "country": "Netherlands"
+    },
+    {
+      "key": "silver_dam",
+      "ringNumber": "BE 17-6227158",
+      "name": "Van Rooy Racing Pigeon",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": "silver_a3",
+      "mother": "silver_a4",
+      "country": "Belgium",
+      "color": "Zwart (black)"
+    },
+    {
+      "key": "silver_a1",
+      "ringNumber": "DV 04585-19-1609",
+      "name": "Bonte Theo",
+      "sex": "MALE",
+      "page": 10,
+      "father": "silver_b1",
+      "mother": "silver_b2",
+      "loft": "Dirk v/d Bulck",
+      "country": "Germany"
+    },
+    {
+      "key": "silver_a2",
+      "ringNumber": "NL 19-1068882",
+      "name": "Vaaltje 82",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": "silver_b3",
+      "mother": "silver_b4",
+      "loft": "Dierx Antoine",
+      "country": "Netherlands"
+    },
+    {
+      "key": "silver_a3",
+      "ringNumber": "BE 12-62260513",
+      "name": "Son of BamBam",
+      "sex": "MALE",
+      "page": 10,
+      "father": "silver_b5",
+      "mother": "silver_b6",
+      "loft": "Vissers-Van Rooy",
+      "country": "Belgium"
+    },
+    {
+      "key": "silver_a4",
+      "ringNumber": "BE 16-6226387",
+      "name": "Schoon Meeuwke",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": "silver_b7",
+      "mother": "silver_b8",
+      "loft": "Vissers-Van Rooy",
+      "country": "Belgium"
+    },
+    {
+      "key": "silver_b1",
+      "ringNumber": "DV 06813-14-898",
+      "name": "Lijn Euro",
+      "sex": "MALE",
+      "page": 10,
+      "father": "silver_c1",
+      "mother": "silver_c2",
+      "country": "Germany"
+    },
+    {
+      "key": "silver_b2",
+      "ringNumber": "DV 04585-13-342",
+      "name": "Daughter of Olympic Rosita",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": "silver_c3",
+      "mother": "silver_c4",
+      "country": "Germany"
+    },
+    {
+      "key": "silver_b3",
+      "ringNumber": "DV 04585-18-3341",
+      "name": "Wittekop Theo",
+      "sex": "MALE",
+      "page": 10,
+      "father": "silver_c5",
+      "mother": "silver_c6",
+      "country": "Germany"
+    },
+    {
+      "key": "silver_b4",
+      "ringNumber": "NL 18-5143664",
+      "name": "Beste Jonge 2018",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": "silver_c7",
+      "mother": "silver_c8",
+      "country": "Netherlands"
+    },
+    {
+      "key": "silver_b5",
+      "ringNumber": "BE 07-6333682",
+      "name": "Blauwe Willy",
+      "sex": "MALE",
+      "page": 10,
+      "father": "silver_c9",
+      "mother": "silver_c10",
+      "country": "Belgium"
+    },
+    {
+      "key": "silver_b6",
+      "ringNumber": "BE 02-6196716",
+      "name": "BamBam — Noyon Line",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": "silver_c11",
+      "mother": "silver_c12",
+      "country": "Belgium"
+    },
+    {
+      "key": "silver_b7",
+      "ringNumber": "BE 11-6275749",
+      "name": "Genopte (2014)",
+      "sex": "MALE",
+      "page": 10,
+      "father": "silver_c13",
+      "mother": "silver_c14",
+      "country": "Belgium"
+    },
+    {
+      "key": "silver_b8",
+      "ringNumber": "BE 11-6275731",
+      "name": "Meeuwke Orleans",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": "silver_c15",
+      "mother": "silver_c16",
+      "country": "Belgium"
+    },
+    {
+      "key": "silver_c1",
+      "ringNumber": "BE 09-6358120",
+      "name": "Son of Euro’s Brother",
+      "sex": "MALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c2",
+      "ringNumber": "BE 09-6370141",
+      "name": "Grandchild of Olympiade",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c3",
+      "ringNumber": "BE 12-6108376",
+      "name": "Brother of Olympic Rosita",
+      "sex": "MALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c4",
+      "ringNumber": "DV 04585-08-980",
+      "name": "Daughter of Super 876",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c5",
+      "ringNumber": "DV 04585-13-358",
+      "name": "Brother of Olympic Rosita — Son",
+      "sex": "MALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c6",
+      "ringNumber": "DV 04585-16-65",
+      "name": "Inbred Goede Rode Line",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c7",
+      "ringNumber": "NL 15-1898024",
+      "name": "Rode Lambrechts — Line",
+      "sex": "MALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c8",
+      "ringNumber": "BE 16-4194871",
+      "name": "Lijn Kaasboer",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c9",
+      "ringNumber": "BE 03-6193687",
+      "name": "37prz 19 per 10-tal",
+      "sex": "MALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c10",
+      "ringNumber": "BE 01-6095390",
+      "name": "Wijnants-Guedens — Hen",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c11",
+      "ringNumber": "BE 96-6052901",
+      "name": "Grote Zwarte",
+      "sex": "MALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c12",
+      "ringNumber": "BE 94-6664839",
+      "name": "Daughter of 1st Provincial Bourges",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c13",
+      "ringNumber": "BE 04-6318818",
+      "name": "Dagprijs",
+      "sex": "MALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c14",
+      "ringNumber": "BE 01-6078178",
+      "name": "Blauw 178",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c15",
+      "ringNumber": "BE 04-6318851",
+      "name": "Zwarte Orleans",
+      "sex": "MALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "silver_c16",
+      "ringNumber": "BE 08-6263401",
+      "name": "Gebroken Vleugeltje",
+      "sex": "FEMALE",
+      "page": 10,
+      "father": null,
+      "mother": null
+    },
+    {
+      "key": "redblade",
+      "ringNumber": "089 M",
+      "name": "Red Blade",
+      "sex": "MALE",
+      "page": 2,
+      "father": null,
+      "mother": null,
+      "loft": "U LOFT",
+      "country": "Pakistan",
+      "region": "Karachi",
+      "notes": "Page 2 contains a pedigree headed Red Blade. Sire/dam links require review before publication into the relationship graph."
+    },
+    {
+      "key": "redro",
+      "ringNumber": "RO 25-218972",
+      "name": "Romanian Racing Pigeon · RO 25-218972",
+      "sex": "FEMALE",
+      "page": 8,
+      "father": null,
+      "mother": null,
+      "notes": "Romanian pedigree page 8; ancestry still awaiting verified transcription.",
+      "country": "Romania"
+    },
+    {
+      "key": "ro99981",
+      "ringNumber": "RO 22-99981",
+      "name": "Romanian Racing Pigeon · RO 22-99981",
+      "sex": "MALE",
+      "page": 11,
+      "father": null,
+      "mother": null,
+      "notes": "Romanian pedigree page 11; ancestry still awaiting verified transcription.",
+      "country": "Romania"
+    },
+    {
+      "key": "yellow",
+      "ringNumber": "PK-25-115-5511",
+      "name": "Yellow Loft Racing Pigeon",
+      "sex": "UNKNOWN",
+      "page": 1,
+      "father": null,
+      "mother": null,
+      "loft": "Yellow Loft",
+      "country": "Pakistan",
+      "notes": "Page 1 main pigeon ring and ancestry; sex and parent links not yet verified."
+    }
+  ],
+  "displayNamePolicy": "Display titles are corrected descriptions only. Never substitute invented bird nicknames. Ring numbers remain authoritative; source pedigree wording is preserved as an alias when updating an existing database."
+}

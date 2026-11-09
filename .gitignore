@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*.local
+*.log
+coverage/
+playwright-report/
+test-results/
+uploads/*
+!uploads/.gitkeep
+.DS_Store
+
+# Local SQLite databases and journals
+prisma/*.db
+prisma/*.db-*
+prisma/*.sqlite
+prisma/*.sqlite-*
