@@ -1,0 +1,25 @@
+# Source data and verification policy
+
+- Original source: `data/sources/INFO_COMBINED.pdf`, 11 scanned pages supplied by the user.
+- Curated import: `data/sample-data/pedigree-transcriptions.json`; each record has a source `page` and internal seed key. It is **not** a claim of independent historical verification.
+- Seeded identities are linked using source-local `key` values and stable database IDs (`seed-<key>`), with source IDs preserved on rerun.
+- Visible annotations (`color`, `loft`, `country`, `notes`) are only included where apparent in pedigree boxes. **No genotype was inferred from phenotype.**
+- Explicitly flagged: The page 4 dam ring `24-28` does not show issuing authority; record is `PENDING`/`PRIVATE` so an administrator can review it.
+- Naming discrepancy: Page 3 says `BLUE HOPE` for `PK 25-927541 F`; page 9 says `BLUE BLADE` with apparently the same ring. Preserve the conflict as a note; do not merge as confirmed aliases.
+- Additional pages have root records without parent links where reliable transcription is incomplete. No fake ancestors are generated.
+- Pages 5, 6, and 7 repeat Star Harry's pedigree in variants; one manually chosen relationship set from page 5 was used to avoid duplicate branches.
+- Photo files are not extracted into bird portraits: the user-uploaded source includes pedigree diagrams, not independently cleared individual bird photographs.
+- Admin workflow accepts new source-page citations, race records, and manual corrections. Published edits are audit-logged.
+
+## Seed hierarchy depth
+
+- Blue Hope: root + parents + grandparents + great-grandparents + great-great-grandparents (where the page shows these).
+- Silver Stone: root + four predecessor generations (where shown on page 10).
+- Golden Hera / Star Harry: root + verified displayed ancestry tiers.
+- Remaining records: root-level identity entries until relationships are reviewed.
+
+## Important restrictions
+
+The PDF can contain misspellings, transcription ambiguities, and atypical notation. Ring strings are stored exactly as transcribed where practical; some documents use `V` or female pictograms for hens. `ringNumber` is searchable but deliberately **not** a global primary key. Two birds from different issuers could otherwise collide.
+
+The database's bird primary key is `Bird.id`, and `fatherId` / `motherId` are nullable foreign keys to `Bird.id`. A lineage is a graph, not an independent duplicate of every ancestor per pedigree sheet.

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Avigen — Avian Genetic Outcome & Breeding Simulator</title>
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#F5F5F3',
+            'ink': '#111111',
+            'tangerine': '#FF5722',
+            'oatmeal': '#E8E4DA',
+            'grid-line': '#E4E0D6',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tabbed Folder Silhouette (matching reference cards) */
+    .folder-card-white {
+      background: #ffffff;
+      border-radius: 28px;
+      clip-path: polygon(
+        0% 0%, 
+        68% 0%, 
+        75% 24px, 
+        100% 24px, 
+        100% 100%, 
+        0% 100%
+      );
+    }
+    
+    .folder-card-oatmeal {
+      background: #E8E4DA;
+      border-radius: 28px;
+      clip-path: polygon(
+        0% 0%, 
+        64% 0%, 
+        72% 22px, 
+        100% 22px, 
+        100% 100%, 
+        0% 100%
+      );
+    }
+
+    /* Grid background styling like the graph in the reference */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, #EFECE4 1px, transparent 1px),
+        linear-gradient(to bottom, #EFECE4 1px, transparent 1px);
+    }
+
+    .strike-zero {
+      position: relative;
+      display: inline-block;
+    }
+    .strike-zero::after {
+      content: "/";
+      position: absolute;
+      left: 20%;
+      top: -2px;
+      color: currentColor;
+    }
+  </style>
+</head>
+
+<body class="bg-[#18191A] p-3 sm:p-6 md:p-8 min-h-screen text-ink font-sans flex justify-center">
+
+  <!-- Main Rounded Device Viewport (as shown in reference) -->
+  <div class="bg-canvas w-full max-w-7xl rounded-[36px] shadow-2xl p-6 sm:p-10 md:p-12 overflow-hidden flex flex-col justify-between">
+    
+    <!-- HEADER / NAVIGATION -->
+    <header class="flex items-center justify-between pb-10">
+      <div class="flex items-center gap-12">
+        <!-- Logo -->
+        <a href="#" class="text-2xl font-black font-display tracking-tight text-ink flex items-center gap-1">
+          avigen<span class="inline-block w-2 h-2 rounded-full bg-tangerine"></span>
+        </a>
+        
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
+          <a href="#" class="hover:text-ink transition-colors">Species Engine</a>
+          <a href="#" class="hover:text-ink transition-colors">Mutation Matrix</a>
+          <a href="#" class="hover:text-ink transition-colors">Pedigree Records</a>
+          <a href="#" class="hover:text-ink transition-colors">Breeder Hub</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="#" class="hidden sm:inline-block text-sm font-semibold hover:text-neutral-600">Log In</a>
+        <button class="bg-ink hover:bg-neutral-800 text-white text-sm font-medium px-6 py-2.5 rounded-full transition-all">
+          Launch Pairing Tool
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION & BENTO GRID -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 my-auto">
+      
+      <!-- LEFT COLUMN: Main Typography & Tagline -->
+      <div class="lg:col-span-6 flex flex-col justify-between pt-2">
+        <div>
+          <h1 class="text-6xl sm:text-7xl md:text-8xl font-black font-display leading-[0.92] tracking-tighter uppercase text-ink">
+            ST<span class="strike-zero">O</span>P THE<br>
+            GENETIC<br>
+            GUESS.
+          </h1>
+
+          <div class="mt-8 max-w-sm">
+            <p class="text-neutral-600 font-medium text-sm sm:text-base leading-relaxed">
+              Calculate visual mutations, split carrier probabilities, and clutch outcomes across 40+ species before pairing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Highlight Card: Orange Accent (Matches the $12M card) -->
+        <div class="mt-10 sm:mt-14 bg-tangerine text-white rounded-[32px] p-8 relative overflow-hidden flex flex-col sm:flex-row justify-between items-start sm:items-end min-h-[220px]">
+          <!-- Left: Breeder Avatar & Credential -->
+          <div class="z-10 flex items-center gap-4">
+            <img 
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=240" 
+              alt="Master Avian Breeder" 
+              class="w-16 h-16 rounded-2xl object-cover border-2 border-white/20 shadow-md"
+            />
+            <div>
+              <p class="font-bold text-base leading-tight">Psittacine & Finch Index</p>
+              <p class="text-xs text-white/80 mt-1">Verified Mendelian Engine</p>
+            </div>
+          </div>
+
+          <!-- Right: Big Metric -->
+          <div class="z-10 mt-6 sm:mt-0 text-left sm:text-right">
+            <h3 class="text-4xl sm:text-5xl font-black font-display leading-none">99.4%</h3>
+            <div class="flex items-center gap-2 justify-start sm:justify-end mt-2 text-xs font-semibold text-white/90">
+              <span>Predictive accuracy</span>
+              <span class="bg-white/20 text-white px-2 py-0.5 rounded-full text-[10px]">+140 Species</span>
+            </div>
+          </div>
+
+          <!-- Subtle background line motifs -->
+          <div class="absolute -bottom-8 -left-8 w-44 h-44 rounded-full border-[10px] border-white/10 pointer-events-none"></div>
+          <div class="absolute -top-12 -right-8 w-44 h-44 rounded-full border-[10px] border-white/10 pointer-events-none"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Interactive Tabbed Cards -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+
+        <!-- TOP CARD: Folder Shape with Probability Graph -->
+        <div class="relative bg-white folder-card-white pt-10 px-8 pb-8 shadow-sm border border-black/5 bg-grid">
+          
+          <!-- Round Black Badge (Matches the "Users 50K" badge) -->
+          <div class="absolute top-6 left-6 w-16 h-16 sm:w-20 sm:h-20 bg-ink text-white rounded-full flex flex-col items-center justify-center text-center shadow-lg">
+            <span class="text-[10px] uppercase font-bold tracking-wider text-neutral-400">Pairings</span>
+            <span class="text-base sm:text-lg font-extrabold font-display leading-none">85K+</span>
+          </div>
+
+          <!-- Little decorative asterisk -->
+          <span class="absolute top-14 left-32 text-2xl font-black text-ink select-none">*</span>
+
+          <!-- Curve Graph Simulation (Plumage Split Curve) -->
+          <div class="pt-16 pb-4 flex justify-center items-center">
+            <svg class="w-full h-36 overflow-visible" viewBox="0 0 400 120" fill="none">
+              <path 
+                d="M10 80 Q 40 10, 80 70 T 150 20 T 230 110 T 310 30 T 380 60" 
+                stroke="#111111" 
+                stroke-width="2.5" 
+                stroke-linecap="round"
+                fill="none"
+              />
+              <!-- Highlight indicator dot (Tangerine) -->
+              <circle cx="310" cy="30" r="6" fill="#FF5722" class="animate-pulse" />
+              <!-- Arrow at end of curve -->
+              <path d="M 377 62 L 383 60 L 381 54" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Footer of Graph Card -->
+          <div class="flex items-center justify-between pt-2 border-t border-grid-line text-xs font-semibold">
+            <span class="text-neutral-500">Predicted Mutation: <strong class="text-ink">Opaline / Dilute Split</strong></span>
+            <div class="flex items-center gap-1 text-[11px] uppercase tracking-wider text-neutral-400">
+              POWERED BY <span class="bg-[#DDF2E3] text-[#2E7D32] px-1.5 py-0.5 rounded font-bold">MENDEL-AI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM CARD: Oatmeal Tabbed Interactive Pairing Simulator -->
+        <div class="relative bg-oatmeal folder-card-oatmeal p-8 pt-10 shadow-sm border border-black/5">
+          <div class="flex flex-col gap-5">
+            <div>
+              <h4 class="text-xl sm:text-2xl font-bold font-display text-ink leading-tight">
+                Simulate your next race pairing
+              </h4>
+              <p class="text-xs text-neutral-600 mt-1">Select parents to see visual and split carrier odds in offspring.</p>
+            </div>
+
+            <!-- Mini Pairing Input Form -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block text-[11px] uppercase font-bold text-neutral-600 mb-1">Sire (Male Parent)</label>
+                <select id="sireSelect" class="w-full bg-white text-ink text-xs font-semibold rounded-xl px-3 py-2.5 border-none shadow-sm focus:ring-2 focus:ring-tangerine outline-none">
+                  <option value="grey">Grey / Wild Type</option>
+                  <option value="lutino">Lutino (Sex-linked Ino)</option>
+                  <option value="opaline" selected>Opaline / Split Blue</option>
+                  <option value="cinnamon">Cinnamon Dominant</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] uppercase font-bold text-neutral-600 mb-1">Dam (Female Parent)</label>
+                <select id="damSelect" class="w-full bg-white text-ink text-xs font-semibold rounded-xl px-3 py-2.5 border-none shadow-sm focus:ring-2 focus:ring-tangerine outline-none">
+                  <option value="grey">Grey / Wild Type</option>
+                  <option value="lutino" selected>Albino (Blue Ino)</option>
+                  <option value="opaline">Opaline Pure</option>
+                  <option value="cinnamon">Cinnamon Split Pastel</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Calculated Outcome Preview Bar -->
+            <div class="bg-white/80 rounded-2xl p-4 flex items-center justify-between border border-black/5">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-neutral-500 block">Primary Visual Outcome</span>
+                <span id="outcomeText" class="text-sm font-bold text-ink">50% Opaline Males / 50% Visual Ino Hens</span>
+              </div>
+              <button onclick="calculateMutation()" class="bg-ink hover:bg-neutral-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+                Recalculate
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER STATS / ACCREDITATION -->
+    <footer class="pt-8 border-t border-grid-line flex flex-col sm:flex-row justify-between items-center text-xs text-neutral-500 gap-4">
+      <p>© 2026 Avigen Platform. Genetics calculator for Ringnecks, Cockatiels, Canaries & Finches.</p>
+      <div class="flex items-center gap-6 font-semibold">
+        <a href="#" class="hover:text-ink">Gene Keys</a>
+        <a href="#" class="hover:text-ink">Autosomal Recessive</a>
+        <a href="#" class="hover:text-ink">Sex-Linked Traits</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function calculateMutation() {
+      const sire = document.getElementById('sireSelect').value;
+      const dam = document.getElementById('damSelect').value;
+      const result = document.getElementById('outcomeText');
+      
+      const outcomes = [
+        "50% Visual Opaline (Hens) | 50% Splits (Cocks)",
+        "25% Ino Visual | 50% Split Pastel | 25% Normal",
+        "100% Cocks split Blue/Ino | 100% Visual Hens",
+        "33% Pied Opaline | 67% Single Factor Grey"
+      ];
+      
+      const randomOutcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+      result.innerText = randomOutcome;
+    }
+  </script>
+</body>
+</html>

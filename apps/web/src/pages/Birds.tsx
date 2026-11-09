@@ -1,0 +1,22 @@
+import {useState} from 'react';
+import {useQuery} from '@tanstack/react-query';
+import {useSearchParams} from 'react-router-dom';
+import {Search,SlidersHorizontal,ChevronLeft,ChevronRight,X,Filter} from 'lucide-react';
+import {get,params,type Paginated,type BirdSummary} from '../lib/api';
+import {BirdCard,Loading,ErrorBlock,Empty,SectionHeader} from '../components/Common';
+export default function Birds(){
+ const [searchParams,setSearchParams]=useSearchParams();
+ const [q,setQ]=useState(searchParams.get('q')||'');
+ const [filtersOpen,setFiltersOpen]=useState(false);
+ const filter=(key:string,value:string)=>{const u=new URLSearchParams(searchParams);if(value)u.set(key,value);else u.delete(key);if(key!=='page')u.delete('page');setSearchParams(u)};
+ const page=Number(searchParams.get('page')||1);
+ const query=params({page,pageSize:12,q:searchParams.get('q')||'',sex:searchParams.get('sex')||'',country:searchParams.get('country')||'',color:searchParams.get('color')||'',hasPedigree:searchParams.get('hasPedigree')==='true'});
+ const {data,isLoading,error}=useQuery({queryKey:['birds',query],queryFn:()=>get<Paginated<BirdSummary>>(`/birds?${query}`)});
+ return <div className="page"><SectionHeader eyebrow="THE AVIAN INDEX" title="Bird Directory" description="Search verified racing pigeon records, compare traits, and explore their ancestry."/>
+ <div className="toolbar"><form className="search-box" onSubmit={e=>{e.preventDefault();filter('q',q)}}><Search size={18}/><input aria-label="Search birds" placeholder="Search by ring number, name, or alias…" value={q} onChange={e=>setQ(e.target.value)}/>{q&&<button type="button" onClick={()=>{setQ('');filter('q','')}} aria-label="Clear search"><X size={17}/></button>}<button type="submit" className="button button-dark button-sm">Search</button></form><button className={`button button-outline button-sm ${filtersOpen?'button-highlight':''}`} onClick={()=>setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={17}/> Filters</button></div>
+ {filtersOpen&&<div className="filters-panel"><label>Sex<select value={searchParams.get('sex')||''} onChange={e=>filter('sex',e.target.value)}><option value="">All sexes</option><option value="MALE">Male</option><option value="FEMALE">Female</option><option value="UNKNOWN">Unknown</option></select></label><label>Country<input value={searchParams.get('country')||''} onChange={e=>filter('country',e.target.value)} placeholder="e.g. Belgium"/></label><label>Color<input value={searchParams.get('color')||''} onChange={e=>filter('color',e.target.value)} placeholder="e.g. Blue"/></label><label className="checkbox-label"><input type="checkbox" checked={searchParams.get('hasPedigree')==='true'} onChange={e=>filter('hasPedigree',e.target.checked?'true':'')}/> Has recorded parent(s)</label><button className="button button-ghost button-sm" onClick={()=>{setQ('');setSearchParams(new URLSearchParams())}}><X size={14}/> Reset</button></div>}
+ <div className="directory-meta"><span><Filter size={14}/> {data?`${data.total} published records`:'Loading records'}</span><span>Showing verified, administrator-approved birds</span></div>
+ {isLoading?<Loading/>:error?<ErrorBlock error={error}/>:data?.items.length?<div className="directory-grid">{data.items.map(b=><BirdCard key={b.id} bird={b}/>)}</div>:<Empty title="No birds match your search" description="Try removing a filter or searching another ring number."/>}
+ {!!data&&data.totalPages>1&&<div className="pagination"><button disabled={page<=1} className="button button-outline button-sm" onClick={()=>filter('page',String(page-1))}><ChevronLeft size={16}/> Previous</button><span>Page {page} of {data.totalPages}</span><button disabled={page>=data.totalPages} className="button button-outline button-sm" onClick={()=>filter('page',String(page+1))}>Next <ChevronRight size={16}/></button></div>}
+ </div>;
+}
