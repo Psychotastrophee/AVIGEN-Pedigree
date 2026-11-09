@@ -21,6 +21,7 @@ import GeneticsGuide from './pages/GeneticsGuide';
 import RootErrorBoundary from './components/RootErrorBoundary';
 
 import './styles/index.css';
+import './styles/pedigree-overrides.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
