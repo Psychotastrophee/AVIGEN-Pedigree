@@ -1,40 +1,119 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#F5F5F3"/><meta name="description" content="AVIGEN - discover pedigrees, manage breeding records, and calculate evidence-based pigeon genetics."/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><title>AVIGEN — Avian Breeding Intelligence</title></head><body><div id="root"></div>
-<div id="avigen-startup-error" role="alert" style="display:none;position:fixed;inset:0;z-index:9999;overflow:auto;background:#F5F5F3;color:#111;font-family:system-ui,sans-serif;padding:8vh 22px">
-  <div style="max-width:650px;margin:auto;background:white;border:1px solid #E4E0D6;border-radius:24px;padding:30px">
-    <h1 style="font-size:27px;margin-top:0">AVIGEN couldn't start</h1>
-    <p>Something prevented the React app from loading. Open DevTools with <b>F12 → Console</b> and check the terminal running <code>npm run dev</code>.</p>
-    <pre id="avigen-startup-detail" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#F5F5F3;padding:15px;border-radius:12px"></pre>
-    <p>Make sure you are visiting <code>http://localhost:5173</code> through Vite, not opening <code>index.html</code> directly.</p>
-    <button onclick="location.reload()" style="background:#111;color:white;border:none;border-radius:14px;padding:12px 18px;cursor:pointer">Reload</button>
-  </div>
-</div>
-<script>
-  (function () {
-    let booted = false;
-    let capturedError = '';
-    function showFailure(message) {
-      if (booted) return;
-      const panel = document.getElementById('avigen-startup-error');
-      const details = document.getElementById('avigen-startup-detail');
-      if (!panel || !details) return;
-      details.textContent = message || 'No React content was mounted. Check the console for the actual build or module error.';
-      panel.style.display = 'block';
-    }
-    window.addEventListener('avigen:boot', function () { booted = true; });
-    window.addEventListener('error', function (event) {
-      if (booted) return;
-      capturedError = event.message || (event.error && event.error.message) || 'Module loading error';
-      showFailure(capturedError);
-    });
-    window.addEventListener('unhandledrejection', function (event) {
-      if (booted) return;
-      capturedError = String(event.reason && event.reason.message || event.reason || 'Uncaught promise rejection');
-      showFailure(capturedError);
-    });
-    setTimeout(function () {
-      const root = document.getElementById('root');
-      if (!booted && root && !root.hasChildNodes()) showFailure(capturedError);
-    }, 6000);
-  })();
-</script>
-<script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F5F3" />
+    <meta
+      name="description"
+      content="AVIGEN - discover pedigrees, manage breeding records, and calculate evidence-based pigeon genetics."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>AVIGEN — Avian Breeding Intelligence</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div
+      id="avigen-startup-error"
+      role="alert"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        overflow: auto;
+        background: #f5f5f3;
+        color: #111;
+        font-family: system-ui, sans-serif;
+        padding: 8vh 22px;
+      "
+    >
+      <div
+        style="
+          max-width: 650px;
+          margin: auto;
+          background: white;
+          border: 1px solid #e4e0d6;
+          border-radius: 24px;
+          padding: 30px;
+        "
+      >
+        <h1 style="font-size: 27px; margin-top: 0">AVIGEN couldn't start</h1>
+        <p>
+          Something prevented the React app from loading. Open DevTools with
+          <b>F12 → Console</b> and check the terminal running <code>npm run dev</code>.
+        </p>
+        <pre
+          id="avigen-startup-detail"
+          style="
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #f5f5f3;
+            padding: 15px;
+            border-radius: 12px;
+          "
+        ></pre>
+        <p>
+          Make sure you are visiting <code>http://localhost:5173</code> through Vite, not opening
+          <code>index.html</code> directly.
+        </p>
+        <button
+          onclick="location.reload()"
+          style="
+            background: #111;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 12px 18px;
+            cursor: pointer;
+          "
+        >
+          Reload
+        </button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        let booted = false;
+        let capturedError = '';
+        function showFailure(message) {
+          if (booted) return;
+          const panel = document.getElementById('avigen-startup-error');
+          const details = document.getElementById('avigen-startup-detail');
+          if (!panel || !details) return;
+          details.textContent =
+            message ||
+            'No React content was mounted. Check the console for the actual build or module error.';
+          panel.style.display = 'block';
+        }
+        window.addEventListener('avigen:boot', function () {
+          booted = true;
+        });
+        window.addEventListener('error', function (event) {
+          if (booted) return;
+          capturedError =
+            event.message || (event.error && event.error.message) || 'Module loading error';
+          showFailure(capturedError);
+        });
+        window.addEventListener('unhandledrejection', function (event) {
+          if (booted) return;
+          capturedError = String(
+            (event.reason && event.reason.message) || event.reason || 'Uncaught promise rejection',
+          );
+          showFailure(capturedError);
+        });
+        setTimeout(function () {
+          const root = document.getElementById('root');
+          if (!booted && root && !root.hasChildNodes()) showFailure(capturedError);
+        }, 6000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

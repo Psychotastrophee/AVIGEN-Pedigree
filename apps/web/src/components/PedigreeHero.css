@@ -1,22 +1,167 @@
 /* AVIGEN homepage pedigree illustration; scoped to avoid changing other diagrams. */
-.pedigree-hero-card{min-height:320px;padding:22px 24px 18px;background-color:#fff;display:flex;flex-direction:column;clip-path:polygon(0 0,69% 0,77% 23px,100% 23px,100% 100%,0 100%)}
-.pedigree-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
-.pedigree-hero-badge{display:flex;gap:8px;align-items:center;background:#111;color:#fff;border-radius:28px;padding:9px 13px;font-size:9px;letter-spacing:.075em;line-height:1.3;font-weight:700;box-shadow:0 4px 15px #0001}
-.pedigree-hero-badge strong{font-size:12px;letter-spacing:.01em}
-.pedigree-hero-kicker{font-size:9px;font-weight:850;letter-spacing:.11em;color:#777;text-align:right;padding-right:5px}
-.pedigree-hero-chart{margin:4px -5px 2px;flex:1;display:flex;align-items:center;min-height:175px}
-.pedigree-hero-chart svg{display:block;width:100%;height:auto;max-height:225px;overflow:visible}
-.pedigree-node-main{font:800 13px 'Space Grotesk',sans-serif;fill:#fff;letter-spacing:-.02em}
-.pedigree-node-sub-light{font:600 10px 'Plus Jakarta Sans',sans-serif;fill:#fff}
-.pedigree-node-title{font:800 13px 'Space Grotesk',sans-serif;fill:#191919}
-.pedigree-node-sub{font:600 9.5px 'Plus Jakarta Sans',sans-serif;fill:#656565}
-.pedigree-ancestor-label{font:800 10px 'Space Grotesk',sans-serif;fill:#181818}
-.pedigree-hero-bottom{border-top:1px solid #E7E1D7;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.pedigree-hero-caption{display:grid;grid-template-columns:auto 1fr;column-gap:9px;row-gap:1px;align-items:center}
-.pedigree-hero-caption span{grid-row:span 2;background:#FCE7DB;border-radius:8px;padding:7px;color:#C54B21;font-size:10px;font-weight:850;white-space:nowrap}
-.pedigree-hero-caption strong{font:800 12px 'Space Grotesk',sans-serif;color:#171717}
-.pedigree-hero-caption small{font-size:9px;color:#7C7770;font-weight:600}
-.pedigree-hero-link{display:grid;place-items:center;background:#111;color:white;border-radius:50%;width:36px;height:36px;flex-shrink:0;transition:background .15s,transform .15s}
-.pedigree-hero-link:hover{background:#FF5722;transform:translateY(-2px)}
-.pedigree-hero-trust{display:flex;align-items:center;gap:5px;color:#4B8262;font-size:9px;font-weight:700;margin-top:11px}
-@media(max-width:630px){.pedigree-hero-card{min-height:280px;padding:20px 13px 16px}.pedigree-hero-kicker{font-size:8px}.pedigree-hero-chart{min-height:140px}.pedigree-hero-chart svg{max-height:200px}.pedigree-hero-caption strong{font-size:11px}}
+.pedigree-hero-card {
+  min-height: 320px;
+  padding: 22px 24px 18px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  clip-path: polygon(0 0, 69% 0, 77% 23px, 100% 23px, 100% 100%, 0 100%);
+}
+.pedigree-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+}
+.pedigree-hero-badge {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #111;
+  color: #fff;
+  border-radius: 28px;
+  padding: 9px 13px;
+  font-size: 9px;
+  letter-spacing: 0.075em;
+  line-height: 1.3;
+  font-weight: 700;
+  box-shadow: 0 4px 15px #0001;
+}
+.pedigree-hero-badge strong {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+.pedigree-hero-kicker {
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+  color: #777;
+  text-align: right;
+  padding-right: 5px;
+}
+.pedigree-hero-chart {
+  margin: 4px -5px 2px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 175px;
+}
+.pedigree-hero-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 225px;
+  overflow: visible;
+}
+.pedigree-node-main {
+  font:
+    800 13px 'Space Grotesk',
+    sans-serif;
+  fill: #fff;
+  letter-spacing: -0.02em;
+}
+.pedigree-node-sub-light {
+  font:
+    600 10px 'Plus Jakarta Sans',
+    sans-serif;
+  fill: #fff;
+}
+.pedigree-node-title {
+  font:
+    800 13px 'Space Grotesk',
+    sans-serif;
+  fill: #191919;
+}
+.pedigree-node-sub {
+  font:
+    600 9.5px 'Plus Jakarta Sans',
+    sans-serif;
+  fill: #656565;
+}
+.pedigree-ancestor-label {
+  font:
+    800 10px 'Space Grotesk',
+    sans-serif;
+  fill: #181818;
+}
+.pedigree-hero-bottom {
+  border-top: 1px solid #e7e1d7;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.pedigree-hero-caption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 9px;
+  row-gap: 1px;
+  align-items: center;
+}
+.pedigree-hero-caption span {
+  grid-row: span 2;
+  background: #fce7db;
+  border-radius: 8px;
+  padding: 7px;
+  color: #c54b21;
+  font-size: 10px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+.pedigree-hero-caption strong {
+  font:
+    800 12px 'Space Grotesk',
+    sans-serif;
+  color: #171717;
+}
+.pedigree-hero-caption small {
+  font-size: 9px;
+  color: #7c7770;
+  font-weight: 600;
+}
+.pedigree-hero-link {
+  display: grid;
+  place-items: center;
+  background: #111;
+  color: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.pedigree-hero-link:hover {
+  background: #ff5722;
+  transform: translateY(-2px);
+}
+.pedigree-hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #4b8262;
+  font-size: 9px;
+  font-weight: 700;
+  margin-top: 11px;
+}
+@media (max-width: 630px) {
+  .pedigree-hero-card {
+    min-height: 280px;
+    padding: 20px 13px 16px;
+  }
+  .pedigree-hero-kicker {
+    font-size: 8px;
+  }
+  .pedigree-hero-chart {
+    min-height: 140px;
+  }
+  .pedigree-hero-chart svg {
+    max-height: 200px;
+  }
+  .pedigree-hero-caption strong {
+    font-size: 11px;
+  }
+}

@@ -1,12 +1,33 @@
 import 'dotenv/config';
-import {prisma} from './lib/db.js';
-import {passwordHash} from './lib/auth.js';
-async function main(){
-  const email=process.env.ADMIN_EMAIL?.trim().toLowerCase(),password=process.env.ADMIN_PASSWORD;
-  if(!email||!password||password.length<14||password.includes('replace_with'))throw new Error('Set unique ADMIN_EMAIL and ADMIN_PASSWORD (at least 14 characters) in .env before creating the administrator.');
-  const existing=await prisma.user.findUnique({where:{email}});
-  if(existing)throw new Error('Account with this email already exists. This script never auto-promotes users. Use a new dedicated admin email.');
-  await prisma.user.create({data:{email,name:'AVIGEN Administrator',passwordHash:await passwordHash(password),role:'ADMIN'}});
-  console.log(`Administrator created for ${email}. Sign in from /staff/sign-in (not in public navigation). Remove ADMIN_PASSWORD from your environment when done.`);
+import { prisma } from './lib/db.js';
+import { passwordHash } from './lib/auth.js';
+async function main() {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase(),
+    password = process.env.ADMIN_PASSWORD;
+  if (!email || !password || password.length < 14 || password.includes('replace_with'))
+    throw new Error(
+      'Set unique ADMIN_EMAIL and ADMIN_PASSWORD (at least 14 characters) in .env before creating the administrator.',
+    );
+  const existing = await prisma.user.findUnique({ where: { email } });
+  if (existing)
+    throw new Error(
+      'Account with this email already exists. This script never auto-promotes users. Use a new dedicated admin email.',
+    );
+  await prisma.user.create({
+    data: {
+      email,
+      name: 'AVIGEN Administrator',
+      passwordHash: await passwordHash(password),
+      role: 'ADMIN',
+    },
+  });
+  console.log(
+    `Administrator created for ${email}. Sign in from /staff/sign-in (not in public navigation). Remove ADMIN_PASSWORD from your environment when done.`,
+  );
 }
-main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>prisma.$disconnect());
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());

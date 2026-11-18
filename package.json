@@ -20,13 +20,25 @@
     "admin:create": "tsx apps/api/src/bootstrap-admin.ts",
     "setup": "npm run db:validate && npm run db:generate && npm run db:migrate && npm run db:seed",
     "check": "npm run build -w @avigen/shared && npm run typecheck -w @avigen/api && npm run typecheck -w @avigen/web",
-    "db:validate": "prisma validate --schema=prisma/schema.prisma"
+    "db:validate": "prisma validate --schema=prisma/schema.prisma",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "concurrently": "^9.1.2",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
     "prisma": "6.19.0",
     "tsx": "^4.19.2",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.73.0"
   },
   "engines": {
     "node": ">=20.19"

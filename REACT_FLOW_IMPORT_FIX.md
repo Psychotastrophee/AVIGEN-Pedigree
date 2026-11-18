@@ -14,13 +14,32 @@ File: `apps/web/src/components/PedigreeGraph.tsx`
 Before:
 
 ```tsx
-import ReactFlow,{Background,Controls,MarkerType,Position,Handle,type Node,type Edge,type NodeProps} from '@xyflow/react';
+import ReactFlow, {
+  Background,
+  Controls,
+  MarkerType,
+  Position,
+  Handle,
+  type Node,
+  type Edge,
+  type NodeProps,
+} from '@xyflow/react';
 ```
 
 After:
 
 ```tsx
-import {ReactFlow,Background,Controls,MarkerType,Position,Handle,type Node,type Edge,type NodeProps} from '@xyflow/react';
+import {
+  ReactFlow,
+  Background,
+  Controls,
+  MarkerType,
+  Position,
+  Handle,
+  type Node,
+  type Edge,
+  type NodeProps,
+} from '@xyflow/react';
 ```
 
 ## Restart

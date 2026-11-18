@@ -53,16 +53,16 @@ For Linux/macOS, use `cp .env.example .env` instead of PowerShell's `Copy-Item`.
 
 ### Database commands
 
-| Command | Action |
-|---|---|
-| `npm run db:generate` | Generate type-safe Prisma client |
-| `npm run db:migrate` | Apply checked-in SQLite baseline migration |
-| `npm run db:dev` | Develop a new migration after editing Prisma schema |
-| `npm run db:seed` | Idempotently populate source-derived pedigree data and genetics rules |
-| `npm run db:studio` | View/edit database through Prisma Studio |
-| `npm run test` | Run automated genetics and pedigree data validation tests |
-| `npm run build` | Compile shared types, API, and production frontend |
-| `npm run check` | Type-check backend and frontend |
+| Command               | Action                                                                |
+| --------------------- | --------------------------------------------------------------------- |
+| `npm run db:generate` | Generate type-safe Prisma client                                      |
+| `npm run db:migrate`  | Apply checked-in SQLite baseline migration                            |
+| `npm run db:dev`      | Develop a new migration after editing Prisma schema                   |
+| `npm run db:seed`     | Idempotently populate source-derived pedigree data and genetics rules |
+| `npm run db:studio`   | View/edit database through Prisma Studio                              |
+| `npm run test`        | Run automated genetics and pedigree data validation tests             |
+| `npm run build`       | Compile shared types, API, and production frontend                    |
+| `npm run check`       | Type-check backend and frontend                                       |
 
 **SQLite backup:** Stop `npm run dev`, then copy `prisma/avigen.db` to a safe location. Do not delete the file unless you intentionally want to reset all local data. The database is not bundled in a new ZIP after you create users, so replacing project folders without a backup may lose your own edits.
 
@@ -102,7 +102,7 @@ Examples:
 - Page 10: **Silver Stone**, BE 23-6183621 M, with multi-generation ancestry.
 - Page 9 repeats the ring number **PK 25-927541 F** with a conflicting heading **BLUE BLADE** instead of page 3's BLUE HOPE; the alternate name is not silently asserted as a verified alias.
 
-**Caution:** This is *source-derived starter data*, not an official registration service. Text was manually read from scanned documents and may need rechecking against higher-resolution originals. Some printed IDs are incomplete or unusual (e.g. `24-28` on Golden Hera's dam). That record is marked **PENDING / PRIVATE** for staff review. Ring labels, names and ancestry should not be mistaken for independent verification of identity, ownership, pedigree authenticity or genetic composition. Seeded birds have **no inferred genotype data**.
+**Caution:** This is _source-derived starter data_, not an official registration service. Text was manually read from scanned documents and may need rechecking against higher-resolution originals. Some printed IDs are incomplete or unusual (e.g. `24-28` on Golden Hera's dam). That record is marked **PENDING / PRIVATE** for staff review. Ring labels, names and ancestry should not be mistaken for independent verification of identity, ownership, pedigree authenticity or genetic composition. Seeded birds have **no inferred genotype data**.
 
 See `docs/SEED_PROVENANCE.md`.
 
@@ -113,7 +113,7 @@ Implemented **pigeon-specific single-locus** calculators:
 1. **Recessive red**: E/E, E/e, e/e, autosomal recessive (OMIA evidence).
 2. **Dilute**: D/D, D/d, d/d male ZZ; D/W, d/W female ZW, sex-linked recessive (University of Utah material).
 
-The engine returns 0–100% expected genotype/phenotype ratios **only when both genotype inputs are known**. `unknown`, unsupported loci, or unmodeled multi-locus interactions result in an explicit `insufficient` status and *no probabilities*. It never guesses genetic odds from observable pigeon color alone. Combined patterns, sex-linked locus linkage, epistasis, racing speed, inbreeding risk, health and offspring viability are outside the two-rule calculator.
+The engine returns 0–100% expected genotype/phenotype ratios **only when both genotype inputs are known**. `unknown`, unsupported loci, or unmodeled multi-locus interactions result in an explicit `insufficient` status and _no probabilities_. It never guesses genetic odds from observable pigeon color alone. Combined patterns, sex-linked locus linkage, epistasis, racing speed, inbreeding risk, health and offspring viability are outside the two-rule calculator.
 
 See `docs/GENETICS.md` for scientific references and test cases.
 
@@ -166,7 +166,6 @@ Tests cover autosomal and Z-linked inheritance, unknown genotypes, seed genealog
 - Uploaded pedigree source and design reference are retained under `data/sources/` for provenance.
 
 AVIGEN's software code in this archive is generated for this project; source documents retain their respective owners' rights.
-
 
 ## 10. Migrating from the original ZIP (important)
 

@@ -1,62 +1,416 @@
 /* Standalone, non-scaling pedigree. All namespaced rules intentionally avoid
    .ped-node / React Flow CSS from earlier AVIGEN patches. */
-.avtree-shell{position:relative;margin:18px 0 28px;color:#151515}
-.avtree-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:13px}
-.avtree-toolbar-title{display:flex;flex-direction:column;gap:4px}
-.avtree-toolbar-title strong{font:800 26px/1.2 'Space Grotesk',sans-serif}
-.avtree-toolbar-title small{font-size:12px;color:#79736c}
-.avtree-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.avtree-help{display:flex;align-items:center;gap:9px;margin-bottom:12px;background:#eee9e1;padding:12px 15px;border-radius:12px;color:#665f56;font-size:12px;line-height:1.5}
-.avtree-help svg{flex-shrink:0;color:#ff5722}
-.avtree-viewport{height:min(710px,75vh);min-height:490px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#b7a99a #f0ebe5;scrollbar-width:thin;position:relative;border:1px solid #e7ded2;border-radius:24px;background-color:#faf8f3;background-image:radial-gradient(#dcd7ce 0.75px,transparent 0.75px);background-size:22px 22px;cursor:grab;touch-action:pan-x pan-y;max-width:100%}
-.avtree-viewport.avtree-is-panning{cursor:grabbing;user-select:none}
-.avtree-plane{position:relative;min-width:100%;min-height:100%;isolation:isolate;overflow:visible}
-.avtree-links{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none}
-.avtree-link{fill:none;stroke:#91887f;stroke-width:2.25;vector-effect:non-scaling-stroke}
-.avtree-link-more{stroke:#ff5722;stroke-width:2.5;stroke-dasharray:7 8}
-.avtree-position{position:absolute;z-index:1;box-sizing:border-box}
-.avtree-card{all:unset;box-sizing:border-box;width:380px;height:276px;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px solid #e2ddd6;border-top:4px solid #aaa;border-radius:18px;box-shadow:0 9px 22px #11111112;cursor:pointer;color:#151515;text-align:left;transition:border-color .14s,box-shadow .14s;}
-.avtree-card:hover{border-color:#ff5722;box-shadow:0 10px 25px #ff572227}
-.avtree-card:focus-visible{outline:3px solid #ff5722;outline-offset:4px}
-.avtree-card-male{border-top-color:#69ace2}
-.avtree-card-female{border-top-color:#dc86a3}
-.avtree-card-selected{border:2px solid #ff5722;border-top:4px solid #ff5722}
-.avtree-card-top{display:flex;justify-content:space-between;align-items:center;min-height:30px;padding:6px 12px;background:#f6f3ef;font:800 10px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.07em}
-.avtree-card-male .avtree-card-top{background:#edf6fe}
-.avtree-card-female .avtree-card-top{background:#fcf0f4}
-.avtree-card-selected .avtree-card-top{background:#ff5722;color:white}
-.avtree-repeat{font-size:9px;padding:3px 6px;background:#f8dfd2;color:#a34325;border-radius:5px;letter-spacing:0}
-.avtree-card-main{display:flex;align-items:stretch;gap:13px;padding:10px 12px;flex:1 1 0;min-height:0;overflow:hidden}
-.avtree-photo{width:146px;min-width:146px;height:100%;min-height:0;overflow:hidden;border-radius:12px;background:#eee9e3}
-.avtree-photo .av-bird-artwork,.avtree-photo .av-bird-artwork>img{width:100%;height:100%;display:block;object-fit:cover}
-.avtree-photo .av-bird-artwork-label{font-size:8px;padding:4px 5px;max-width:calc(100% - 9px)}
-.avtree-summary{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1;min-width:0;overflow:hidden;padding-top:3px}
-.avtree-summary strong{font:800 18px/1.23 'Space Grotesk',sans-serif;letter-spacing:-.03em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
-.avtree-ring{font-size:11px;line-height:1.4;color:#70685f;overflow-wrap:anywhere}
-.avtree-sex{font:800 10px/1.5 'Plus Jakarta Sans',sans-serif;padding:4px 8px;border-radius:99px;background:#f0ede7;color:#534d45}
-.avtree-sex-male{background:#e8f3fe;color:#366c9b}
-.avtree-sex-female{background:#ffedf1;color:#aa597b}
-.avtree-trait{font-size:11px;line-height:1.3;color:#69625c;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-.avtree-trait b{color:#3d3833}
-.avtree-card-bottom{min-height:35px;border-top:1px solid #eeeae5;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;color:#f15b2c;font:800 11px/1.3 'Plus Jakarta Sans',sans-serif}
-.avtree-card-bottom span{display:flex;align-items:center;gap:7px}
-.avtree-more{height:52px;width:112px;background:#fff7f3;border:2px dashed #ff5722;color:#e55226;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:12px;cursor:pointer}
-.avtree-more:hover{background:#ffe9dc}
-.avtree-bottom-note{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#777;font-size:11px;margin-top:10px}
-.avtree-bottom-note span{display:flex;gap:7px;align-items:center}
-.avtree-bottom-note button{border:0;background:none;color:#bb451d;font-weight:800;font-size:11px;cursor:pointer}
-.avtree-overlay{position:fixed;z-index:10000;inset:0;background:#1714119c;display:flex;justify-content:flex-end;align-items:stretch}
-.avtree-inspector{overflow:auto;background:#faf8f5;width:min(460px,100vw);height:100%;padding:26px 30px;box-shadow:-20px 0 70px #0003}
-.avtree-inspector-header{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;color:#6d645a}
-.avtree-inspector-photo{height:300px;width:100%;overflow:hidden;border-radius:18px;margin:20px 0 15px}
-.avtree-inspector-photo .av-bird-artwork>img{object-fit:contain}
-.avtree-inspector h2{font-size:30px;line-height:1.1;margin:15px 0 7px}
-.avtree-inspector-ring{font-size:12px;color:#7b7269}
-.avtree-record-details{display:grid;grid-template-columns:100px 1fr;gap:10px 12px;border-top:1px solid #e4ded5;margin:16px 0;padding:16px 0}
-.avtree-record-details dt{font-weight:800;font-size:12px;color:#756d64}
-.avtree-record-details dd{font-size:12px;margin:0;overflow-wrap:anywhere}
-.avtree-notes{font-size:12px;color:#67625b}
-.avtree-inspector-actions{display:flex;flex-direction:column;gap:10px;margin:20px 0 30px}
-.avtree-inspector-actions .button{justify-content:center}
-.avtree-no-data{padding:70px 20px;text-align:center;color:#69625c}
-@media(max-width:730px){.avtree-toolbar-title strong{font-size:22px}.avtree-actions .button{padding:8px 10px;font-size:11px}.avtree-viewport{height:660px;min-height:460px}.avtree-inspector{padding:17px 19px}.avtree-help{font-size:11px}}
+.avtree-shell {
+  position: relative;
+  margin: 18px 0 28px;
+  color: #151515;
+}
+.avtree-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+.avtree-toolbar-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.avtree-toolbar-title strong {
+  font:
+    800 26px/1.2 'Space Grotesk',
+    sans-serif;
+}
+.avtree-toolbar-title small {
+  font-size: 12px;
+  color: #79736c;
+}
+.avtree-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.avtree-help {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  background: #eee9e1;
+  padding: 12px 15px;
+  border-radius: 12px;
+  color: #665f56;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.avtree-help svg {
+  flex-shrink: 0;
+  color: #ff5722;
+}
+.avtree-viewport {
+  height: min(710px, 75vh);
+  min-height: 490px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #b7a99a #f0ebe5;
+  scrollbar-width: thin;
+  position: relative;
+  border: 1px solid #e7ded2;
+  border-radius: 24px;
+  background-color: #faf8f3;
+  background-image: radial-gradient(#dcd7ce 0.75px, transparent 0.75px);
+  background-size: 22px 22px;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  max-width: 100%;
+}
+.avtree-viewport.avtree-is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+.avtree-plane {
+  position: relative;
+  min-width: 100%;
+  min-height: 100%;
+  isolation: isolate;
+  overflow: visible;
+}
+.avtree-links {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.avtree-link {
+  fill: none;
+  stroke: #91887f;
+  stroke-width: 2.25;
+  vector-effect: non-scaling-stroke;
+}
+.avtree-link-more {
+  stroke: #ff5722;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 8;
+}
+.avtree-position {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+}
+.avtree-card {
+  all: unset;
+  box-sizing: border-box;
+  width: 380px;
+  height: 276px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #e2ddd6;
+  border-top: 4px solid #aaa;
+  border-radius: 18px;
+  box-shadow: 0 9px 22px #11111112;
+  cursor: pointer;
+  color: #151515;
+  text-align: left;
+  transition:
+    border-color 0.14s,
+    box-shadow 0.14s;
+}
+.avtree-card:hover {
+  border-color: #ff5722;
+  box-shadow: 0 10px 25px #ff572227;
+}
+.avtree-card:focus-visible {
+  outline: 3px solid #ff5722;
+  outline-offset: 4px;
+}
+.avtree-card-male {
+  border-top-color: #69ace2;
+}
+.avtree-card-female {
+  border-top-color: #dc86a3;
+}
+.avtree-card-selected {
+  border: 2px solid #ff5722;
+  border-top: 4px solid #ff5722;
+}
+.avtree-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 30px;
+  padding: 6px 12px;
+  background: #f6f3ef;
+  font:
+    800 10px/1.2 'Plus Jakarta Sans',
+    sans-serif;
+  letter-spacing: 0.07em;
+}
+.avtree-card-male .avtree-card-top {
+  background: #edf6fe;
+}
+.avtree-card-female .avtree-card-top {
+  background: #fcf0f4;
+}
+.avtree-card-selected .avtree-card-top {
+  background: #ff5722;
+  color: white;
+}
+.avtree-repeat {
+  font-size: 9px;
+  padding: 3px 6px;
+  background: #f8dfd2;
+  color: #a34325;
+  border-radius: 5px;
+  letter-spacing: 0;
+}
+.avtree-card-main {
+  display: flex;
+  align-items: stretch;
+  gap: 13px;
+  padding: 10px 12px;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.avtree-photo {
+  width: 146px;
+  min-width: 146px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eee9e3;
+}
+.avtree-photo .av-bird-artwork,
+.avtree-photo .av-bird-artwork > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.avtree-photo .av-bird-artwork-label {
+  font-size: 8px;
+  padding: 4px 5px;
+  max-width: calc(100% - 9px);
+}
+.avtree-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-top: 3px;
+}
+.avtree-summary strong {
+  font:
+    800 18px/1.23 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -0.03em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.avtree-ring {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #70685f;
+  overflow-wrap: anywhere;
+}
+.avtree-sex {
+  font:
+    800 10px/1.5 'Plus Jakarta Sans',
+    sans-serif;
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: #f0ede7;
+  color: #534d45;
+}
+.avtree-sex-male {
+  background: #e8f3fe;
+  color: #366c9b;
+}
+.avtree-sex-female {
+  background: #ffedf1;
+  color: #aa597b;
+}
+.avtree-trait {
+  font-size: 11px;
+  line-height: 1.3;
+  color: #69625c;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.avtree-trait b {
+  color: #3d3833;
+}
+.avtree-card-bottom {
+  min-height: 35px;
+  border-top: 1px solid #eeeae5;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f15b2c;
+  font:
+    800 11px/1.3 'Plus Jakarta Sans',
+    sans-serif;
+}
+.avtree-card-bottom span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.avtree-more {
+  height: 52px;
+  width: 112px;
+  background: #fff7f3;
+  border: 2px dashed #ff5722;
+  color: #e55226;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+.avtree-more:hover {
+  background: #ffe9dc;
+}
+.avtree-bottom-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  color: #777;
+  font-size: 11px;
+  margin-top: 10px;
+}
+.avtree-bottom-note span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.avtree-bottom-note button {
+  border: 0;
+  background: none;
+  color: #bb451d;
+  font-weight: 800;
+  font-size: 11px;
+  cursor: pointer;
+}
+.avtree-overlay {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  background: #1714119c;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+.avtree-inspector {
+  overflow: auto;
+  background: #faf8f5;
+  width: min(460px, 100vw);
+  height: 100%;
+  padding: 26px 30px;
+  box-shadow: -20px 0 70px #0003;
+}
+.avtree-inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #6d645a;
+}
+.avtree-inspector-photo {
+  height: 300px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  margin: 20px 0 15px;
+}
+.avtree-inspector-photo .av-bird-artwork > img {
+  object-fit: contain;
+}
+.avtree-inspector h2 {
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 15px 0 7px;
+}
+.avtree-inspector-ring {
+  font-size: 12px;
+  color: #7b7269;
+}
+.avtree-record-details {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 10px 12px;
+  border-top: 1px solid #e4ded5;
+  margin: 16px 0;
+  padding: 16px 0;
+}
+.avtree-record-details dt {
+  font-weight: 800;
+  font-size: 12px;
+  color: #756d64;
+}
+.avtree-record-details dd {
+  font-size: 12px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.avtree-notes {
+  font-size: 12px;
+  color: #67625b;
+}
+.avtree-inspector-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 30px;
+}
+.avtree-inspector-actions .button {
+  justify-content: center;
+}
+.avtree-no-data {
+  padding: 70px 20px;
+  text-align: center;
+  color: #69625c;
+}
+@media (max-width: 730px) {
+  .avtree-toolbar-title strong {
+    font-size: 22px;
+  }
+  .avtree-actions .button {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  .avtree-viewport {
+    height: 660px;
+    min-height: 460px;
+  }
+  .avtree-inspector {
+    padding: 17px 19px;
+  }
+  .avtree-help {
+    font-size: 11px;
+  }
+}
