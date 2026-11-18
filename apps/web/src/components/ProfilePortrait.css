@@ -1,29 +1,74 @@
 /* Profile-only image treatment. No .bird-avatar class, so legacy size overrides don't apply. */
-.profile-page .av-profile-portrait{
-  display:block;position:relative;flex:0 0 228px;width:228px;height:190px;
-  overflow:hidden;border:1px solid #e2dbce;border-radius:20px;
-  background:#eeeae3;box-shadow:0 5px 18px rgba(34,29,21,.06);
+.profile-page .av-profile-portrait {
+  display: block;
+  position: relative;
+  flex: 0 0 228px;
+  width: 228px;
+  height: 190px;
+  overflow: hidden;
+  border: 1px solid #e2dbce;
+  border-radius: 20px;
+  background: #eeeae3;
+  box-shadow: 0 5px 18px rgba(34, 29, 21, 0.06);
 }
-.profile-page .av-profile-portrait .av-bird-artwork{
-  display:block;width:100%;height:100%;border-radius:inherit;
-  background:#eeeae3;
+.profile-page .av-profile-portrait .av-bird-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #eeeae3;
 }
 /* Important: never crop an uploaded bird photo or reference image inside the profile header. */
-.profile-page .av-profile-portrait .av-bird-artwork > img{
-  display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+.profile-page .av-profile-portrait .av-bird-artwork > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
-.profile-page .av-profile-portrait .av-bird-artwork-label{
-  bottom:8px;left:8px;max-width:calc(100% - 16px);font-size:9px;
+.profile-page .av-profile-portrait .av-bird-artwork-label {
+  bottom: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  font-size: 9px;
 }
-.profile-page .profile-header .profile-identity{flex:1 1 auto;min-width:0;gap:27px}
-.profile-page .profile-header .profile-identity>div:last-child{min-width:0}
-.profile-page .profile-header .profile-identity h1{overflow-wrap:break-word}
-@media(max-width:700px){
-  .profile-page .av-profile-portrait{flex-basis:128px;width:128px;height:140px;border-radius:15px}
-  .profile-page .profile-header .profile-identity{gap:15px}
+.profile-page .profile-header .profile-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 27px;
 }
-@media(max-width:420px){
-  .profile-page .av-profile-portrait{flex-basis:100px;width:100px;height:113px;border-radius:13px}
-  .profile-page .profile-header .profile-identity{gap:11px}
-  .profile-page .av-profile-portrait .av-bird-artwork-label{font-size:7px;line-height:1.1;padding:3px 5px;bottom:5px;left:5px}
+.profile-page .profile-header .profile-identity > div:last-child {
+  min-width: 0;
+}
+.profile-page .profile-header .profile-identity h1 {
+  overflow-wrap: break-word;
+}
+@media (max-width: 700px) {
+  .profile-page .av-profile-portrait {
+    flex-basis: 128px;
+    width: 128px;
+    height: 140px;
+    border-radius: 15px;
+  }
+  .profile-page .profile-header .profile-identity {
+    gap: 15px;
+  }
+}
+@media (max-width: 420px) {
+  .profile-page .av-profile-portrait {
+    flex-basis: 100px;
+    width: 100px;
+    height: 113px;
+    border-radius: 13px;
+  }
+  .profile-page .profile-header .profile-identity {
+    gap: 11px;
+  }
+  .profile-page .av-profile-portrait .av-bird-artwork-label {
+    font-size: 7px;
+    line-height: 1.1;
+    padding: 3px 5px;
+    bottom: 5px;
+    left: 5px;
+  }
 }

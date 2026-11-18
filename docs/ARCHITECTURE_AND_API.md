@@ -90,15 +90,15 @@ GET    /api/admin/audit
 
 ## Access control rules
 
-| Action | Anonymous | User | Admin |
-|---|---|---|---|
-| Read verified public birds | Yes | Yes | Yes |
-| Read other breeder private birds | No | No | Yes |
-| Create bird | No | Private draft | Verified public |
-| Edit published bird | No | No | Yes |
-| Approve public publishing | No | No | Yes |
-| Manage own collections | No | Yes | Yes |
-| Configure user roles | No | No | Yes |
+| Action                           | Anonymous | User          | Admin           |
+| -------------------------------- | --------- | ------------- | --------------- |
+| Read verified public birds       | Yes       | Yes           | Yes             |
+| Read other breeder private birds | No        | No            | Yes             |
+| Create bird                      | No        | Private draft | Verified public |
+| Edit published bird              | No        | No            | Yes             |
+| Approve public publishing        | No        | No            | Yes             |
+| Manage own collections           | No        | Yes           | Yes             |
+| Configure user roles             | No        | No            | Yes             |
 
 User sessions use `scrypt` salted password hashes, random opaque session tokens, and SHA-256 token hashes at rest. Cookie settings: HTTP-only, SameSite=Lax, Secure in production. Origin gating is performed on state-changing requests and permissions are rechecked server-side. Local files are served only through a permission-gated endpoint. Administrator privileges must be explicitly bootstrapped or granted by another admin. User-role changes revoke active sessions.
 
