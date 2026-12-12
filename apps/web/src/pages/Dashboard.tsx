@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Plus,
@@ -14,6 +14,7 @@ import {
   ChevronDown,
   Eye,
   NotebookPen,
+  Settings,
 } from 'lucide-react';
 import { useCurrentUser } from '../lib/useCurrentUser';
 import { useTabDirection } from '../lib/motion';
@@ -21,6 +22,8 @@ import TabIndicator from '../components/TabIndicator';
 import { BirdCard, Empty, ErrorBlock, Loading, SectionHeader, Status } from '../components/Common';
 import BirdForm from '../components/BirdForm';
 import GenotypeEditor from '../components/GenotypeEditor';
+import MyRequests from '../components/MyRequests';
+import UserAvatar from '../components/UserAvatar';
 import { get, post, del, request, type BirdDetail, type BirdSummary } from '../lib/api';
 type Collection = {
   id: string;
@@ -42,12 +45,21 @@ type Simulation = {
   damGenotype: string;
   createdAt: string;
 };
-const TAB_ORDER = ['birds', 'collections', 'breeding', 'simulations'];
+const RULE_TITLES: Record<string, string> = {
+  'recessive-red': 'Recessive red',
+  dilute: 'Z-linked dilute',
+};
+
+const TAB_ORDER = ['birds', 'collections', 'breeding', 'simulations', 'requests'];
 
 export default function Dashboard() {
   const { data: me, isLoading } = useCurrentUser();
   const user = me?.user;
-  const [tab, setTab] = useState('birds'),
+  const [searchParams] = useSearchParams();
+  const [tab, setTab] = useState(() => {
+      const requested = searchParams.get('tab') ?? '';
+      return TAB_ORDER.includes(requested) ? requested : 'birds';
+    }),
     [adding, setAdding] = useState(false),
     [editing, setEditing] = useState<string | null>(null),
     [editingGenes, setEditingGenes] = useState<string | null>(null),
@@ -109,8 +121,21 @@ export default function Dashboard() {
       <SectionHeader
         eyebrow={`Signed in as ${user.name}`}
         title="My aviary"
-        description="Your private breeding notebook, photo collection, and lineage library."
+        description="Your private breeding notebook, photo collection and lineage library."
       />
+      <Link to="/account" className="dashboard-profile">
+        <UserAvatar user={user} size={48} />
+        <span>
+          <strong>{user.name}</strong>
+          <small>
+            {[user.loftName, user.location].filter(Boolean).join(' · ') ||
+              'Add your loft name, location and a photo'}
+          </small>
+        </span>
+        <span className="dashboard-profile-edit">
+          <Settings size={15} /> Profile settings
+        </span>
+      </Link>
       <div className="dashboard-stats">
         <div>
           <Bird size={21} />
@@ -135,10 +160,11 @@ export default function Dashboard() {
       </div>
       <div className="dashboard-tabs">
         {[
-          ['birds', 'My Birds'],
+          ['birds', 'My birds'],
           ['collections', 'Collections'],
           ['breeding', 'Breeding'],
           ['simulations', 'Simulations'],
+          ['requests', 'Requests'],
         ].map(([key, label]) => (
           <button
             className={tab === key ? 'active' : ''}
@@ -313,7 +339,7 @@ export default function Dashboard() {
           <>
             <div className="dashboard-section-heading">
               <h2>Collections</h2>
-              <span className="muted">Group birds by loft, lineage, or project</span>
+              <span className="muted">Group birds by loft, lineage or project</span>
             </div>
             <form
               className="inline-form"
@@ -353,7 +379,7 @@ export default function Dashboard() {
                       title="Delete collection"
                       className="icon-button"
                       onClick={() => {
-                        if (window.confirm('Delete collection? Birds will be preserved.'))
+                        if (window.confirm('Delete this collection? The birds in it will be kept.'))
                           act(() => del(`/collections/${c.id}`), [['collections']]);
                       }}
                     >
@@ -533,7 +559,7 @@ export default function Dashboard() {
                 <div className="saved-sim" key={s.id}>
                   <FlaskConical size={19} />
                   <div>
-                    <strong>{s.ruleKey}</strong>
+                    <strong>{RULE_TITLES[s.ruleKey] ?? s.ruleKey}</strong>
                     <p>
                       {s.sireGenotype} ♂ × {s.damGenotype} ♀
                     </p>
@@ -548,6 +574,7 @@ export default function Dashboard() {
             {!sims?.items.length && <Empty title="No saved simulations" />}
           </>
         )}
+        {tab === 'requests' && <MyRequests />}
       </div>
     </div>
   );

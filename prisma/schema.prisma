@@ -29,6 +29,12 @@ enum InheritanceType {
   AUTOSOMAL_RECESSIVE
   Z_LINKED_RECESSIVE
 }
+enum BirdRequestStatus {
+  OPEN
+  IN_REVIEW
+  ADDED
+  DECLINED
+}
 enum ClutchStatus {
   PLANNED
   LAID
@@ -42,6 +48,12 @@ model User {
   email String @unique
   passwordHash String
   role Role @default(USER)
+  // Profile. The photo is a square image stored in uploads/avatars.
+  avatarFile String?
+  loftName String?
+  location String?
+  bio String?
+  website String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   sessions Session[]
@@ -50,6 +62,7 @@ model User {
   breedingPairs BreedingPair[]
   simulations Simulation[]
   auditLogs AuditLog[] @relation("AuditActor")
+  birdRequests BirdRequest[]
 }
 
 model Session {
@@ -59,6 +72,9 @@ model Session {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   expiresAt DateTime
   createdAt DateTime @default(now())
+  // Shown on the profile's "Signed-in devices" list.
+  userAgent String?
+  lastSeenAt DateTime @default(now())
   @@index([userId])
   @@index([expiresAt])
 }
@@ -258,4 +274,23 @@ model AuditLog {
   details Json?
   createdAt DateTime @default(now())
   @@index([createdAt])
+}
+
+// A visitor's request for a bird that is not in the directory yet; reviewed by administrators.
+model BirdRequest {
+  id String @id @default(cuid())
+  birdName String
+  ringNumber String?
+  details String?
+  contactName String?
+  contactEmail String?
+  source String @default("FORM")
+  status BirdRequestStatus @default(OPEN)
+  adminNote String?
+  userId String?
+  user User? @relation(fields:[userId],references:[id],onDelete:SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status,createdAt])
+  @@index([userId])
 }

@@ -15,7 +15,7 @@
       "loft": "U LOFT",
       "country": "Pakistan",
       "region": "Karachi",
-      "notes": "Direct to breeding. Source page 9 repeats this ring number with the distinct title BLUE BLADE; the conflicting title is flagged for manual review, not merged as a verified alias."
+      "notes": "Direct to breeding. Source page 9 repeats this ring number under the title BLUE BLADE and marks the bird as a cock (M); the conflicting title and sex are flagged for manual review, not merged as a verified alias."
     },
     {
       "key": "bh_sire",
@@ -108,7 +108,7 @@
     },
     {
       "key": "bh_a3",
-      "ringNumber": "BE 19-6502227",
+      "ringNumber": "BE 19-6052227",
       "name": "Brother Zwartkop",
       "sex": "MALE",
       "page": 3,
@@ -149,7 +149,7 @@
     {
       "key": "bh_a7",
       "ringNumber": "BE 10-3047156",
-      "name": "Ijzeren As Jr",
+      "name": "IJzeren As Jr",
       "sex": "MALE",
       "page": 3,
       "father": "bh_b12",
@@ -196,7 +196,7 @@
     {
       "key": "bh_b4",
       "ringNumber": "BE 16-6071542",
-      "name": "Golden Olr — Hen",
+      "name": "Golden OLR Hen",
       "sex": "FEMALE",
       "page": 3,
       "father": null,
@@ -232,7 +232,7 @@
     {
       "key": "bh_b8",
       "ringNumber": "NL 07-2145150",
-      "name": "Zlataan",
+      "name": "Zlatan",
       "sex": "MALE",
       "page": 3,
       "father": null,
@@ -268,7 +268,7 @@
     {
       "key": "bh_b12",
       "ringNumber": "BE 01-4424769",
-      "name": "Ijzeren As",
+      "name": "IJzeren As",
       "sex": "MALE",
       "page": 3,
       "father": null,
@@ -323,7 +323,7 @@
       "father": "hera_a1",
       "mother": "hera_a2",
       "country": "Netherlands",
-      "notes": "The sire box is named GOLDEN HERA; this is not necessarily a unique registered alias."
+      "notes": "Father of Golden Hera (NL 25-6420988). Performance-bred cock from the Hercules (Mast-Schaper Pigeons) long-distance family."
     },
     {
       "key": "hera_dam",
@@ -339,13 +339,13 @@
     {
       "key": "hera_a1",
       "ringNumber": "NL 21-1500034",
-      "name": "Third Hercules",
+      "name": "Grandson of Hercules",
       "sex": "MALE",
       "page": 4,
       "father": "hera_b1",
       "mother": "hera_b2",
       "country": "Netherlands",
-      "loft": "Mast-Schoaper Pigeons"
+      "loft": "Mast-Schaper Pigeons"
     },
     {
       "key": "hera_a2",
@@ -370,7 +370,7 @@
     {
       "key": "hera_a4",
       "ringNumber": "NL 27-2005614",
-      "name": "NPO St. Vincent 34",
+      "name": "34th NPO St. Vincent",
       "sex": "FEMALE",
       "page": 4,
       "father": "hera_b7",
@@ -465,8 +465,8 @@
     },
     {
       "key": "harry_sire",
-      "ringNumber": "DV 03415-20-2018",
-      "name": "Ringlose 12 — Inbred Line",
+      "ringNumber": "DV 03145-20-2018",
+      "name": "Inbred Ringlose 12",
       "sex": "MALE",
       "page": 5,
       "father": "harry_a1",
@@ -487,8 +487,8 @@
     },
     {
       "key": "harry_a1",
-      "ringNumber": "03415-10-26",
-      "name": "Ringlose 12 — Descendant",
+      "ringNumber": "03145-10-26",
+      "name": "Double Grandson of Ringlose 12",
       "sex": "MALE",
       "page": 5,
       "father": "harry_b1",
@@ -496,8 +496,8 @@
     },
     {
       "key": "harry_a2",
-      "ringNumber": "03415-14-506",
-      "name": "Ringlose — Inbred Line",
+      "ringNumber": "03145-14-506",
+      "name": "Inbred Ringlose",
       "sex": "FEMALE",
       "page": 5,
       "father": "harry_b3",
@@ -506,7 +506,7 @@
     {
       "key": "harry_a3",
       "ringNumber": "NL 09-1375380",
-      "name": "International Jonge Bliksem",
+      "name": "Inbred Jonge Bliksem",
       "sex": "MALE",
       "page": 5,
       "father": "harry_b5",
@@ -552,8 +552,8 @@
     },
     {
       "key": "harry_b4",
-      "ringNumber": "03415-11-69",
-      "name": "Grandchild of Eurostar 802",
+      "ringNumber": "03145-11-69",
+      "name": "Granddaughter of Eurostar 802",
       "sex": "FEMALE",
       "page": 5,
       "father": null,
@@ -654,7 +654,7 @@
     },
     {
       "key": "silver_a3",
-      "ringNumber": "BE 12-62260513",
+      "ringNumber": "BE 12-6260513",
       "name": "Son of BamBam",
       "sex": "MALE",
       "page": 10,
@@ -687,7 +687,7 @@
     {
       "key": "silver_b2",
       "ringNumber": "DV 04585-13-342",
-      "name": "Daughter of Olympic Rosita",
+      "name": "Daughter of Olympic Rosita’s Brother",
       "sex": "FEMALE",
       "page": 10,
       "father": "silver_c3",
@@ -727,7 +727,7 @@
     {
       "key": "silver_b6",
       "ringNumber": "BE 02-6196716",
-      "name": "BamBam — Noyon Line",
+      "name": "BamBam (2× 1st Noyon)",
       "sex": "FEMALE",
       "page": 10,
       "father": "silver_c11",
@@ -747,7 +747,7 @@
     {
       "key": "silver_b8",
       "ringNumber": "BE 11-6275731",
-      "name": "Meeuwke Orleans",
+      "name": "Meeuwke Orléans",
       "sex": "FEMALE",
       "page": 10,
       "father": "silver_c15",
@@ -793,7 +793,7 @@
     {
       "key": "silver_c5",
       "ringNumber": "DV 04585-13-358",
-      "name": "Brother of Olympic Rosita — Son",
+      "name": "Son of Olympic Rosita’s Brother",
       "sex": "MALE",
       "page": 10,
       "father": null,
@@ -802,7 +802,7 @@
     {
       "key": "silver_c6",
       "ringNumber": "DV 04585-16-65",
-      "name": "Inbred Goede Rode Line",
+      "name": "Inbred to Goede Rode",
       "sex": "FEMALE",
       "page": 10,
       "father": null,
@@ -811,7 +811,7 @@
     {
       "key": "silver_c7",
       "ringNumber": "NL 15-1898024",
-      "name": "Rode Lambrechts — Line",
+      "name": "Rode Lambrechts",
       "sex": "MALE",
       "page": 10,
       "father": null,
@@ -829,16 +829,17 @@
     {
       "key": "silver_c9",
       "ringNumber": "BE 03-6193687",
-      "name": "37prz 19 per 10-tal",
+      "name": "Wijnants-Geudens — Cock",
       "sex": "MALE",
       "page": 10,
       "father": null,
-      "mother": null
+      "mother": null,
+      "notes": "Source label: “37prz, 19 per 10-tal” — 37 prizes, 19 of them in the top 10%."
     },
     {
       "key": "silver_c10",
       "ringNumber": "BE 01-6095390",
-      "name": "Wijnants-Guedens — Hen",
+      "name": "Wijnants-Geudens — Hen",
       "sex": "FEMALE",
       "page": 10,
       "father": null,
@@ -883,7 +884,7 @@
     {
       "key": "silver_c15",
       "ringNumber": "BE 04-6318851",
-      "name": "Zwarte Orleans",
+      "name": "Zwarte Orléans",
       "sex": "MALE",
       "page": 10,
       "father": null,
@@ -900,7 +901,7 @@
     },
     {
       "key": "redblade",
-      "ringNumber": "089 M",
+      "ringNumber": "089",
       "name": "Red Blade",
       "sex": "MALE",
       "page": 2,
@@ -914,36 +915,40 @@
     {
       "key": "redro",
       "ringNumber": "RO 25-218972",
-      "name": "Romanian Racing Pigeon · RO 25-218972",
+      "name": "Top 72",
       "sex": "FEMALE",
       "page": 8,
       "father": null,
       "mother": null,
-      "notes": "Romanian pedigree page 8; ancestry still awaiting verified transcription.",
-      "country": "Romania"
+      "notes": "Inbred to Koendersul. Daughter of 10 Ace Fond Horodnic (OLR 2024). Ancestry on source page 8 still awaiting verified transcription.",
+      "country": "Romania",
+      "loft": "Barboi Lucian"
     },
     {
       "key": "ro99981",
       "ringNumber": "RO 22-99981",
-      "name": "Romanian Racing Pigeon · RO 22-99981",
+      "name": "Porsche Boy",
       "sex": "MALE",
       "page": 11,
       "father": null,
       "mother": null,
-      "notes": "Romanian pedigree page 11; ancestry still awaiting verified transcription.",
-      "country": "Romania"
+      "notes": "Brother to 29th Final, Fast Pigeons 2023 (503 km). Ancestry on source page 11 still awaiting verified transcription.",
+      "country": "Romania",
+      "loft": "Antofie Family Loft",
+      "color": "Blue white flight"
     },
     {
       "key": "yellow",
       "ringNumber": "PK-25-115-5511",
-      "name": "Yellow Loft Racing Pigeon",
+      "name": "Steffl × Sedna",
       "sex": "UNKNOWN",
       "page": 1,
       "father": null,
       "mother": null,
-      "loft": "Yellow Loft",
+      "loft": "Yellow Loft Pigeons",
       "country": "Pakistan",
-      "notes": "Page 1 main pigeon ring and ancestry; sex and parent links not yet verified."
+      "notes": "SG Steffl × Sedna cross, inbred to Sedna (1st International Narbonne). Sex and parent links on source page 1 not yet verified.",
+      "region": "Karachi"
     }
   ],
   "displayNamePolicy": "Display titles are corrected descriptions only. Never substitute invented bird nicknames. Ring numbers remain authoritative; source pedigree wording is preserved as an alias when updating an existing database."

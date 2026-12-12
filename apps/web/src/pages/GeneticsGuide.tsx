@@ -25,7 +25,7 @@ export default function GeneticsGuide() {
       <SectionHeader
         eyebrow="Genetics guide"
         title="Understanding inheritance"
-        description="A breeder-friendly introduction to pedigree records, genotype probabilities, and honest scientific limitations."
+        description="A breeder-friendly introduction to pedigree records, genotype probabilities and honest scientific limitations."
       />
       <div className="guide-grid">
         <article className="article-card">
@@ -33,7 +33,7 @@ export default function GeneticsGuide() {
             <BookOpen className="guide-section-icon" />
             <h2>Phenotype vs. genotype</h2>
             <p>
-              <strong>Phenotype</strong> is what you can observe, like the color and wing pattern.{' '}
+              <strong>Phenotype</strong> is what you can observe, like the colour and wing pattern.{' '}
               <strong>Genotype</strong> describes the underlying alleles a bird carries. Many
               recessive traits can be invisible in a carrier.
             </p>
@@ -42,7 +42,7 @@ export default function GeneticsGuide() {
             <Dna className="guide-section-icon" />
             <h2>Autosomal recessive red</h2>
             <p>
-              The classical E color locus includes recessive red alleles. A pigeon with two
+              The classical E colour locus includes recessive red alleles. A pigeon with two
               recessive copies can display recessive red even when other loci influence its
               underlying pattern. For a single heterozygous pairing, E/e × E/e, genotypes are
               expected in a 1:2:1 ratio.
@@ -76,10 +76,10 @@ export default function GeneticsGuide() {
             <AlertCircle className="guide-section-icon" />
             <h2>What AVIGEN does not predict</h2>
             <p>
-              Racing speed, survival, genetic health, and complete plumage color cannot be computed
-              from an incomplete pedigree or a single-locus model. Color and dilute loci can be
-              linked; independence between them must not be assumed. Unknown genotype is not the
-              same as wild-type genotype.
+              Racing speed, survival, genetic health and complete plumage colour cannot be computed
+              from an incomplete pedigree or a single-locus model. Colour and dilute loci can be
+              linked, so they must not be assumed to be independent. An unknown genotype is not the
+              same as a wild-type genotype.
             </p>
           </div>
         </article>
@@ -87,8 +87,7 @@ export default function GeneticsGuide() {
           <div className="sidebar-card">
             <h3>Reference materials</h3>
             <p>
-              AVIGEN's initial genetics engine uses documented resources, not fabricated
-              probabilities.
+              AVIGEN’s genetics engine is built on documented sources, not invented probabilities.
             </p>
             {references.map((r) => (
               <a

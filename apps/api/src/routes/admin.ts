@@ -1,22 +1,24 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../lib/db.js';
-import { requireAdmin } from '../lib/auth.js';
+import { avatarUrl, requireAdmin } from '../lib/auth.js';
 import { route, HttpError, numberParam } from '../lib/http.js';
 const router = Router();
 router.use(requireAdmin);
 router.get(
   '/stats',
   route(async (_req, res) => {
-    const [birds, publicBirds, pending, users, collections, simulations] = await Promise.all([
-      prisma.bird.count(),
-      prisma.bird.count({ where: { visibility: 'PUBLIC', verificationStatus: 'VERIFIED' } }),
-      prisma.bird.count({ where: { verificationStatus: 'PENDING' } }),
-      prisma.user.count(),
-      prisma.collection.count(),
-      prisma.simulation.count(),
-    ]);
-    res.json({ birds, publicBirds, pending, users, collections, simulations });
+    const [birds, publicBirds, pending, users, collections, simulations, openRequests] =
+      await Promise.all([
+        prisma.bird.count(),
+        prisma.bird.count({ where: { visibility: 'PUBLIC', verificationStatus: 'VERIFIED' } }),
+        prisma.bird.count({ where: { verificationStatus: 'PENDING' } }),
+        prisma.user.count(),
+        prisma.collection.count(),
+        prisma.simulation.count(),
+        prisma.birdRequest.count({ where: { status: { in: ['OPEN', 'IN_REVIEW'] } } }),
+      ]);
+    res.json({ birds, publicBirds, pending, users, collections, simulations, openRequests });
   }),
 );
 router.get(
@@ -129,12 +131,20 @@ router.get(
         email: true,
         role: true,
         createdAt: true,
+        updatedAt: true,
+        avatarFile: true,
+        loftName: true,
         _count: { select: { birds: true, collections: true } },
       },
       take: 100,
       orderBy: { createdAt: 'desc' },
     });
-    res.json({ items });
+    res.json({
+      items: items.map(({ avatarFile, updatedAt, ...u }) => ({
+        ...u,
+        avatarUrl: avatarUrl({ id: u.id, avatarFile, updatedAt }),
+      })),
+    });
   }),
 );
 router.patch(
@@ -293,6 +303,62 @@ router.get(
       include: { actor: { select: { name: true, email: true } } },
     });
     res.json({ items });
+  }),
+);
+const requestStatuses = ['OPEN', 'IN_REVIEW', 'ADDED', 'DECLINED'] as const;
+router.get(
+  '/requests',
+  route(async (req, res) => {
+    const page = numberParam(req.query.page, 1, 1, 100000),
+      pageSize = 20,
+      status = String(req.query.status ?? '');
+    const where = (requestStatuses as readonly string[]).includes(status)
+      ? { status: status as (typeof requestStatuses)[number] }
+      : {};
+    const [total, items] = await prisma.$transaction([
+      prisma.birdRequest.count({ where }),
+      prisma.birdRequest.findMany({
+        where,
+        include: { user: { select: { name: true, email: true } } },
+        take: pageSize,
+        skip: (page - 1) * pageSize,
+        orderBy: { createdAt: 'desc' },
+      }),
+    ]);
+    res.json({ items, total, page, pageSize, totalPages: Math.ceil(total / pageSize) });
+  }),
+);
+router.patch(
+  '/requests/:id',
+  route(async (req, res) => {
+    const data = z
+      .object({
+        status: z.enum(requestStatuses).optional(),
+        adminNote: z.string().trim().max(2000).nullish(),
+      })
+      .parse(req.body);
+    const existing = await prisma.birdRequest.findUnique({ where: { id: req.params.id } });
+    if (!existing) throw new HttpError(404, 'Request not found.');
+    const updated = await prisma.$transaction(async (tx) => {
+      const updated = await tx.birdRequest.update({
+        where: { id: existing.id },
+        data: {
+          ...(data.status ? { status: data.status } : {}),
+          ...(data.adminNote !== undefined ? { adminNote: data.adminNote || null } : {}),
+        },
+      });
+      await tx.auditLog.create({
+        data: {
+          actorId: req.authUser!.id,
+          action: 'BIRD_REQUEST_UPDATED',
+          entityType: 'BirdRequest',
+          entityId: existing.id,
+          details: { from: existing.status, to: updated.status },
+        },
+      });
+      return updated;
+    });
+    res.json(updated);
   }),
 );
 export default router;

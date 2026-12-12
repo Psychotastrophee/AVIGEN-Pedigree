@@ -1,12 +1,22 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, ChevronLeft, ChevronRight, X, Filter } from 'lucide-react';
+import {
+  Search,
+  SlidersHorizontal,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Filter,
+  MessageSquarePlus,
+} from 'lucide-react';
 import { get, params, type Paginated, type BirdSummary } from '../lib/api';
 import { BirdCard, Loading, ErrorBlock, Empty, SectionHeader } from '../components/Common';
+import RequestBirdDialog from '../components/RequestBirdDialog';
 export default function Birds() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [q, setQ] = useState(searchParams.get('q') || '');
+  const [requesting, setRequesting] = useState(false);
   // Open the filter panel when the page is loaded with a filter already applied.
   const [filtersOpen, setFiltersOpen] = useState(() =>
     ['sex', 'country', 'color', 'hasPedigree'].some((k) => !!searchParams.get(k)),
@@ -50,7 +60,7 @@ export default function Birds() {
           <Search size={18} />
           <input
             aria-label="Search birds"
-            placeholder="Search by ring number, name, or alias…"
+            placeholder="Search by ring number, name or alias…"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
@@ -131,7 +141,12 @@ export default function Birds() {
           <Filter size={14} />{' '}
           {data ? `${data.total} ${data.total === 1 ? 'bird' : 'birds'}` : 'Loading records…'}
         </span>
-        <span>Only administrator-verified records are listed</span>
+        <span>
+          Only administrator-verified records are listed ·{' '}
+          <button type="button" className="link-button" onClick={() => setRequesting(true)}>
+            Missing a bird? Request it
+          </button>
+        </span>
       </div>
       {isLoading ? (
         <Loading />
@@ -144,10 +159,15 @@ export default function Birds() {
           ))}
         </div>
       ) : (
-        <Empty
-          title="No birds match your search"
-          description="Try removing a filter or searching another ring number."
-        />
+        <div className="directory-empty">
+          <Empty
+            title="No birds match your search"
+            description="Try removing a filter or searching by ring number. If the bird isn’t in the directory yet, ask us to add it."
+          />
+          <button className="button button-dark" onClick={() => setRequesting(true)}>
+            <MessageSquarePlus size={17} /> Request this bird
+          </button>
+        </div>
       )}
       {!!data && data.totalPages > 1 && (
         <div className="pagination">
@@ -170,6 +190,11 @@ export default function Birds() {
           </button>
         </div>
       )}
+      <RequestBirdDialog
+        open={requesting}
+        initialName={searchParams.get('q') || ''}
+        onClose={() => setRequesting(false)}
+      />
     </div>
   );
 }

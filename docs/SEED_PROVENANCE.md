@@ -23,3 +23,17 @@
 The PDF can contain misspellings, transcription ambiguities, and atypical notation. Ring strings are stored exactly as transcribed where practical; some documents use `V` or female pictograms for hens. `ringNumber` is searchable but deliberately **not** a global primary key. Two birds from different issuers could otherwise collide.
 
 The database's bird primary key is `Bird.id`, and `fatherId` / `motherId` are nullable foreign keys to `Bird.id`. A lineage is a graph, not an independent duplicate of every ancestor per pedigree sheet.
+
+## Name and ring corrections (December 2026)
+
+Every seeded name and ring was re-read against the rendered PDF pages. 28 records were corrected in `pedigree-transcriptions.json`, for example:
+
+- Page 3 (Blue Hope): `IJzeren As` and `IJzeren As Jr` (Dutch capital IJ), `Zlatan`, `Golden OLR Hen`, and ring `BE 19-6052227`.
+- Page 4 (Golden Hera): `Grandson of Hercules` (loft Mast-Schaper Pigeons) and `34th NPO St. Vincent`.
+- Page 5 (Star Harry): the Ringlose 12 line (`Inbred Ringlose 12`, `Double Grandson of Ringlose 12`, `Inbred Ringlose`), `Inbred Jonge Bliksem`, `Granddaughter of Eurostar 802`, and their `03145-…` rings.
+- Page 10 (Silver Stone): `Meeuwke Orléans`, `Zwarte Orléans`, `Rode Lambrechts`, `BamBam (2× 1st Noyon)`, the Olympic Rosita's Brother line, the two Wijnants-Geudens birds, and ring `BE 12-6260513`.
+- Title records: `Top 72`, `Porsche Boy`, `Steffl × Sedna` and `Red Blade` (ring `089`), with their lofts and notes.
+
+Spellings that look unusual but are printed that way on the source (for example `Hr Beautyful`, `Tweezentestigue`) were kept.
+
+Existing databases are brought up to date with `npm run db:refresh-names`. It reads `data/sample-data/display-name-corrections.json` and changes a bird only while its name still matches the old seeded value, so names edited by an administrator and birds added by users are never overwritten. The old name is kept as an alias so searches for it still work, and a ring is only replaced while it still equals the old seeded ring. Running it again changes nothing.

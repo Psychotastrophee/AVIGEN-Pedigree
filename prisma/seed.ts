@@ -43,7 +43,7 @@ async function main() {
       title: 'Recessive red (E locus)',
       inheritance: InheritanceType.AUTOSOMAL_RECESSIVE,
       description:
-        'Autosomal recessive e allele; two copies required to express recessive red. Other color and pattern genes are not modeled.',
+        'Autosomal recessive e allele; two copies required to express recessive red. Other colour and pattern genes are not modelled.',
       sourceUrl: 'https://omia.org/OMIA002190/8932/',
     },
     {
@@ -51,7 +51,7 @@ async function main() {
       title: 'Dilute (Z-linked)',
       inheritance: InheritanceType.Z_LINKED_RECESSIVE,
       description:
-        'Z-linked dilute allele; male pigeons are ZZ, females ZW. This single-locus engine does not predict linked color combinations.',
+        'Z-linked dilute allele; male pigeons are ZZ, females ZW. This single-locus engine does not predict linked colour combinations.',
       sourceUrl: 'https://learn.genetics.utah.edu/content/pigeons/dilute/',
     },
   ])

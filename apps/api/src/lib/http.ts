@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction, RequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { Prisma } from '@prisma/client';
+import { MulterError } from 'multer';
 
 export class HttpError extends Error {
   constructor(
@@ -29,6 +30,23 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
       return res.status(400).json({ error: 'Invalid relationship or referenced record.' });
     if (err.code === 'P2025') return res.status(404).json({ error: 'Record not found.' });
   }
+  // Upload problems (file too large, too many files) are the client's to fix.
+  if (err instanceof MulterError)
+    return res.status(err.code === 'LIMIT_FILE_SIZE' ? 413 : 400).json({
+      error:
+        err.code === 'LIMIT_FILE_SIZE'
+          ? 'That file is too large.'
+          : err.code === 'LIMIT_FILE_COUNT' || err.code === 'LIMIT_UNEXPECTED_FILE'
+            ? 'Too many files, or a file in an unexpected field.'
+            : 'The upload could not be read.',
+    });
+  // Body-parser errors (malformed JSON, body too large) carry a 4xx status.
+  const status = (err as { status?: unknown; expose?: unknown })?.status;
+  if (typeof status === 'number' && status >= 400 && status < 500)
+    return res.status(status).json({
+      error: status === 413 ? 'The request is too large.' : 'The request could not be read.',
+    });
+  // Never send internal details to the client; they go to the server log only.
   console.error('[api-error]', err);
   return res.status(500).json({ error: 'Unexpected server error.' });
 }

@@ -1,12 +1,19 @@
-import 'dotenv/config';
+import './lib/env.js';
 import { prisma } from './lib/db.js';
 import { passwordHash } from './lib/auth.js';
+import { weakPasswordReason } from './lib/security.js';
 async function main() {
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase(),
     password = process.env.ADMIN_PASSWORD;
   if (!email || !password || password.length < 14 || password.includes('replace_with'))
     throw new Error(
       'Set unique ADMIN_EMAIL and ADMIN_PASSWORD (at least 14 characters) in .env before creating the administrator.',
+    );
+  // The example values from .env.example are public, so they must never become real credentials.
+  const weak = weakPasswordReason(password, email);
+  if (weak || email.endsWith('@example.com'))
+    throw new Error(
+      `Choose a private administrator email and a strong, unique ADMIN_PASSWORD. ${weak ?? 'example.com addresses are placeholders.'}`,
     );
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing)

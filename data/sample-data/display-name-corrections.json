@@ -180,11 +180,6 @@
     "display": "Brother of Olympic Rosita — Son"
   },
   {
-    "key": "silver_c6",
-    "previous": "Inbred to Goede Rode",
-    "display": "Inbred Goede Rode Line"
-  },
-  {
     "key": "silver_c7",
     "previous": "Rode Lambrechts St",
     "display": "Rode Lambrechts — Line"
@@ -213,5 +208,185 @@
     "key": "yellow",
     "previous": "Yellow Loft Pedigree",
     "display": "Yellow Loft Racing Pigeon"
+  },
+  {
+    "key": "bh_a3",
+    "previous": "Brother Zwartkop",
+    "display": "Brother Zwartkop",
+    "previousRing": "BE 19-6502227",
+    "ringNumber": "BE 19-6052227"
+  },
+  {
+    "key": "bh_a7",
+    "previous": "Ijzeren As Jr",
+    "display": "IJzeren As Jr"
+  },
+  {
+    "key": "bh_b4",
+    "previous": "Golden Olr — Hen",
+    "display": "Golden OLR Hen"
+  },
+  {
+    "key": "bh_b8",
+    "previous": "Zlataan",
+    "display": "Zlatan"
+  },
+  {
+    "key": "bh_b12",
+    "previous": "Ijzeren As",
+    "display": "IJzeren As"
+  },
+  {
+    "key": "bluehope",
+    "previous": "Blue Hope",
+    "display": "Blue Hope",
+    "set": {
+      "notes": "Direct to breeding. Source page 9 repeats this ring number under the title BLUE BLADE and marks the bird as a cock (M); the conflicting title and sex are flagged for manual review, not merged as a verified alias."
+    }
+  },
+  {
+    "key": "hera_sire",
+    "previous": "Sire of Golden Hera",
+    "display": "Sire of Golden Hera",
+    "set": {
+      "notes": "Father of Golden Hera (NL 25-6420988). Performance-bred cock from the Hercules (Mast-Schaper Pigeons) long-distance family."
+    }
+  },
+  {
+    "key": "hera_a1",
+    "previous": "Third Hercules",
+    "display": "Grandson of Hercules",
+    "set": {
+      "loft": "Mast-Schaper Pigeons"
+    }
+  },
+  {
+    "key": "hera_a4",
+    "previous": "NPO St. Vincent 34",
+    "display": "34th NPO St. Vincent"
+  },
+  {
+    "key": "harry_sire",
+    "previous": "Ringlose 12 — Inbred Line",
+    "display": "Inbred Ringlose 12",
+    "previousRing": "DV 03415-20-2018",
+    "ringNumber": "DV 03145-20-2018"
+  },
+  {
+    "key": "harry_a1",
+    "previous": "Ringlose 12 — Descendant",
+    "display": "Double Grandson of Ringlose 12",
+    "previousRing": "03415-10-26",
+    "ringNumber": "03145-10-26"
+  },
+  {
+    "key": "harry_a2",
+    "previous": "Ringlose — Inbred Line",
+    "display": "Inbred Ringlose",
+    "previousRing": "03415-14-506",
+    "ringNumber": "03145-14-506"
+  },
+  {
+    "key": "harry_a3",
+    "previous": "International Jonge Bliksem",
+    "display": "Inbred Jonge Bliksem"
+  },
+  {
+    "key": "harry_b4",
+    "previous": "Grandchild of Eurostar 802",
+    "display": "Granddaughter of Eurostar 802",
+    "previousRing": "03415-11-69",
+    "ringNumber": "03145-11-69"
+  },
+  {
+    "key": "silver_a3",
+    "previous": "Son of BamBam",
+    "display": "Son of BamBam",
+    "previousRing": "BE 12-62260513",
+    "ringNumber": "BE 12-6260513"
+  },
+  {
+    "key": "silver_b2",
+    "previous": "Daughter of Olympic Rosita",
+    "display": "Daughter of Olympic Rosita’s Brother"
+  },
+  {
+    "key": "silver_b6",
+    "previous": "BamBam — Noyon Line",
+    "display": "BamBam (2× 1st Noyon)"
+  },
+  {
+    "key": "silver_b8",
+    "previous": "Meeuwke Orleans",
+    "display": "Meeuwke Orléans"
+  },
+  {
+    "key": "silver_c5",
+    "previous": "Brother of Olympic Rosita — Son",
+    "display": "Son of Olympic Rosita’s Brother"
+  },
+  {
+    "key": "silver_c6",
+    "previous": "Inbred Goede Rode Line",
+    "display": "Inbred to Goede Rode"
+  },
+  {
+    "key": "silver_c7",
+    "previous": "Rode Lambrechts — Line",
+    "display": "Rode Lambrechts"
+  },
+  {
+    "key": "silver_c9",
+    "previous": "37prz 19 per 10-tal",
+    "display": "Wijnants-Geudens — Cock",
+    "set": {
+      "notes": "Source label: “37prz, 19 per 10-tal” — 37 prizes, 19 of them in the top 10%."
+    }
+  },
+  {
+    "key": "silver_c10",
+    "previous": "Wijnants-Guedens — Hen",
+    "display": "Wijnants-Geudens — Hen"
+  },
+  {
+    "key": "silver_c15",
+    "previous": "Zwarte Orleans",
+    "display": "Zwarte Orléans"
+  },
+  {
+    "key": "redblade",
+    "previous": "Red Blade",
+    "display": "Red Blade",
+    "previousRing": "089 M",
+    "ringNumber": "089"
+  },
+  {
+    "key": "redro",
+    "previous": "Romanian Racing Pigeon · RO 25-218972",
+    "display": "Top 72",
+    "set": {
+      "loft": "Barboi Lucian",
+      "notes": "Inbred to Koendersul. Daughter of 10 Ace Fond Horodnic (OLR 2024). Ancestry on source page 8 still awaiting verified transcription."
+    }
+  },
+  {
+    "key": "ro99981",
+    "previous": "Romanian Racing Pigeon · RO 22-99981",
+    "display": "Porsche Boy",
+    "set": {
+      "loft": "Antofie Family Loft",
+      "color": "Blue white flight",
+      "notes": "Brother to 29th Final, Fast Pigeons 2023 (503 km). Ancestry on source page 11 still awaiting verified transcription."
+    }
+  },
+  {
+    "key": "yellow",
+    "previous": "Yellow Loft Racing Pigeon",
+    "display": "Steffl × Sedna",
+    "set": {
+      "loft": "Yellow Loft Pigeons",
+      "region": "Karachi",
+      "notes": "SG Steffl × Sedna cross, inbred to Sedna (1st International Narbonne). Sex and parent links on source page 1 not yet verified."
+    }
   }
 ]

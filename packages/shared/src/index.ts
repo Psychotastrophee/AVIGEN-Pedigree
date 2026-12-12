@@ -7,6 +7,12 @@ export type AuthUser = {
   email: string;
   role: 'USER' | 'ADMIN';
   createdAt: string;
+  /** Address of the profile photo, or null to show initials. */
+  avatarUrl?: string | null;
+  loftName?: string | null;
+  location?: string | null;
+  bio?: string | null;
+  website?: string | null;
 };
 export type BirdSummary = {
   id: string;

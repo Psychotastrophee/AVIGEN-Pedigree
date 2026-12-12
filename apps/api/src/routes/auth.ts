@@ -10,7 +10,14 @@ import {
   clearSession,
   publicUser,
   requireUser,
+  DUMMY_HASH,
 } from '../lib/auth.js';
+import {
+  assertNotLocked,
+  assertStrongPassword,
+  clearFailures,
+  recordFailure,
+} from '../lib/security.js';
 const router = Router();
 const schema = z.object({
   email: z
@@ -32,6 +39,7 @@ router.post(
   limit,
   route(async (req, res) => {
     const data = schema.extend({ name: z.string().trim().min(2).max(90) }).parse(req.body);
+    assertStrongPassword(data.password, data.email);
     if (await prisma.user.findUnique({ where: { email: data.email } }))
       throw new HttpError(409, 'Email already registered.');
     const user = await prisma.user.create({
@@ -42,7 +50,7 @@ router.post(
         role: 'USER',
       },
     });
-    await issueSession(res, user.id);
+    await issueSession(req, res, user.id);
     res.status(201).json({ user: publicUser(user) });
   }),
 );
@@ -50,11 +58,17 @@ router.post(
   '/login',
   limit,
   route(async (req, res) => {
-    const data = schema.parse(req.body);
+    const data = schema.extend({ password: z.string().min(1).max(160) }).parse(req.body);
+    assertNotLocked(data.email);
     const user = await prisma.user.findUnique({ where: { email: data.email } });
-    if (!user || !(await verifyPassword(data.password, user.passwordHash)) || user.role === 'ADMIN')
+    // Always run the password check, so the response time doesn't reveal whether the email exists.
+    const ok = await verifyPassword(data.password, user?.passwordHash ?? DUMMY_HASH);
+    if (!user || !ok || user.role === 'ADMIN') {
+      recordFailure(data.email);
       throw new HttpError(401, 'Invalid public-account credentials.');
-    await issueSession(res, user.id);
+    }
+    clearFailures(data.email);
+    await issueSession(req, res, user.id);
     res.json({ user: publicUser(user) });
   }),
 );
@@ -62,11 +76,16 @@ router.post(
   '/staff-login',
   limit,
   route(async (req, res) => {
-    const data = schema.parse(req.body);
+    const data = schema.extend({ password: z.string().min(1).max(160) }).parse(req.body);
+    assertNotLocked(data.email);
     const user = await prisma.user.findUnique({ where: { email: data.email } });
-    if (!user || user.role !== 'ADMIN' || !(await verifyPassword(data.password, user.passwordHash)))
+    const ok = await verifyPassword(data.password, user?.passwordHash ?? DUMMY_HASH);
+    if (!user || !ok || user.role !== 'ADMIN') {
+      recordFailure(data.email);
       throw new HttpError(401, 'Invalid administrator credentials.');
-    await issueSession(res, user.id);
+    }
+    clearFailures(data.email);
+    await issueSession(req, res, user.id);
     res.json({ user: publicUser(user) });
   }),
 );

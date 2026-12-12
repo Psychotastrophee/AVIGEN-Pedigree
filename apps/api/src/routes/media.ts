@@ -2,10 +2,13 @@ import { Router } from 'express';
 import multer from 'multer';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
-import { mkdir, unlink, open } from 'node:fs/promises';
+import { mkdir, unlink, open, readFile, writeFile } from 'node:fs/promises';
 import { prisma } from '../lib/db.js';
 import { route, HttpError } from '../lib/http.js';
 import { requireUser } from '../lib/auth.js';
+import { ImageMetadataError, stripImageMetadata } from '../lib/imageMetadata.js';
+
+const MAX_PHOTOS_PER_BIRD = 24;
 const router = Router();
 const dir = resolve(process.cwd(), '../../uploads');
 void mkdir(dir, { recursive: true });
@@ -94,6 +97,26 @@ router.post(
       throw new HttpError(400, 'One or more uploads are not valid image files.');
     }
     const existing = await prisma.birdImage.count({ where: { birdId: bird.id } });
+    if (existing + files.length > MAX_PHOTOS_PER_BIRD) {
+      await Promise.all(files.map((f) => unlink(f.path).catch(() => {})));
+      throw new HttpError(
+        400,
+        `A bird can have up to ${MAX_PHOTOS_PER_BIRD} photos. Remove some before adding more.`,
+      );
+    }
+    // Remove hidden metadata (GPS position, camera, dates) before anything is stored for good.
+    try {
+      await Promise.all(
+        files.map(async (f) =>
+          writeFile(f.path, stripImageMetadata(await readFile(f.path), f.mimetype)),
+        ),
+      );
+    } catch (err) {
+      await Promise.all(files.map((f) => unlink(f.path).catch(() => {})));
+      if (err instanceof ImageMetadataError)
+        throw new HttpError(400, 'One or more photos could not be read. Try saving them again.');
+      throw err;
+    }
     const created = await Promise.all(
       files.map((f, i) =>
         prisma.birdImage.create({

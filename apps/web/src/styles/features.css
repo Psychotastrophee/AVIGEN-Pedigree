@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Theme toggle, bird requests
+   ========================================================================== */
+.theme-toggle svg {
+  transition: transform 0.4s var(--ease-spring, ease);
+}
+.theme-toggle:hover svg {
+  transform: rotate(-18deg);
+}
+.theme-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.link-button:hover {
+  color: var(--accent);
+}
+
+.directory-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 32px;
+}
+
+.optional {
+  font-weight: 500;
+  color: var(--ink-4);
+}
+
+/* Request statuses reuse the .status pill. */
+.request-status-open {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.request-status-in_review {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.request-status-added {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.request-status-declined {
+  background: var(--surface-sunken);
+  color: var(--ink-3);
+}
+.request-details,
+.request-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+.request-note {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+}
+.request-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.admin-record .admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.request-dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45);
+}
+.request-dialog::backdrop {
+  background: rgb(18 18 17 / 0.45);
+  backdrop-filter: blur(3px);
+}
+.request-dialog[open] {
+  animation: request-dialog-in 0.24s var(--ease-out, ease-out);
+}
+@keyframes request-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.request-dialog-body {
+  padding: 24px;
+}
+.request-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.request-dialog-head h2 {
+  font-size: 24px;
+}
+.request-dialog .stack-form p {
+  margin: 0;
+  font-size: 14px;
+}
+.request-dialog-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 4px;
+  text-align: center;
+}
+.request-dialog-done svg {
+  color: var(--ok);
+}
+.request-dialog-done strong {
+  font: 700 20px/1.2 var(--font-display);
+}
+.request-dialog-done p {
+  max-width: 400px;
+  color: var(--ink-2);
+}
+.request-dialog-done a {
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+@media (max-width: 720px) {
+  .request-dialog .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Leave room so the floating assistant button never covers the footer. */
+.site-footer {
+  padding-bottom: 72px;
+}
+
+/* ---------- Sample photos ---------- */
+.av-bird-artwork-label.is-compact {
+  left: 4px;
+  bottom: 4px;
+  padding: 1px 6px;
+  font-size: 9px;
+}
+.profile-photo-credit {
+  max-width: 560px;
+  margin: 12px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.profile-photo-credit span {
+  display: block;
+}
+.profile-photo-credit a,
+.credit-card a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong, var(--line));
+  text-underline-offset: 2px;
+}
+.profile-photo-credit a:hover,
+.credit-card a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+.credit-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.credit-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.credit-card figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px 16px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.credit-card strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+.credit-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.credits-note {
+  margin-top: 22px;
+}
+.disc-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

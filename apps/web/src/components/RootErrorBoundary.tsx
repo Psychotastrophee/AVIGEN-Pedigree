@@ -42,7 +42,7 @@ export default class RootErrorBoundary extends React.Component<Props, State> {
             boxShadow: '0 16px 48px #0001',
           }}
         >
-          <strong style={{ fontSize: 25 }}>AVIGEN couldn't display this page.</strong>
+          <strong style={{ fontSize: 25 }}>AVIGEN couldn’t display this page.</strong>
           <p style={{ color: '#666', lineHeight: 1.7 }}>
             A frontend component encountered an error. Copy the message below when reporting the
             problem.

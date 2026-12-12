@@ -78,7 +78,7 @@ export default function GenotypeEditor({
         ))
       ) : (
         <p className="muted small">
-          No genetic test or pedigree genotype has been recorded. Visible color is not sufficient to
+          No genetic test or pedigree genotype has been recorded. Visible colour is not enough to
           infer a genotype.
         </p>
       )}
@@ -116,7 +116,7 @@ export default function GenotypeEditor({
             maxLength={1200}
             value={evidence}
             onChange={(e) => setEvidence(e.target.value)}
-            placeholder="Genetic test, documented breeding result, or explicitly labeled hypothesis"
+            placeholder="Genetic test, documented breeding result or clearly labelled hypothesis"
           />
         </label>
         {error && <ErrorBlock error={new Error(error)} />}

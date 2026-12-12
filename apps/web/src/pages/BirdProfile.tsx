@@ -20,6 +20,7 @@ import { usePedigree } from '../lib/usePedigree';
 import { useTabDirection } from '../lib/motion';
 import { Loading, ErrorBlock, Status } from '../components/Common';
 import { BirdArtwork } from '../components/BirdArtwork';
+import { sampleFor } from '../lib/samplePhotos';
 import PedigreeInsights from '../components/PedigreeInsights';
 import TabIndicator from '../components/TabIndicator';
 
@@ -54,6 +55,27 @@ function ParentCard({ label, bird }: { label: string; bird?: BirdSummary | null 
         <span>{bird.ringNumber}</span>
       </div>
     </Link>
+  );
+}
+
+function SampleCredit({ bird }: { bird: Parameters<typeof sampleFor>[0] }) {
+  const sample = sampleFor(bird);
+  if (!sample) return null;
+  return (
+    <p className="profile-photo-credit">
+      Sample photo, not this bird. No photograph of {bird.name || 'this bird'} has been added yet.{' '}
+      <span>
+        Photo:{' '}
+        <a href={sample.source} target="_blank" rel="noreferrer">
+          {sample.author}
+        </a>
+        ,{' '}
+        <a href={sample.licenseUrl} target="_blank" rel="noreferrer">
+          {sample.license}
+        </a>{' '}
+        (cropped) · <Link to="/credits">All photo credits</Link>
+      </span>
+    </p>
   );
 }
 
@@ -161,6 +183,7 @@ export default function BirdProfile() {
               <span className={sexPillClass(b.sex)}>{sexText(b.sex)}</span>
               {b.color && <span>{b.color}</span>}
             </div>
+            <SampleCredit bird={b} />
           </div>
         </div>
         <div className="profile-actions">

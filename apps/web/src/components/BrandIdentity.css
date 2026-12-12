@@ -13,7 +13,7 @@
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: var(--ink);
+  background: var(--ink-fixed);
 }
 .avigen-logo__mark svg {
   display: block;

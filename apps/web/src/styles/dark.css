@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Dark theme
+   Most of the site follows the design tokens, so the token block below does
+   the heavy lifting. The rest overrides the few decorative colours that are
+   written out literally (mainly the home page illustrations). Selectors are
+   prefixed with :root[data-theme='dark'] so they win regardless of load order.
+   ========================================================================== */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ink: #f2f0ea;
+  --ink-2: #d1cec5;
+  --ink-3: #a5a299;
+  --ink-4: #77746c;
+
+  --canvas: #121211;
+  --surface: #1b1a18;
+  --surface-warm: #211f1c;
+  --surface-sunken: #2a2825;
+  --line: #2e2c28;
+  --line-strong: #45423c;
+
+  --accent: #ff6a3a;
+  --accent-hover: #ff8457;
+  --accent-ink: #ff9a70;
+  --accent-soft: rgb(255 106 58 / 0.15);
+
+  --male: #8db3e8;
+  --male-soft: rgb(141 179 232 / 0.14);
+  --female: #ec97bb;
+  --female-soft: rgb(236 151 187 / 0.14);
+  --ok: #63cf95;
+  --ok-soft: rgb(99 207 149 / 0.14);
+  --warn: #e9b955;
+  --warn-soft: rgb(233 185 85 / 0.14);
+  --danger: #ff8075;
+  --danger-soft: rgb(255 128 117 / 0.14);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 28px rgb(0 0 0 / 0.35);
+}
+
+/* ---- App shell ---------------------------------------------------------- */
+:root[data-theme='dark'] .site-header.is-scrolled .site-header-inner {
+  border-color: rgb(255 255 255 / 0.08);
+  background: rgb(27 26 24 / 0.82);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 14px 34px -14px rgb(0 0 0 / 0.7);
+}
+:root[data-theme='dark'] .mobile-nav {
+  border-color: var(--line);
+  background: rgb(27 26 24 / 0.97);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.8);
+}
+:root[data-theme='dark'] .avigen-logo__mark {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+/* The primary dark button becomes a light one so it still stands out. */
+:root[data-theme='dark'] .button-dark {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e1da 100%);
+  color: #161615;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 8px 18px -8px rgb(0 0 0 / 0.6);
+}
+:root[data-theme='dark'] .button-dark:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #f0ede7 100%);
+}
+:root[data-theme='dark'] .button-glass {
+  border-color: rgb(255 255 255 / 0.12);
+  background: rgb(42 40 37 / 0.72);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 8px 18px -10px rgb(0 0 0 / 0.6);
+}
+:root[data-theme='dark'] .button-glass:hover:not(:disabled) {
+  background: #2f2d29;
+}
+
+/* ---- Shared pieces ------------------------------------------------------ */
+:root[data-theme='dark'] .skeleton {
+  background: linear-gradient(
+    100deg,
+    var(--surface-sunken) 40%,
+    #34322e 50%,
+    var(--surface-sunken) 60%
+  );
+  background-size: 200% 100%;
+}
+:root[data-theme='dark'] .punnett b {
+  background: #3a3833;
+}
+:root[data-theme='dark'] .auth-intro {
+  background: #0b0b0a;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+:root[data-theme='dark'] .av-bird-artwork-label {
+  background: rgb(27 26 24 / 0.88);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* ---- Pedigree chart ----------------------------------------------------- */
+:root[data-theme='dark'] .react-flow {
+  --xy-background-color: transparent;
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--surface-sunken);
+  --xy-controls-button-color: var(--ink-2);
+  --xy-controls-button-border-color: var(--line);
+}
+:root[data-theme='dark'] .react-flow__edge.pe-edge-sire .react-flow__edge-path {
+  stroke: #5f80ab;
+}
+:root[data-theme='dark'] .react-flow__edge.pe-edge-dam .react-flow__edge-path {
+  stroke: #a76d88;
+}
+:root[data-theme='dark'] .pe-missing {
+  background: rgb(255 255 255 / 0.03);
+}
+:root[data-theme='dark'] .pe-overlay {
+  background: rgb(0 0 0 / 0.55);
+}
+:root[data-theme='dark'] .pe-panel {
+  box-shadow: -12px 0 40px rgb(0 0 0 / 0.5);
+}
+
+/* ---- Home: hero --------------------------------------------------------- */
+:root[data-theme='dark'] .hx-panel {
+  border-color: rgb(255 255 255 / 0.06);
+  background:
+    radial-gradient(
+      120% 80% at 50% 120%,
+      rgb(255 98 40 / 0.5) 0%,
+      rgb(255 110 50 / 0.16) 42%,
+      transparent 70%
+    ),
+    radial-gradient(50% 45% at 0% 100%, rgb(255 110 50 / 0.28), transparent 70%),
+    radial-gradient(50% 45% at 100% 100%, rgb(255 110 50 / 0.28), transparent 70%),
+    linear-gradient(180deg, #171614 0%, #1b1714 40%, #2a1a12 75%, #4a2213 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 30px 60px -40px rgb(0 0 0 / 0.8);
+}
+:root[data-theme='dark'] .hx-arcs circle {
+  stroke: rgb(255 255 255 / 0.1);
+}
+:root[data-theme='dark'] .hx-badge {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(30 28 25 / 0.75);
+}
+:root[data-theme='dark'] .phone {
+  box-shadow:
+    inset 0 0 0 2px #2e2d2a,
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 50px 90px -30px rgb(0 0 0 / 0.85);
+}
+:root[data-theme='dark'] .phone-screen {
+  background: #161513;
+}
+:root[data-theme='dark'] .phone-hero-card,
+:root[data-theme='dark'] .phone-row.is-grand {
+  background: #211f1c;
+}
+:root[data-theme='dark'] .phone-hero-photo,
+:root[data-theme='dark'] .disc {
+  background: #2a2825;
+}
+:root[data-theme='dark'] .disc {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+:root[data-theme='dark'] .phone-chips .chip-ok,
+:root[data-theme='dark'] .hx-chip-icon.is-ok,
+:root[data-theme='dark'] .bn-record-status {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+:root[data-theme='dark'] .phone-row.is-sire {
+  background: var(--male-soft);
+}
+:root[data-theme='dark'] .phone-row.is-dam {
+  background: var(--female-soft);
+}
+:root[data-theme='dark'] .phone-grand-discs .disc {
+  border-color: #211f1c;
+}
+:root[data-theme='dark'] .hx-chip-inner {
+  border-color: rgb(255 255 255 / 0.08);
+  background: rgb(30 29 26 / 0.86);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 22px 40px -18px rgb(0 0 0 / 0.8);
+}
+
+/* ---- Home: showcase and bento ------------------------------------------ */
+:root[data-theme='dark'] .bezel,
+:root[data-theme='dark'] .bn-tile {
+  background: #1a1917;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 18px 40px -24px rgb(0 0 0 / 0.8);
+}
+:root[data-theme='dark'] .bezel:hover,
+:root[data-theme='dark'] .bn-tile:hover {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 28px 50px -24px rgb(0 0 0 / 0.9);
+}
+:root[data-theme='dark'] .bezel-screen,
+:root[data-theme='dark'] .bn-visual {
+  background: #141312;
+}
+:root[data-theme='dark'] .sc-bubble,
+:root[data-theme='dark'] .sc-note,
+:root[data-theme='dark'] .bn-chart-bar,
+:root[data-theme='dark'] .pt-caption {
+  background: #23221f;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.8);
+}
+:root[data-theme='dark'] .sc-card-back {
+  background: #0c0c0b;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+:root[data-theme='dark'] .sc-discs .disc {
+  border-color: #23221f;
+}
+:root[data-theme='dark'] .bn-map svg {
+  fill: #3b3934;
+}
+:root[data-theme='dark'] .bn-pin-disc,
+:root[data-theme='dark'] .bn-pin-dot {
+  border-color: #141312;
+}
+:root[data-theme='dark'] .bn-pin-label,
+:root[data-theme='dark'] .bn-cursor b {
+  background: #34322e;
+}
+:root[data-theme='dark'] .window-frame {
+  background: #1c1b19;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.05),
+    0 20px 40px -24px rgb(0 0 0 / 0.8);
+}
+:root[data-theme='dark'] .bn-bars i {
+  background: linear-gradient(180deg, #3d3b36, #24231f);
+}
+:root[data-theme='dark'] .bn-bars i.is-accent {
+  background: linear-gradient(180deg, #ff7a45, #5a2a16);
+}
+:root[data-theme='dark'] .bn-cursor svg {
+  fill: #f2f0ea;
+  color: #f2f0ea;
+}
+:root[data-theme='dark'] .bn-chart-bar em {
+  background: linear-gradient(180deg, #ffffff, #dad6ce);
+  color: #161615;
+}
+:root[data-theme='dark'] .bn-ring-outer {
+  border-color: rgb(255 120 60 / 0.22);
+}
+:root[data-theme='dark'] .bn-ring-inner {
+  border-color: rgb(255 120 60 / 0.16);
+}
+:root[data-theme='dark'] .bn-gene {
+  background: #34322e;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 6px 14px -6px rgb(0 0 0 / 0.6);
+}
+:root[data-theme='dark'] .bn-core {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 14px 30px -10px rgb(255 87 34 / 0.5);
+}
+:root[data-theme='dark'] .bn-record-card,
+:root[data-theme='dark'] .bn-record-side {
+  background: #211f1c;
+}
+:root[data-theme='dark'] .bn-record-avatar i {
+  border-color: #211f1c;
+}
+:root[data-theme='dark'] .bn-record-card li {
+  background: #1a1917;
+}
+
+/* ---- Home: portraits, FAQ, call to action ------------------------------- */
+:root[data-theme='dark'] .pt-float .disc {
+  box-shadow:
+    0 0 0 4px #1b1a18,
+    0 26px 44px -18px rgb(0 0 0 / 0.8);
+}
+:root[data-theme='dark'] .pt-core,
+:root[data-theme='dark'] .fq-item {
+  background: var(--surface);
+}
+:root[data-theme='dark'] .pt-core {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 24px 40px -16px rgb(0 0 0 / 0.8);
+}
+:root[data-theme='dark'] .cta-band {
+  border-color: rgb(255 255 255 / 0.06);
+  background:
+    radial-gradient(90% 90% at 50% 135%, rgb(255 98 40 / 0.45), transparent 70%),
+    linear-gradient(180deg, #1a1816 0%, #2b1a12 100%);
+  box-shadow: 0 30px 60px -40px rgb(0 0 0 / 0.8);
+}

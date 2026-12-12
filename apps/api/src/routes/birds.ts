@@ -5,7 +5,10 @@ import { prisma } from '../lib/db.js';
 import { route, HttpError, numberParam } from '../lib/http.js';
 import { requireUser } from '../lib/auth.js';
 const router = Router();
-const publicWhere = { visibility: 'PUBLIC' as const, verificationStatus: 'VERIFIED' as const };
+export const publicWhere = {
+  visibility: 'PUBLIC' as const,
+  verificationStatus: 'VERIFIED' as const,
+};
 const birdInclude = {
   species: true,
   images: { select: { id: true, alt: true, isPrimary: true } },
@@ -40,7 +43,7 @@ export const editableBird = z.object({
   speciesId: z.string().min(1),
   aliases: z.array(z.string().trim().min(1).max(120)).max(20).optional(),
 });
-function safeBird(
+export function safeBird(
   reqUser: Express.Request['authUser'],
   bird: { visibility: string; verificationStatus: string; ownerId: string | null },
 ) {
@@ -48,6 +51,17 @@ function safeBird(
     (bird.visibility === 'PUBLIC' && bird.verificationStatus === 'VERIFIED') ||
     (!!reqUser && (reqUser.role === 'ADMIN' || bird.ownerId === reqUser.id))
   );
+}
+/**
+ * Removes what only the owner and administrators should see (who owns the
+ * record and the reviewer's internal note) before a bird is sent to anyone else.
+ */
+export function redactBird<
+  T extends { ownerId?: string | null; reviewNote?: string | null; owner?: unknown },
+>(viewer: Express.Request['authUser'], bird: T): T {
+  if (viewer && (viewer.role === 'ADMIN' || viewer.id === bird.ownerId)) return bird;
+  const { ownerId: _ownerId, reviewNote: _reviewNote, owner: _owner, ...rest } = bird;
+  return rest as T;
 }
 export async function validateParentLinks(
   data: { fatherId?: string | null; motherId?: string | null },
@@ -153,7 +167,13 @@ router.get(
         orderBy: [{ createdAt: 'desc' }, { name: 'asc' }],
       }),
     ]);
-    res.json({ items, page, pageSize, total, totalPages: Math.ceil(total / pageSize) });
+    res.json({
+      items: items.map((b) => redactBird(req.authUser, b)),
+      page,
+      pageSize,
+      total,
+      totalPages: Math.ceil(total / pageSize),
+    });
   }),
 );
 router.get(
@@ -187,7 +207,7 @@ router.get(
         }
         seen.add(bird.id);
         nodes.push({
-          ...bird,
+          ...redactBird(req.authUser, bird),
           generation,
           hasHiddenAncestors: generation >= depth - 1 && !!(bird.fatherId || bird.motherId),
         });
@@ -227,9 +247,9 @@ router.get(
     // Do not disclose another user's private parent record through a public child's nested object.
     const { father, mother, ...rest } = bird;
     res.json({
-      ...rest,
-      father: father && safeBird(req.authUser, father) ? father : null,
-      mother: mother && safeBird(req.authUser, mother) ? mother : null,
+      ...redactBird(req.authUser, rest),
+      father: father && safeBird(req.authUser, father) ? redactBird(req.authUser, father) : null,
+      mother: mother && safeBird(req.authUser, mother) ? redactBird(req.authUser, mother) : null,
     });
   }),
 );

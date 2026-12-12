@@ -70,6 +70,12 @@ export default tseslint.config(
     },
   },
 
+  // Browser: classic scripts served as-is from apps/web/public
+  {
+    files: ['apps/web/public/**/*.js'],
+    languageOptions: { globals: globals.browser, sourceType: 'script' },
+  },
+
   // Must be last: turns off rules that conflict with Prettier
   prettier,
 );

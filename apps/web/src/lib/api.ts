@@ -40,7 +40,7 @@ export async function request<T = unknown>(path: string, options: RequestInit = 
   } catch {
     throw new ApiError(
       0,
-      'Cannot connect to AVIGEN API. Make sure the server and database are running.',
+      'Cannot connect to the AVIGEN API. Make sure the server and database are running.',
     );
   }
   const json = await res.json().catch(() => ({ error: 'Unexpected server response.' }));

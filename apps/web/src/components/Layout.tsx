@@ -1,10 +1,18 @@
-import { useEffect, useState } from 'react';
-import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  NavLink,
+  Link,
+  useNavigate,
+  useLocation,
+  useNavigationType,
+  useOutlet,
+} from 'react-router-dom';
+import { AnimatePresence, motion, type Variants } from 'motion/react';
 import {
   Menu,
   X,
   LogOut,
-  UserCircle,
+  Settings,
   ShieldCheck,
   Bird,
   FlaskConical,
@@ -15,7 +23,28 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { post } from '../lib/api';
 import { useCurrentUser } from '../lib/useCurrentUser';
+import { EASE } from '../lib/motion';
 import BrandIdentity from './BrandIdentity';
+import Assistant from './assistant/Assistant';
+import ThemeToggle from './ThemeToggle';
+import AccountMenu from './AccountMenu';
+import UserAvatar from './UserAvatar';
+
+/**
+ * Pages move forward (up and in) when following a link, and backward (down and
+ * in) with the Back button, so the direction of travel is always readable.
+ * `custom` is +1 for forward and -1 for back.
+ */
+const PAGE: Variants = {
+  initial: (dir: number) => ({ opacity: 0, y: dir * 36, scale: 0.985 }),
+  enter: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: EASE } },
+  exit: (dir: number) => ({
+    opacity: 0,
+    y: dir * -20,
+    scale: 0.985,
+    transition: { duration: 0.24, ease: [0.4, 0, 1, 1] },
+  }),
+};
 
 const links = [
   { to: '/birds', label: 'Bird directory', icon: Bird },
@@ -29,7 +58,8 @@ export default function Layout() {
   const user = data?.user;
   const nav = useNavigate();
   const query = useQueryClient();
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   // Close the mobile menu whenever the route changes.
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
@@ -38,9 +68,36 @@ export default function Layout() {
   }
   // A bird's Overview and Pedigree tabs are one page: they animate as tabs, not routes.
   const pageKey = pathname.replace(/\/pedigree$/, '');
+  const navigation = useNavigationType();
+  const outlet = useOutlet();
+  const direction = navigation === 'POP' ? -1 : 1;
+
+  // Remember how far down each visited page was scrolled, so Back returns
+  // the visitor to the spot (and the card) they left from.
+  const scrollMemory = useRef(new Map<string, number>());
+  const current = useRef({ key: location.key, pop: navigation === 'POP' });
+  useLayoutEffect(() => {
+    current.current = { key: location.key, pop: navigation === 'POP' };
+  }, [location.key, navigation]);
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [pageKey]);
+    window.history.scrollRestoration = 'manual';
+  }, []);
+  // Runs once the old page has faded out, just before the new one comes in.
+  const placeNewPage = () => {
+    const saved = current.current.pop ? scrollMemory.current.get(current.current.key) : undefined;
+    window.scrollTo({ top: saved ?? 0 });
+  };
+
+  // Condense the header into a floating pill once the page has scrolled.
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 12);
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      scrollMemory.current.set(current.current.key, window.scrollY);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   async function logout() {
     try {
@@ -54,7 +111,7 @@ export default function Layout() {
 
   return (
     <div className="site-body">
-      <header className="site-header">
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="site-header-inner">
           <BrandIdentity />
           <nav className="desktop-nav" aria-label="Main">
@@ -69,24 +126,13 @@ export default function Layout() {
             ))}
           </nav>
           <div className="header-actions">
+            <ThemeToggle />
             {user ? (
               <>
-                <Link to="/dashboard" className="plain-button">
-                  <UserCircle size={17} /> My aviary
+                <Link to="/dashboard" className="plain-button header-aviary">
+                  <LayoutGrid size={17} /> My aviary
                 </Link>
-                {user.role === 'ADMIN' && (
-                  <Link to="/admin" className="plain-button">
-                    <ShieldCheck size={17} /> Admin
-                  </Link>
-                )}
-                <button
-                  onClick={logout}
-                  className="icon-button"
-                  aria-label="Sign out"
-                  title="Sign out"
-                >
-                  <LogOut size={18} />
-                </button>
+                <AccountMenu user={user} onSignOut={logout} />
               </>
             ) : (
               <>
@@ -119,8 +165,18 @@ export default function Layout() {
             ))}
             {user ? (
               <>
+                <div className="mobile-nav-user">
+                  <UserAvatar user={user} size={36} />
+                  <div>
+                    <strong>{user.name}</strong>
+                    <small>{user.email}</small>
+                  </div>
+                </div>
                 <Link to="/dashboard">
                   <LayoutGrid size={17} /> My aviary
+                </Link>
+                <Link to="/account">
+                  <Settings size={17} /> Profile settings
                 </Link>
                 {user.role === 'ADMIN' && (
                   <Link to="/admin">
@@ -136,13 +192,28 @@ export default function Layout() {
                 <LogIn size={17} /> Log in or create an account
               </Link>
             )}
+            <ThemeToggle labelled />
           </nav>
         )}
       </header>
       <main className="main-content">
-        <div key={pageKey} className="page-transition">
-          <Outlet />
-        </div>
+        <AnimatePresence
+          mode="wait"
+          initial={false}
+          custom={direction}
+          onExitComplete={placeNewPage}
+        >
+          <motion.div
+            key={pageKey}
+            custom={direction}
+            variants={PAGE}
+            initial="initial"
+            animate="enter"
+            exit="exit"
+          >
+            {outlet}
+          </motion.div>
+        </AnimatePresence>
       </main>
       <footer className="site-footer">
         <div className="site-footer-inner">
@@ -156,10 +227,12 @@ export default function Layout() {
                 {label}
               </Link>
             ))}
+            <Link to="/credits">Photo credits</Link>
           </nav>
           <small>© {new Date().getFullYear()} AVIGEN</small>
         </div>
       </footer>
+      <Assistant />
     </div>
   );
 }
