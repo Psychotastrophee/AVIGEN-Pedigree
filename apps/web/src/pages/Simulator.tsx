@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { Dna, Calculator, AlertCircle, ExternalLink, Save, ArrowRight } from 'lucide-react';
 import {
@@ -10,7 +10,7 @@ import {
   type Paginated,
 } from '../lib/api';
 import { SectionHeader, Loading, ErrorBlock } from '../components/Common';
-import { useCurrentUser } from '../components/Layout';
+import { useCurrentUser } from '../lib/useCurrentUser';
 type Rule = {
   id: string;
   ruleKey: string;
@@ -34,8 +34,9 @@ export default function Simulator() {
   } = useQuery({ queryKey: ['rules'], queryFn: () => get<{ items: Rule[] }>('/genetics/rules') });
   const { data: me } = useCurrentUser();
   const [rule, setRule] = useState('recessive-red');
-  const [sire, setSire] = useState('unknown');
-  const [dam, setDam] = useState('unknown');
+  // A genotype picked by hand; null means "use the linked bird's verified genotype".
+  const [sireOverride, setSire] = useState<string | null>(null);
+  const [damOverride, setDam] = useState<string | null>(null);
   const [save, setSave] = useState(false);
   const [birdSearch, setBirdSearch] = useState(''),
     [sireBirdId, setSireBirdId] = useState(''),
@@ -63,18 +64,12 @@ export default function Simulator() {
   const birdChoices = [...(ownBirds?.items || []), ...(publicBirds?.items || [])].filter(
     (b, i, a) => a.findIndex((x) => x.id === b.id) === i,
   );
-  useEffect(() => {
-    if (sireBirdId)
-      setSire(
-        sireBird?.genotypes?.find((g) => g.ruleKey === rule && g.verified)?.genotype || 'unknown',
-      );
-  }, [rule, sireBirdId, sireBird]);
-  useEffect(() => {
-    if (damBirdId)
-      setDam(
-        damBird?.genotypes?.find((g) => g.ruleKey === rule && g.verified)?.genotype || 'unknown',
-      );
-  }, [rule, damBirdId, damBird]);
+  const verifiedGenotype = (bird: BirdDetail | undefined, birdId: string) =>
+    (birdId && bird?.id === birdId
+      ? bird.genotypes?.find((g) => g.ruleKey === rule && g.verified)?.genotype
+      : undefined) || 'unknown';
+  const sire = sireOverride ?? verifiedGenotype(sireBird, sireBirdId);
+  const dam = damOverride ?? verifiedGenotype(damBird, damBirdId);
   const choices = useMemo(
     () => genotypeChoices[rule] || { sire: ['unknown'], dam: ['unknown'] },
     [rule],
@@ -92,9 +87,9 @@ export default function Simulator() {
   return (
     <div className="page">
       <SectionHeader
-        eyebrow="THE MUTATION MATRIX"
-        title="Genetic pairing lab"
-        description="Calculate source-backed single-locus inheritance. Results distinguish visual phenotypes, carriers, and unknowns."
+        eyebrow="Pairing lab"
+        title="Predict a pairing"
+        description="Calculate documented single-gene inheritance for a sire and dam. Results keep visual birds, carriers and unknowns apart."
       />
       <div className="sim-grid">
         <section className="sim-config">
@@ -118,8 +113,8 @@ export default function Simulator() {
                   value={rule}
                   onChange={(e) => {
                     setRule(e.target.value);
-                    setSire('unknown');
-                    setDam('unknown');
+                    setSire(null);
+                    setDam(null);
                     mutation.reset();
                   }}
                 >
@@ -150,7 +145,7 @@ export default function Simulator() {
                       value={sireBirdId}
                       onChange={(e) => {
                         setSireBirdId(e.target.value);
-                        setSire('unknown');
+                        setSire(null);
                         mutation.reset();
                       }}
                     >
@@ -170,7 +165,7 @@ export default function Simulator() {
                       value={damBirdId}
                       onChange={(e) => {
                         setDamBirdId(e.target.value);
-                        setDam('unknown');
+                        setDam(null);
                         mutation.reset();
                       }}
                     >

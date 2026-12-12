@@ -23,8 +23,8 @@ export default function GeneticsGuide() {
   return (
     <div className="page">
       <SectionHeader
-        eyebrow="THE KNOWLEDGE BASE"
-        title="Understand the inheritance"
+        eyebrow="Genetics guide"
+        title="Understanding inheritance"
         description="A breeder-friendly introduction to pedigree records, genotype probabilities, and honest scientific limitations."
       />
       <div className="guide-grid">

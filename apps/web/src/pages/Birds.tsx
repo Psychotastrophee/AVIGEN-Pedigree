@@ -7,7 +7,10 @@ import { BirdCard, Loading, ErrorBlock, Empty, SectionHeader } from '../componen
 export default function Birds() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [q, setQ] = useState(searchParams.get('q') || '');
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  // Open the filter panel when the page is loaded with a filter already applied.
+  const [filtersOpen, setFiltersOpen] = useState(() =>
+    ['sex', 'country', 'color', 'hasPedigree'].some((k) => !!searchParams.get(k)),
+  );
   const filter = (key: string, value: string) => {
     const u = new URLSearchParams(searchParams);
     if (value) u.set(key, value);
@@ -32,9 +35,9 @@ export default function Birds() {
   return (
     <div className="page">
       <SectionHeader
-        eyebrow="THE AVIAN INDEX"
-        title="Bird Directory"
-        description="Search verified racing pigeon records, compare traits, and explore their ancestry."
+        eyebrow="Directory"
+        title="Bird directory"
+        description="Search verified racing pigeon records, compare traits and explore their ancestry."
       />
       <div className="toolbar">
         <form
@@ -97,7 +100,7 @@ export default function Birds() {
             />
           </label>
           <label>
-            Color
+            Colour
             <input
               value={searchParams.get('color') || ''}
               onChange={(e) => filter('color', e.target.value)}
@@ -125,9 +128,10 @@ export default function Birds() {
       )}
       <div className="directory-meta">
         <span>
-          <Filter size={14} /> {data ? `${data.total} published records` : 'Loading records'}
+          <Filter size={14} />{' '}
+          {data ? `${data.total} ${data.total === 1 ? 'bird' : 'birds'}` : 'Loading records…'}
         </span>
-        <span>Showing verified, administrator-approved birds</span>
+        <span>Only administrator-verified records are listed</span>
       </div>
       {isLoading ? (
         <Loading />

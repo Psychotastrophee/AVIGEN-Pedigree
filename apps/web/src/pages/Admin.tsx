@@ -14,7 +14,8 @@ import {
   Archive,
   ArrowLeft,
 } from 'lucide-react';
-import { useCurrentUser } from '../components/Layout';
+import { useCurrentUser } from '../lib/useCurrentUser';
+import { sexText } from '../lib/format';
 import BirdForm from '../components/BirdForm';
 import GenotypeEditor from '../components/GenotypeEditor';
 import { Loading, ErrorBlock, SectionHeader, Status, Empty } from '../components/Common';
@@ -138,7 +139,7 @@ export default function Admin() {
         <ArrowLeft size={15} /> Back to aviary
       </Link>
       <SectionHeader
-        eyebrow="RESTRICTED STAFF AREA"
+        eyebrow="Staff area"
         title="Administration"
         description="Review breeder submissions, maintain the verified archive, and manage authorized access."
       />
@@ -349,7 +350,7 @@ export default function Admin() {
                   <div>
                     <strong>{b.name}</strong>
                     <p>
-                      {b.ringNumber} · {b.sex} · {b.color || 'Color unknown'}
+                      {b.ringNumber} · {sexText(b.sex)} · {b.color || 'Colour not recorded'}
                     </p>
                     <span className="muted small">
                       Submitted by: {b.owner?.name || 'System / unowned'}

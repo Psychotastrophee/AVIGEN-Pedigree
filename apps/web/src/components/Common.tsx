@@ -1,7 +1,9 @@
 import { Bird as BirdIcon, ChevronRight, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { BirdSummary } from '../lib/api';
+import { sexPillClass, sexText } from '../lib/format';
 import { BirdArtwork } from './BirdArtwork';
+
 export function Avatar({
   bird,
   large = false,
@@ -11,14 +13,11 @@ export function Avatar({
 }) {
   return (
     <div className={`bird-avatar ${large ? 'bird-avatar-lg' : ''}`}>
-      {bird ? (
-        <BirdArtwork bird={bird} showLabel />
-      ) : (
-        <BirdIcon strokeWidth={1.35} size={large ? 48 : 29} />
-      )}
+      {bird ? <BirdArtwork bird={bird} /> : <BirdIcon strokeWidth={1.35} size={large ? 48 : 29} />}
     </div>
   );
 }
+
 export function BirdCard({ bird }: { bird: BirdSummary }) {
   return (
     <Link to={`/birds/${bird.id}`} className="bird-card">
@@ -27,24 +26,26 @@ export function BirdCard({ bird }: { bird: BirdSummary }) {
         <div className="bird-title">{bird.name}</div>
         <div className="bird-ring">{bird.ringNumber}</div>
         <div className="bird-pills">
-          <span>
-            {bird.sex === 'MALE' ? '♂ Male' : bird.sex === 'FEMALE' ? '♀ Female' : 'Sex unknown'}
-          </span>
-          <span>{bird.color || 'Color unspecified'}</span>
+          <span className={sexPillClass(bird.sex)}>{sexText(bird.sex)}</span>
+          {bird.color && <span>{bird.color}</span>}
+          {(bird.fatherId || bird.motherId) && <span>Pedigree on file</span>}
         </div>
       </div>
-      <ChevronRight size={18} className="bird-more" />
+      <ChevronRight size={18} className="bird-more" aria-hidden="true" />
     </Link>
   );
 }
+
 export function Status({ status }: { status: string }) {
   return (
     <span className={`status status-${status.toLowerCase()}`}>
-      {status === 'VERIFIED' && <ShieldCheck size={12} />} {status.toLowerCase()}
+      {status === 'VERIFIED' && <ShieldCheck size={13} />}
+      {status.toLowerCase()}
     </span>
   );
 }
-export function Loading({ label = 'Loading AVIGEN data…' }: { label?: string }) {
+
+export function Loading({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="empty-state" role="status">
       <div className="loader" />
@@ -52,6 +53,7 @@ export function Loading({ label = 'Loading AVIGEN data…' }: { label?: string }
     </div>
   );
 }
+
 export function ErrorBlock({ error }: { error: unknown }) {
   return (
     <div role="alert" className="alert alert-error">
@@ -59,6 +61,7 @@ export function ErrorBlock({ error }: { error: unknown }) {
     </div>
   );
 }
+
 export function Empty({
   title = 'Nothing here yet',
   description,
@@ -68,12 +71,13 @@ export function Empty({
 }) {
   return (
     <div className="empty-state">
-      <BirdIcon size={32} strokeWidth={1.1} />
+      <BirdIcon size={30} strokeWidth={1.2} aria-hidden="true" />
       <strong>{title}</strong>
       {description && <span>{description}</span>}
     </div>
   );
 }
+
 export function SectionHeader({
   eyebrow,
   title,
@@ -85,9 +89,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="section-header">
-      <div className="eyebrow">
-        <span className="orange-star">✳</span> {eyebrow}
-      </div>
+      <div className="eyebrow">{eyebrow}</div>
       <h1>{title}</h1>
       {description && <p>{description}</p>}
     </div>

@@ -9,7 +9,7 @@ by `@xyflow/react` v12. Vite therefore displayed the AVIGEN startup error:
 
 ## Corrected source
 
-File: `apps/web/src/components/PedigreeGraph.tsx`
+File: `apps/web/src/components/PedigreeGraph.tsx` (since replaced by `PedigreeTree.tsx`, which keeps the named import)
 
 Before:
 
