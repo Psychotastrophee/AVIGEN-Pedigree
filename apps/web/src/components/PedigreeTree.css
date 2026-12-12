@@ -438,3 +438,13 @@
     animation: none;
   }
 }
+
+/* Bird cards open the bird's profile. */
+.pe-area .react-flow__node-bird,
+.pe-card {
+  cursor: pointer;
+}
+.pe-card:hover .pe-name {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
