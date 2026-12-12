@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Menu,
@@ -36,6 +36,11 @@ export default function Layout() {
     setMenuPath(pathname);
     setOpen(false);
   }
+  // A bird's Overview and Pedigree tabs are one page: they animate as tabs, not routes.
+  const pageKey = pathname.replace(/\/pedigree$/, '');
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pageKey]);
 
   async function logout() {
     try {
@@ -135,7 +140,9 @@ export default function Layout() {
         )}
       </header>
       <main className="main-content">
-        <Outlet />
+        <div key={pageKey} className="page-transition">
+          <Outlet />
+        </div>
       </main>
       <footer className="site-footer">
         <div className="site-footer-inner">

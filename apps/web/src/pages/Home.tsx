@@ -5,6 +5,7 @@ import { get, type Paginated, type BirdSummary } from '../lib/api';
 import { MAX_GENERATIONS } from '../lib/pedigreeLayout';
 import { BirdCard } from '../components/Common';
 import FeaturedPedigree from '../components/FeaturedPedigree';
+import { useCountUp, useReveal } from '../lib/motion';
 
 const features = [
   {
@@ -44,8 +45,13 @@ export default function Home() {
   });
   const { data: withParents } = useQuery({
     queryKey: ['home-with-parents'],
-    queryFn: () => get<Paginated<BirdSummary>>('/birds?hasPedigree=true&pageSize=1'),
+    queryFn: () => get<Paginated<BirdSummary>>('/birds?hasPedigree=true&pageSize=5'),
   });
+  const total = useCountUp(recent?.total);
+  const withParentsTotal = useCountUp(withParents?.total);
+  const generations = useCountUp(MAX_GENERATIONS, 700);
+  const featuresRef = useReveal<HTMLDivElement>();
+  const recentRef = useReveal<HTMLDivElement>();
 
   return (
     <>
@@ -70,20 +76,20 @@ export default function Home() {
           <dl className="hero-stats">
             <div>
               <dt>Verified birds</dt>
-              <dd>{recent ? recent.total : '–'}</dd>
+              <dd className="tabular">{total ?? '–'}</dd>
             </div>
             <div>
               <dt>With recorded parents</dt>
-              <dd>{withParents ? withParents.total : '–'}</dd>
+              <dd className="tabular">{withParentsTotal ?? '–'}</dd>
             </div>
             <div>
               <dt>Generations traceable</dt>
-              <dd>{MAX_GENERATIONS}</dd>
+              <dd className="tabular">{generations}</dd>
             </div>
           </dl>
         </div>
         {withParents && !withParents.items.length ? null : (
-          <FeaturedPedigree bird={withParents?.items[0]} />
+          <FeaturedPedigree birds={withParents?.items} />
         )}
       </section>
 
@@ -94,7 +100,7 @@ export default function Home() {
             <h2>Every record connected.</h2>
           </div>
         </div>
-        <div className="feature-grid">
+        <div className="feature-grid" ref={featuresRef}>
           {features.map(({ icon: Icon, title, text, to, cta }) => (
             <article className="feature-tile" key={title}>
               <div className="feature-icon">
@@ -120,7 +126,7 @@ export default function Home() {
             View all birds <ArrowRight size={14} />
           </Link>
         </div>
-        <div className="recent-grid">
+        <div className="recent-grid" ref={recentRef}>
           {recent
             ? recent.items.map((b) => <BirdCard key={b.id} bird={b} />)
             : [0, 1, 2, 3].map((n) => <div key={n} className="skeleton skeleton-card" />)}
