@@ -17,9 +17,11 @@ import {
 import { get, photoUrl, type BirdDetail, type BirdSummary } from '../lib/api';
 import { sexPillClass, sexText } from '../lib/format';
 import { usePedigree } from '../lib/usePedigree';
+import { useTabDirection } from '../lib/motion';
 import { Loading, ErrorBlock, Status } from '../components/Common';
 import { BirdArtwork } from '../components/BirdArtwork';
 import PedigreeInsights from '../components/PedigreeInsights';
+import TabIndicator from '../components/TabIndicator';
 
 // React Flow is only needed on the Pedigree tab, so it loads on demand.
 const PedigreeTree = lazy(() => import('../components/PedigreeTree'));
@@ -100,6 +102,7 @@ export default function BirdProfile() {
   const { id = '' } = useParams();
   const { pathname } = useLocation();
   const pedigree = pathname.endsWith('/pedigree');
+  const direction = useTabDirection(pedigree ? 1 : 0);
   const {
     data: b,
     error,
@@ -180,116 +183,125 @@ export default function BirdProfile() {
         >
           <GitBranch size={17} /> Pedigree
         </Link>
+        <TabIndicator activeKey={pedigree ? 'pedigree' : 'overview'} />
       </nav>
 
-      {pedigree ? (
-        <Suspense fallback={<Loading label="Loading family tree…" />}>
-          <PedigreeTree key={id} id={id} />
-        </Suspense>
-      ) : (
-        <div className="article-layout">
-          <article className="article-card">
-            <h2>About {b.name}</h2>
-            <p>
-              {b.notes ||
-                'No biography has been recorded for this bird yet. Details are added as verified documentation becomes available.'}
-            </p>
+      <div
+        key={pedigree ? 'pedigree' : 'overview'}
+        className="tab-panel"
+        data-direction={direction > 0 ? 'forward' : direction < 0 ? 'back' : undefined}
+      >
+        {pedigree ? (
+          <Suspense fallback={<Loading label="Loading family tree…" />}>
+            <PedigreeTree key={id} id={id} />
+          </Suspense>
+        ) : (
+          <div className="article-layout">
+            <article className="article-card">
+              <h2>About {b.name}</h2>
+              <p>
+                {b.notes ||
+                  'No biography has been recorded for this bird yet. Details are added as verified documentation becomes available.'}
+              </p>
 
-            {!!b.images?.length && (
-              <>
-                <h2>Photos</h2>
-                <div className="photo-gallery">
-                  {b.images.map((i) => (
-                    <a key={i.id} href={photoUrl(i.id)} target="_blank" rel="noreferrer">
-                      <img
-                        src={photoUrl(i.id)}
-                        alt={i.alt || `Photograph of ${b.name}`}
-                        loading="lazy"
-                      />
-                    </a>
+              {!!b.images?.length && (
+                <>
+                  <h2>Photos</h2>
+                  <div className="photo-gallery">
+                    {b.images.map((i) => (
+                      <a key={i.id} href={photoUrl(i.id)} target="_blank" rel="noreferrer">
+                        <img
+                          src={photoUrl(i.id)}
+                          alt={i.alt || `Photograph of ${b.name}`}
+                          loading="lazy"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              <h2>Characteristics</h2>
+              <div className="trait-grid">
+                {traits.map(([label, value]) => (
+                  <div key={label}>
+                    <small>{label}</small>
+                    <strong className={value ? '' : 'not-recorded'}>
+                      {value || 'Not recorded'}
+                    </strong>
+                  </div>
+                ))}
+              </div>
+
+              <h2>Parents</h2>
+              <div className="parent-grid">
+                <ParentCard label="Sire" bird={b.father} />
+                <ParentCard label="Dam" bird={b.mother} />
+              </div>
+
+              <h2>Race results</h2>
+              {b.raceResults?.length ? (
+                <div className="results-list">
+                  {b.raceResults.map((r) => (
+                    <div key={r.id}>
+                      <Medal size={17} />
+                      <div>
+                        <strong>{r.eventName}</strong>
+                        <small>
+                          {r.position ? `Position ${r.position}` : 'Position not recorded'}
+                          {r.totalEntrants ? ` of ${r.totalEntrants}` : ''}
+                          {r.distanceKm ? ` · ${r.distanceKm} km` : ''}
+                          {r.date ? ` · ${new Date(r.date).toLocaleDateString()}` : ''}
+                        </small>
+                        {r.notes && <p>{r.notes}</p>}
+                      </div>
+                    </div>
                   ))}
                 </div>
-              </>
-            )}
+              ) : (
+                <p className="muted">No race results have been recorded.</p>
+              )}
 
-            <h2>Characteristics</h2>
-            <div className="trait-grid">
-              {traits.map(([label, value]) => (
-                <div key={label}>
-                  <small>{label}</small>
-                  <strong className={value ? '' : 'not-recorded'}>{value || 'Not recorded'}</strong>
-                </div>
-              ))}
-            </div>
-
-            <h2>Parents</h2>
-            <div className="parent-grid">
-              <ParentCard label="Sire" bird={b.father} />
-              <ParentCard label="Dam" bird={b.mother} />
-            </div>
-
-            <h2>Race results</h2>
-            {b.raceResults?.length ? (
-              <div className="results-list">
-                {b.raceResults.map((r) => (
-                  <div key={r.id}>
-                    <Medal size={17} />
-                    <div>
-                      <strong>{r.eventName}</strong>
-                      <small>
-                        {r.position ? `Position ${r.position}` : 'Position not recorded'}
-                        {r.totalEntrants ? ` of ${r.totalEntrants}` : ''}
-                        {r.distanceKm ? ` · ${r.distanceKm} km` : ''}
-                        {r.date ? ` · ${new Date(r.date).toLocaleDateString()}` : ''}
-                      </small>
-                      {r.notes && <p>{r.notes}</p>}
+              <h2>Sources</h2>
+              {b.sources?.length ? (
+                <div className="sources-list">
+                  {b.sources.map((s) => (
+                    <div key={s.id}>
+                      <FileText size={16} />
+                      <span>
+                        <strong>{s.fileName}</strong> · page {s.page}
+                        {s.verified ? ' · verified' : ''}
+                        {s.sourceNote && <small>{s.sourceNote}</small>}
+                      </span>
                     </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="muted">No race results have been recorded.</p>
-            )}
+                  ))}
+                </div>
+              ) : (
+                <p className="muted">No source documents are attached.</p>
+              )}
+            </article>
 
-            <h2>Sources</h2>
-            {b.sources?.length ? (
-              <div className="sources-list">
-                {b.sources.map((s) => (
-                  <div key={s.id}>
-                    <FileText size={16} />
-                    <span>
-                      <strong>{s.fileName}</strong> · page {s.page}
-                      {s.verified ? ' · verified' : ''}
-                      {s.sourceNote && <small>{s.sourceNote}</small>}
-                    </span>
-                  </div>
-                ))}
+            <aside className="profile-sidebar">
+              <div className="sidebar-card">
+                <h3>Record</h3>
+                <ul className="fact-list">
+                  <li className={review.ok ? 'fact-ok' : 'fact-warn'}>
+                    {review.ok ? <ShieldCheck size={16} /> : <Clock size={16} />} {review.text}
+                  </li>
+                  <li>
+                    <MapPin size={16} /> {origin || 'Origin not recorded'}
+                  </li>
+                  <li>
+                    <CalendarDays size={16} />{' '}
+                    {b.birthYear ? `Hatched ${b.birthYear}` : 'Hatch year not recorded'}
+                  </li>
+                </ul>
               </div>
-            ) : (
-              <p className="muted">No source documents are attached.</p>
-            )}
-          </article>
-
-          <aside className="profile-sidebar">
-            <div className="sidebar-card">
-              <h3>Record</h3>
-              <ul className="fact-list">
-                <li className={review.ok ? 'fact-ok' : 'fact-warn'}>
-                  {review.ok ? <ShieldCheck size={16} /> : <Clock size={16} />} {review.text}
-                </li>
-                <li>
-                  <MapPin size={16} /> {origin || 'Origin not recorded'}
-                </li>
-                <li>
-                  <CalendarDays size={16} />{' '}
-                  {b.birthYear ? `Hatched ${b.birthYear}` : 'Hatch year not recorded'}
-                </li>
-              </ul>
-            </div>
-            <PedigreeSummaryCard id={id} />
-          </aside>
-        </div>
-      )}
+              <PedigreeSummaryCard id={id} />
+            </aside>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
