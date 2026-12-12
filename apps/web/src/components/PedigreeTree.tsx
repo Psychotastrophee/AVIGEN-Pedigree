@@ -32,6 +32,7 @@ import {
   type MissingSlot,
 } from '../lib/pedigreeLayout';
 import { usePedigree } from '../lib/usePedigree';
+import { useTheme } from '../lib/theme';
 import { Loading, ErrorBlock } from './Common';
 import { BirdArtwork } from './BirdArtwork';
 import PedigreeInsights from './PedigreeInsights';
@@ -150,6 +151,7 @@ export default function PedigreeTree({ id }: { id: string }) {
   const [overrides, setOverrides] = useState<Map<string, boolean>>(() => new Map());
   const [selected, setSelected] = useState<string | null>(null);
   const flow = useRef<ReactFlowInstance | null>(null);
+  const { theme } = useTheme();
 
   const open = useCallback((birdId: string) => setSelected(birdId), []);
   const toggle = useCallback(
@@ -272,8 +274,9 @@ export default function PedigreeTree({ id }: { id: string }) {
             minZoom={0.3}
             maxZoom={1.6}
             proOptions={{ hideAttribution: true }}
+            colorMode={theme}
           >
-            <Background gap={24} size={1} color="#d9d4ca" />
+            <Background gap={24} size={1} color={theme === 'dark' ? '#3a3833' : '#d9d4ca'} />
             <Controls showInteractive={false} position="bottom-right" />
           </ReactFlow>
         ) : (

@@ -4,6 +4,7 @@ dist/
 .env.*.local
 *.log
 coverage/
+*.tsbuildinfo
 playwright-report/
 test-results/
 uploads/*

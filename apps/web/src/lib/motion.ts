@@ -1,5 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
+/** One easing curve for the whole site keeps the motion feeling consistent. */
+export const EASE = [0.22, 0.8, 0.24, 1] as const;
+
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
 function subscribeReducedMotion(onChange: () => void) {

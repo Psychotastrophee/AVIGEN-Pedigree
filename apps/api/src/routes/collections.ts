@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '../lib/db.js';
 import { HttpError, route } from '../lib/http.js';
 import { requireUser } from '../lib/auth.js';
+import { redactBird, safeBird } from './birds.js';
 const router = Router();
 router.use(requireUser);
 router.get(
@@ -19,7 +20,17 @@ router.get(
       },
       orderBy: { createdAt: 'desc' },
     });
-    res.json({ items: collections });
+    // A bird can stop being public after it was collected; only show what the
+    // visitor may still see, without owner-only fields.
+    const viewer = req.authUser;
+    res.json({
+      items: collections.map((c) => ({
+        ...c,
+        birds: c.birds
+          .filter((entry) => safeBird(viewer, entry.bird))
+          .map((entry) => ({ ...entry, bird: redactBird(viewer, entry.bird) })),
+      })),
+    });
   }),
 );
 router.post(

@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F6F5F1" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <!-- Classic (blocking) script so the saved theme applies before the first paint. -->
+    <script src="/theme-init.js"></script>
     <meta
       name="description"
       content="AVIGEN — verified pigeon pedigrees, inbreeding analysis and evidence-based breeding genetics."
@@ -58,7 +60,8 @@
           <code>index.html</code> directly.
         </p>
         <button
-          onclick="location.reload()"
+          id="avigen-startup-reload"
+          type="button"
           style="
             background: #111;
             color: white;
@@ -72,43 +75,7 @@
         </button>
       </div>
     </div>
-    <script>
-      (function () {
-        let booted = false;
-        let capturedError = '';
-        function showFailure(message) {
-          if (booted) return;
-          const panel = document.getElementById('avigen-startup-error');
-          const details = document.getElementById('avigen-startup-detail');
-          if (!panel || !details) return;
-          details.textContent =
-            message ||
-            'No React content was mounted. Check the console for the actual build or module error.';
-          panel.style.display = 'block';
-        }
-        window.addEventListener('avigen:boot', function () {
-          booted = true;
-        });
-        window.addEventListener('error', function (event) {
-          if (booted) return;
-          capturedError =
-            event.message || (event.error && event.error.message) || 'Module loading error';
-          showFailure(capturedError);
-        });
-        window.addEventListener('unhandledrejection', function (event) {
-          if (booted) return;
-          capturedError = String(
-            (event.reason && event.reason.message) || event.reason || 'Uncaught promise rejection',
-          );
-          showFailure(capturedError);
-        });
-        setTimeout(function () {
-          const root = document.getElementById('root');
-          if (!booted && root && !root.hasChildNodes()) showFailure(capturedError);
-          // Generous delay: a cold Vite dev server can take several seconds to compile.
-        }, 15000);
-      })();
-    </script>
+    <script src="/startup-check.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

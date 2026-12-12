@@ -8,18 +8,31 @@ import { HttpError } from './http.js';
 const derive = promisify(scrypt);
 const cookieName = 'avigen_session';
 const sessionDays = 7;
+/** Address of a user's profile photo; the version changes whenever the profile is saved. */
+export const avatarUrl = (u: Pick<User, 'id' | 'avatarFile' | 'updatedAt'>) =>
+  u.avatarFile ? `/api/account/avatar/${u.id}?v=${u.updatedAt.getTime()}` : null;
 export const publicUser = (u: User) => ({
   id: u.id,
   name: u.name,
   email: u.email,
   role: u.role,
   createdAt: u.createdAt,
+  avatarUrl: avatarUrl(u),
+  loftName: u.loftName,
+  location: u.location,
+  bio: u.bio,
+  website: u.website,
 });
 export async function passwordHash(password: string) {
   const salt = randomBytes(16).toString('hex');
   const derived = (await derive(password, salt, 64)) as Buffer;
   return `scrypt:${salt}:${derived.toString('hex')}`;
 }
+/**
+ * A well-formed hash of a random password, checked when an email has no
+ * account so a failed sign-in takes the same time either way.
+ */
+export const DUMMY_HASH = `scrypt:${'0'.repeat(32)}:${'0'.repeat(128)}`;
 export async function verifyPassword(password: string, hash: string) {
   const [algorithm, salt, hex] = hash.split(':');
   if (algorithm !== 'scrypt' || !salt || !hex || hex.length !== 128) return false;
@@ -29,13 +42,16 @@ export async function verifyPassword(password: string, hash: string) {
 function sessionHash(raw: string) {
   return createHash('sha256').update(raw).digest('hex');
 }
-export async function issueSession(res: Response, userId: string) {
+export async function issueSession(req: Request, res: Response, userId: string) {
   const raw = randomBytes(32).toString('base64url');
+  // Tidy this person's expired sessions while we're here.
+  await prisma.session.deleteMany({ where: { userId, expiresAt: { lte: new Date() } } });
   await prisma.session.create({
     data: {
       userId,
       tokenHash: sessionHash(raw),
       expiresAt: new Date(Date.now() + sessionDays * 864e5),
+      userAgent: req.get('user-agent')?.slice(0, 300) ?? null,
     },
   });
   res.cookie(cookieName, raw, {
@@ -65,7 +81,15 @@ export async function attachUser(req: Request, _res: Response, next: NextFunctio
         where: { tokenHash: sessionHash(raw) },
         include: { user: true },
       });
-      if (session && session.expiresAt > new Date()) req.authUser = publicUser(session.user);
+      if (session && session.expiresAt > new Date()) {
+        req.authUser = publicUser(session.user);
+        req.sessionId = session.id;
+        // Keep "last active" on the devices list roughly current without a write per request.
+        if (Date.now() - session.lastSeenAt.getTime() > 5 * 60 * 1000)
+          void prisma.session
+            .update({ where: { id: session.id }, data: { lastSeenAt: new Date() } })
+            .catch(() => undefined);
+      }
     }
     next();
   } catch (err) {
@@ -85,6 +109,8 @@ declare global {
   namespace Express {
     interface Request {
       authUser?: ReturnType<typeof publicUser>;
+      /** The signed-in session behind this request, if any. */
+      sessionId?: string;
     }
   }
 }

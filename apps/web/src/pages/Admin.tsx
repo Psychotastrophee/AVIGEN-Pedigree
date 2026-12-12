@@ -13,6 +13,7 @@ import {
   FileEdit,
   Archive,
   ArrowLeft,
+  Inbox,
 } from 'lucide-react';
 import { useCurrentUser } from '../lib/useCurrentUser';
 import { useTabDirection } from '../lib/motion';
@@ -20,6 +21,8 @@ import TabIndicator from '../components/TabIndicator';
 import { sexText } from '../lib/format';
 import BirdForm from '../components/BirdForm';
 import GenotypeEditor from '../components/GenotypeEditor';
+import RequestsAdmin from '../components/RequestsAdmin';
+import UserAvatar from '../components/UserAvatar';
 import { Loading, ErrorBlock, SectionHeader, Status, Empty } from '../components/Common';
 import {
   get,
@@ -38,6 +41,7 @@ type Stats = {
   users: number;
   collections: number;
   simulations: number;
+  openRequests: number;
 };
 type UserRow = {
   id: string;
@@ -45,6 +49,8 @@ type UserRow = {
   email: string;
   role: 'USER' | 'ADMIN';
   createdAt: string;
+  avatarUrl: string | null;
+  loftName: string | null;
   _count: { birds: number; collections: number };
 };
 type RuleRow = {
@@ -63,7 +69,7 @@ type AuditRow = {
   entityId?: string | null;
   actor?: { name: string; email: string } | null;
 };
-const TAB_ORDER = ['queue', 'users', 'rules', 'audit'];
+const TAB_ORDER = ['queue', 'requests', 'users', 'rules', 'audit'];
 
 export default function Admin() {
   const { data: me, isLoading } = useCurrentUser();
@@ -129,7 +135,7 @@ export default function Admin() {
         cache.invalidateQueries({ queryKey: ['admin-rules'] }),
         cache.invalidateQueries({ queryKey: ['birds'] }),
       ]);
-      setMessage('Operation completed and audit recorded.');
+      setMessage('Done. The change has been recorded in the audit log.');
     } catch (e) {
       setMessage(e instanceof Error ? e.message : 'Operation failed.');
     } finally {
@@ -137,7 +143,8 @@ export default function Admin() {
     }
   }
   if (isLoading) return <Loading />;
-  if (!isAdmin) return <Navigate to="/staff/sign-in" replace />;
+  // AdminGate already checks this; kept so the page is safe on its own too.
+  if (!isAdmin) return <Navigate to={me?.user ? '/dashboard' : '/staff/sign-in'} replace />;
   return (
     <div className="page admin-page">
       <Link className="back-link" to="/dashboard">
@@ -146,7 +153,7 @@ export default function Admin() {
       <SectionHeader
         eyebrow="Staff area"
         title="Administration"
-        description="Review breeder submissions, maintain the verified archive, and manage authorized access."
+        description="Review breeder submissions, maintain the verified archive and manage staff access."
       />
       <div className="dashboard-stats admin-stats">
         <div>
@@ -165,6 +172,11 @@ export default function Admin() {
           <span>Pending reviews</span>
         </div>
         <div>
+          <Inbox />
+          <strong>{stats?.openRequests ?? '—'}</strong>
+          <span>Open bird requests</span>
+        </div>
+        <div>
           <Users />
           <strong>{stats?.users ?? '—'}</strong>
           <span>Accounts</span>
@@ -173,6 +185,7 @@ export default function Admin() {
       <div className="dashboard-tabs">
         {[
           ['queue', 'Bird records'],
+          ['requests', 'Requests'],
           ['users', 'Users & roles'],
           ['rules', 'Genetic rules'],
           ['audit', 'Audit log'],
@@ -350,7 +363,7 @@ export default function Admin() {
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search name / ring number"
+                placeholder="Search by name or ring number"
               />
             </div>
             {error && <ErrorBlock error={error} />}
@@ -372,7 +385,7 @@ export default function Admin() {
                   {b.verificationStatus === 'PENDING' && (
                     <textarea
                       rows={2}
-                      placeholder="Optional review note, reason for rejection…"
+                      placeholder="Review note or reason for rejection (optional)…"
                       value={reviewNote[b.id] || ''}
                       onChange={(e) => setReviewNote((v) => ({ ...v, [b.id]: e.target.value }))}
                     />
@@ -439,7 +452,7 @@ export default function Admin() {
                         onClick={() => {
                           if (
                             window.confirm(
-                              'Archive this public record? Existing pedigree links will be retained.',
+                              'Archive this public record? Existing pedigree links will be kept.',
                             )
                           )
                             act(() => post(`/admin/birds/${b.id}/archive`, {}));
@@ -461,11 +474,12 @@ export default function Admin() {
             )}
           </>
         )}
+        {tab === 'requests' && <RequestsAdmin />}
         {tab === 'users' && (
           <>
             <div className="dashboard-section-heading">
               <h2>Account permissions</h2>
-              <span className="muted">Role changes end the user's active sessions.</span>
+              <span className="muted">Changing a role signs that user out of every session.</span>
             </div>
             <div className="users-table-wrap">
               <table className="users-table">
@@ -481,7 +495,15 @@ export default function Admin() {
                 <tbody>
                   {users?.items.map((u) => (
                     <tr key={u.id}>
-                      <td>{u.name}</td>
+                      <td>
+                        <span className="admin-user-cell">
+                          <UserAvatar user={u} size={30} />
+                          <span>
+                            {u.name}
+                            {u.loftName && <small>{u.loftName}</small>}
+                          </span>
+                        </span>
+                      </td>
                       <td>{u.email}</td>
                       <td>{u._count.birds}</td>
                       <td>{u.role}</td>

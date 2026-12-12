@@ -46,7 +46,7 @@ export default function Auth({ kind }: { kind: 'login' | 'register' | 'staff' })
         <p>
           {isStaff
             ? 'Staff access is not listed in public navigation. All protected actions are role-checked on the server.'
-            : 'Record every bird, organize your lineage, and breed with clarity.'}
+            : 'Record every bird, organise your lineage and breed with clarity.'}
         </p>
         <div className="auth-illustration">
           <Bird size={124} strokeWidth={1} />
@@ -68,7 +68,7 @@ export default function Auth({ kind }: { kind: 'login' | 'register' | 'staff' })
             ? 'Your personal bird inventory remains private until you choose to submit records.'
             : isStaff
               ? 'This portal is reserved for appointed administrators.'
-              : 'Access your collections, pairings, and saved calculations.'}
+              : 'Access your collections, pairings and saved calculations.'}
         </p>
         <form onSubmit={submit} className="stack-form">
           {register && (

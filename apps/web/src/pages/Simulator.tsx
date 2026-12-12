@@ -254,7 +254,7 @@ export default function Simulator() {
         </section>
         <section className="sim-results">
           <div className="sim-results-top">
-            <span>GENETIC OUTPUT</span>
+            <span>Genetic output</span>
             <Dna size={20} />
           </div>
           <h2>Possible offspring</h2>

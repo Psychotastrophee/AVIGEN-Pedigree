@@ -18,6 +18,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio --schema=prisma/schema.prisma",
     "admin:create": "tsx apps/api/src/bootstrap-admin.ts",
+    "db:refresh-names": "tsx scripts/refresh-seed-display-names.ts",
     "setup": "npm run db:validate && npm run db:generate && npm run db:migrate && npm run db:seed",
     "check": "npm run build -w @avigen/shared && npm run typecheck -w @avigen/api && npm run typecheck -w @avigen/web",
     "db:validate": "prisma validate --schema=prisma/schema.prisma",

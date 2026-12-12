@@ -12,18 +12,25 @@ export default function BrandIdentity({ compact = false }: BrandIdentityProps) {
       className={`avigen-logo${compact ? ' avigen-logo--compact' : ''}`}
     >
       <span className="avigen-logo__mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M11 38.5c8.5-3 14.9-15 31.5-18.7-3 6.8-8.1 13-15.6 17.9 8.8-1 15.8-2.4 24.6-8.8-6.5 14.4-19.2 22.5-35.6 17.3l10.1-8.1Z"
-            fill="#F5F5F3"
-          />
-          <path d="m12.1 46.7 21.3-12.2" stroke="#FF5722" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="47.3" cy="16.4" r="5.5" fill="#FF5722" />
-        </svg>
+        <BrandMark />
       </span>
       <span className="avigen-logo__name">
         AVI<span>GEN</span>
       </span>
     </Link>
+  );
+}
+
+/** Just the AVIGEN bird mark, for decorative use (no link). */
+export function BrandMark() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M11 38.5c8.5-3 14.9-15 31.5-18.7-3 6.8-8.1 13-15.6 17.9 8.8-1 15.8-2.4 24.6-8.8-6.5 14.4-19.2 22.5-35.6 17.3l10.1-8.1Z"
+        fill="#F5F5F3"
+      />
+      <path d="m12.1 46.7 21.3-12.2" stroke="#FF5722" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="47.3" cy="16.4" r="5.5" fill="#FF5722" />
+    </svg>
   );
 }

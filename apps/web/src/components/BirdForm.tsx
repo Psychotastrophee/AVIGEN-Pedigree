@@ -112,8 +112,8 @@ export default function BirdForm({ existing, onDone, onCancel }: Props) {
     <form className="bird-form stack-form" onSubmit={save}>
       <h3>{existing ? 'Edit bird details' : 'Add a bird record'}</h3>
       <p className="muted small">
-        Required details are marked *. Unknown data can be added later. Publication requires admin
-        approval.
+        Required fields are marked *. Unknown details can be added later. Publishing needs an
+        administrator’s approval.
       </p>
       <div className="form-grid">
         <label>
@@ -152,7 +152,7 @@ export default function BirdForm({ existing, onDone, onCancel }: Props) {
           </select>
         </label>
         <label>
-          Color
+          Colour
           <input
             value={color}
             onChange={(e) => setColor(e.target.value)}

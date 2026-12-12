@@ -1,0 +1,419 @@
+/* ==========================================================================
+   AviGen assistant: floating launcher and chat panel
+   ========================================================================== */
+.assistant-launcher {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  min-width: 52px;
+  padding: 0 18px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff8a50 0%, #ff5722 60%, #ec4815 100%);
+  font-weight: 700;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 14px 30px -10px rgb(255 87 34 / 0.7);
+  transition: box-shadow 0.2s;
+}
+.assistant-launcher:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 18px 36px -10px rgb(255 87 34 / 0.8);
+}
+.assistant-launcher.is-open {
+  justify-content: center;
+  padding: 0;
+}
+
+.assistant-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 86px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  height: min(620px, calc(100dvh - 120px));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 30px 70px -20px rgb(22 22 21 / 0.35);
+  transform-origin: bottom right;
+}
+:root[data-theme='dark'] .assistant-panel {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 30px 70px -20px rgb(0 0 0 / 0.8);
+}
+
+.assistant-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.assistant-head > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.assistant-head strong {
+  font: 700 15px/1.2 var(--font-display);
+}
+.assistant-head span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.assistant-mark {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.assistant-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+.assistant-welcome p,
+.assistant-offline p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.assistant-offline {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface-warm);
+}
+.assistant-offline strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.assistant-offline a {
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.assistant-prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.assistant-prompts button {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-warm);
+  text-align: left;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.assistant-prompts button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.assistant-msg {
+  max-width: 92%;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.assistant-msg p {
+  margin: 0;
+}
+.assistant-msg-user {
+  align-self: flex-end;
+  padding: 9px 13px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--ink);
+  color: var(--canvas);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.assistant-msg-assistant {
+  align-self: flex-start;
+  color: var(--ink);
+}
+.assistant-md {
+  overflow-wrap: anywhere;
+}
+.assistant-md > * + * {
+  margin-top: 8px;
+}
+.assistant-md ul,
+.assistant-md ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.assistant-md ul {
+  list-style: disc;
+}
+.assistant-md ol {
+  list-style: decimal;
+}
+.assistant-md li::marker {
+  color: var(--accent);
+}
+.assistant-md li + li {
+  margin-top: 3px;
+}
+.assistant-md a {
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.assistant-md code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-sunken);
+  font-size: 12.5px;
+}
+.assistant-md .md-heading {
+  font-weight: 700;
+}
+.assistant-activity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.assistant-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.assistant-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: assistant-dot 1s ease-in-out infinite;
+}
+.assistant-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.assistant-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes assistant-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.assistant-request {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  background: var(--ok-soft);
+  font-size: 13px;
+  color: var(--ink);
+}
+.assistant-request svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--ok);
+}
+.assistant-request a {
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.assistant-error {
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.assistant-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0 12px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.assistant-input:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.assistant-input textarea {
+  flex: 1;
+  max-height: 120px;
+  min-height: 24px;
+  margin: 6px 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  resize: none;
+  field-sizing: content;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.assistant-send {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+}
+.assistant-send:disabled {
+  background: var(--surface-sunken);
+  color: var(--ink-4);
+  opacity: 1;
+}
+.assistant-foot {
+  margin: 8px 16px 12px;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-4);
+}
+
+@media (max-width: 640px) {
+  .assistant-launcher {
+    right: 16px;
+    bottom: 16px;
+  }
+  .assistant-launcher-label {
+    display: none;
+  }
+  .assistant-launcher:not(.is-open) {
+    padding: 0;
+    justify-content: center;
+  }
+  .assistant-panel {
+    right: 8px;
+    bottom: 78px;
+    left: 8px;
+    width: auto;
+    height: calc(100dvh - 96px);
+  }
+}
+@media print {
+  .assistant-launcher,
+  .assistant-panel {
+    display: none;
+  }
+}
+
+/* ---------- Motion details (the springs themselves live in Assistant.tsx) ---------- */
+.assistant-launcher {
+  overflow: visible;
+}
+.assistant-launcher-icon {
+  display: inline-grid;
+  place-items: center;
+}
+.assistant-launcher-label {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* A slow glow so the closed launcher is easy to notice without being noisy. */
+.assistant-launcher:not(.is-open)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgb(255 87 34 / 0.45);
+  animation: assistant-breathe 3.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes assistant-breathe {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 87 34 / 0.4);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(255 87 34 / 0);
+  }
+}
+.assistant-request-icon {
+  display: inline-flex;
+}
+/* Blinking caret while a reply is still streaming in. */
+.assistant-md.is-streaming > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: -0.15em;
+  animation: assistant-caret 0.9s steps(2, start) infinite;
+}
+@keyframes assistant-caret {
+  to {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-launcher:not(.is-open)::after,
+  .assistant-md.is-streaming > :last-child::after {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  /* Icon-only launcher on phones (after the base label rule so it wins). */
+  .assistant-launcher-label {
+    display: none;
+  }
+}
+
+.assistant-md .md-domain {
+  font-size: 0.85em;
+  opacity: 0.7;
+  white-space: nowrap;
+}
