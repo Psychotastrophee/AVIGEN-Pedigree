@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ReactFlow,
   Background,
@@ -7,23 +7,13 @@ import {
   Position,
   type Edge,
   type Node,
+  type NodeMouseHandler,
   type NodeProps,
   type ReactFlowInstance,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { useQuery } from '@tanstack/react-query';
-import {
-  ArrowDownUp,
-  ArrowLeftRight,
-  ExternalLink,
-  GitBranch,
-  Maximize2,
-  Minus,
-  Plus,
-  X,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { get, type BirdDetail } from '../lib/api';
+import { ArrowDownUp, ArrowLeftRight, GitBranch, Maximize2, Minus, Plus } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import {
   layoutPedigree,
   relationLabel,
@@ -47,7 +37,7 @@ type BirdData = {
   slot: BirdSlot;
   direction: Direction;
   repeated: boolean;
-  open: (id: string) => void;
+  open: (id: string, newTab?: boolean) => void;
   toggle: (slot: BirdSlot) => void;
 };
 type MissingData = { slot: MissingSlot; direction: Direction };
@@ -65,12 +55,13 @@ const BirdCardNode = memo(function BirdCardNode({ data }: NodeProps) {
       className={`pe-card pe-${sexClass(bird.sex)} ${slot.depth === 0 ? 'pe-root' : ''}`}
       role="button"
       tabIndex={0}
-      aria-label={`${relationLabel(slot.key)}: ${bird.name}. Open details.`}
-      onClick={() => open(bird.id)}
+      title={`Open ${bird.name}’s profile`}
+      aria-label={`${relationLabel(slot.key)}: ${bird.name}. Open profile.`}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          open(bird.id);
+          open(bird.id, e.ctrlKey || e.metaKey);
         }
       }}
     >
@@ -149,14 +140,33 @@ export default function PedigreeTree({ id }: { id: string }) {
   const [generations, setGenerations] = useState<number>(3);
   // Manual expand/collapse per position; cleared when the generation count changes.
   const [overrides, setOverrides] = useState<Map<string, boolean>>(() => new Map());
-  const [selected, setSelected] = useState<string | null>(null);
   const flow = useRef<ReactFlowInstance | null>(null);
+  // Set when a branch is opened or closed, so the view re-fits around the new tree.
+  const refit = useRef(false);
   const { theme } = useTheme();
+  const navigate = useNavigate();
 
-  const open = useCallback((birdId: string) => setSelected(birdId), []);
-  const toggle = useCallback(
-    (slot: BirdSlot) => setOverrides((old) => new Map(old).set(slot.key, !slot.expanded)),
-    [],
+  /** Opens a bird's profile; Ctrl/⌘ opens it in a new tab instead. */
+  const open = useCallback(
+    (birdId: string, newTab = false) => {
+      const path = `/birds/${encodeURIComponent(birdId)}`;
+      if (newTab) window.open(path, '_blank', 'noopener');
+      else navigate(path);
+    },
+    [navigate],
+  );
+  const toggle = useCallback((slot: BirdSlot) => {
+    refit.current = true;
+    setOverrides((old) => new Map(old).set(slot.key, !slot.expanded));
+  }, []);
+  // React Flow only lets pointer events reach nodes that are clickable, so
+  // clicks are handled here (the +/− buttons stop their own clicks).
+  const onNodeClick = useCallback<NodeMouseHandler>(
+    (event, node) => {
+      if (node.type !== 'bird') return;
+      open((node.data as unknown as BirdData).slot.bird.id, event.ctrlKey || event.metaKey);
+    },
+    [open],
   );
 
   const { nodes, edges, rootHasParents } = useMemo(() => {
@@ -201,13 +211,18 @@ export default function PedigreeTree({ id }: { id: string }) {
     return { nodes, edges, rootHasParents: root?.kind === 'bird' && root.expandable };
   }, [data, direction, generations, overrides, open, toggle]);
 
-  const { data: detail } = useQuery({
-    queryKey: ['bird', selected],
-    queryFn: () => get<BirdDetail>(`/birds/${selected}`),
-    enabled: !!selected,
-  });
-
   const fit = () => void flow.current?.fitView({ ...FIT, duration: 250 });
+
+  // After a branch opens or closes, wait for React Flow to place the new
+  // nodes, then bring the whole tree into view.
+  useEffect(() => {
+    if (!refit.current) return;
+    refit.current = false;
+    const frame = requestAnimationFrame(() =>
+      requestAnimationFrame(() => void flow.current?.fitView({ ...FIT, duration: 350 })),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [nodes]);
 
   if (isLoading) return <Loading label="Loading pedigree…" />;
   if (error) return <ErrorBlock error={error} />;
@@ -260,6 +275,7 @@ export default function PedigreeTree({ id }: { id: string }) {
             edges={edges}
             nodeTypes={nodeTypes}
             onInit={(instance) => (flow.current = instance)}
+            onNodeClick={onNodeClick}
             fitView
             fitViewOptions={FIT}
             nodesDraggable={false}
@@ -288,81 +304,10 @@ export default function PedigreeTree({ id }: { id: string }) {
         )}
       </div>
       <p className="pe-hint">
-        Drag to pan · pinch or use the controls to zoom · select a bird for details · use{' '}
-        <Plus size={12} aria-hidden="true" /> to show earlier generations of a branch.
+        Drag to pan · pinch or use the controls to zoom · click a bird to open its profile
+        (Ctrl/⌘-click for a new tab) · use <Plus size={12} aria-hidden="true" /> to show earlier
+        generations of a branch.
       </p>
-
-      {selected && (
-        <div
-          role="presentation"
-          className="pe-overlay"
-          onClick={() => setSelected(null)}
-          onKeyDown={(e) => e.key === 'Escape' && setSelected(null)}
-        >
-          <aside
-            className="pe-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Bird details"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="pe-panel-head">
-              <span className="eyebrow">Bird details</span>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Close details"
-                onClick={() => setSelected(null)}
-                autoFocus
-              >
-                <X size={18} />
-              </button>
-            </div>
-            {!detail || detail.id !== selected ? (
-              <Loading label="Loading bird…" />
-            ) : (
-              <>
-                <div className="pe-panel-photo">
-                  <BirdArtwork bird={detail} />
-                </div>
-                <h2>{detail.name}</h2>
-                <p className="pe-panel-ring">{detail.ringNumber}</p>
-                <dl className="pe-facts">
-                  {(
-                    [
-                      [
-                        'Sex',
-                        detail.sex === 'MALE' ? 'Male' : detail.sex === 'FEMALE' ? 'Female' : null,
-                      ],
-                      ['Colour', detail.color],
-                      ['Pattern', detail.pattern],
-                      ['Origin', [detail.region, detail.country].filter(Boolean).join(', ')],
-                      ['Sire', detail.father?.name],
-                      ['Dam', detail.mother?.name],
-                    ] as const
-                  ).map(([term, value]) => (
-                    <div key={term}>
-                      <dt>{term}</dt>
-                      <dd>{value || 'Not recorded'}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {detail.notes && <p className="pe-notes">{detail.notes}</p>}
-                <div className="pe-links">
-                  <Link className="button button-dark" to={`/birds/${detail.id}`}>
-                    Open profile <ExternalLink size={14} />
-                  </Link>
-                  {detail.id !== id && (
-                    <Link className="button button-outline" to={`/birds/${detail.id}/pedigree`}>
-                      View its pedigree
-                    </Link>
-                  )}
-                </div>
-              </>
-            )}
-          </aside>
-        </div>
-      )}
     </section>
   );
 }
