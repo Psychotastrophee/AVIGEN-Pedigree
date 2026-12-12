@@ -1,9 +1,24 @@
 generator client {
   provider = "prisma-client-js"
+  // "native" for your own machine, rhel-openssl-3.0.x for Vercel's servers.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
+// Hosted Postgres (Neon). DATABASE_URL is the pooled address the app uses;
+// DATABASE_URL_UNPOOLED is the direct one that migrations need.
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+// Uploaded bytes (bird photos, profile photos), keyed by the file name the
+// other tables store. Kept in the database so the site needs no disk and the
+// usual permission checks still decide who may see each file.
+model StoredFile {
+  key String @id
+  mimeType String
+  data Bytes
+  createdAt DateTime @default(now())
 }
 
 enum Role {

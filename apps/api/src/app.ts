@@ -30,6 +30,20 @@ app.use(express.json({ limit: '512kb' }));
 app.use(cookieParser());
 app.use('/api', attachUser);
 app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'avigen-api' }));
+// Daily housekeeping, called by Vercel Cron (see vercel.json) with CRON_SECRET.
+app.get('/api/cron/sessions', async (req, res, next) => {
+  try {
+    const secret = process.env.CRON_SECRET;
+    if (!secret || req.get('authorization') !== `Bearer ${secret}`)
+      throw new HttpError(401, 'Not allowed.');
+    const { count } = await prisma.session.deleteMany({
+      where: { expiresAt: { lte: new Date() } },
+    });
+    res.json({ ok: true, removed: count });
+  } catch (e) {
+    next(e);
+  }
+});
 app.get('/api/meta', async (_req, res, next) => {
   try {
     res.json({ species: await prisma.species.findMany({ include: { breeds: true } }) });

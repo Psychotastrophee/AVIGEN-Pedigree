@@ -24,7 +24,7 @@ import BirdForm from '../components/BirdForm';
 import GenotypeEditor from '../components/GenotypeEditor';
 import MyRequests from '../components/MyRequests';
 import UserAvatar from '../components/UserAvatar';
-import { get, post, del, request, type BirdDetail, type BirdSummary } from '../lib/api';
+import { get, post, del, uploadBirdPhotos, type BirdDetail, type BirdSummary } from '../lib/api';
 type Collection = {
   id: string;
   name: string;
@@ -311,9 +311,7 @@ export default function Dashboard() {
                           disabled={working}
                           onClick={() =>
                             act(async () => {
-                              const fd = new FormData();
-                              Array.from(files[b.id] || []).forEach((f) => fd.append('images', f));
-                              await request(`/media/birds/${b.id}`, { method: 'POST', body: fd });
+                              await uploadBirdPhotos(b.id, files[b.id] || []);
                               setFiles((v) => ({ ...v, [b.id]: null }));
                             }, [['mine']])
                           }

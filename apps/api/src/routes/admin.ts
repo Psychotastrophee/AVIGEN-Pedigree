@@ -36,8 +36,8 @@ router.get(
         ? {
             OR: [
               // SQLite LIKE is already case-insensitive for ASCII; `mode` is unsupported.
-              { name: { contains: q } },
-              { ringNumber: { contains: q } },
+              { name: { contains: q, mode: 'insensitive' as const } },
+              { ringNumber: { contains: q, mode: 'insensitive' as const } },
             ],
           }
         : {}),
@@ -122,7 +122,10 @@ router.get(
     const items = await prisma.user.findMany({
       where: q
         ? {
-            OR: [{ name: { contains: q } }, { email: { contains: q } }],
+            OR: [
+              { name: { contains: q, mode: 'insensitive' as const } },
+              { email: { contains: q, mode: 'insensitive' as const } },
+            ],
           }
         : {},
       select: {

@@ -52,7 +52,10 @@ export function sameOriginWrites(allowedOrigin: string) {
   return (req: Request, _res: Response, next: NextFunction) => {
     if (!UNSAFE.has(req.method)) return next();
     const origin = req.get('Origin');
-    if (origin && origin !== allowedOrigin)
+    // The page's own address is always fine (on Vercel each preview deployment
+    // has its own address, served by this same API).
+    const ownOrigin = `${req.protocol}://${req.get('host')}`;
+    if (origin && origin !== allowedOrigin && origin !== ownOrigin)
       return next(new HttpError(403, 'Request origin not allowed.'));
     const site = req.get('Sec-Fetch-Site');
     if (site && site !== 'same-origin' && site !== 'same-site' && site !== 'none')
