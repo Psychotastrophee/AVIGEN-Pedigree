@@ -4,6 +4,7 @@ import { Sex, type Prisma } from '@prisma/client';
 import { prisma } from '../lib/db.js';
 import { route, HttpError, numberParam } from '../lib/http.js';
 import { requireUser } from '../lib/auth.js';
+import { deleteFiles } from '../lib/storage.js';
 const router = Router();
 export const publicWhere = {
   visibility: 'PUBLIC' as const,
@@ -128,13 +129,12 @@ router.get(
       region = String(req.query.region ?? ''),
       breed = String(req.query.breed ?? '');
     const where: Prisma.BirdWhereInput = { ...publicWhere };
-    // SQLite has no `mode: 'insensitive'`; Prisma's `contains` compiles to LIKE,
-    // which is already case-insensitive for ASCII text.
+    // Postgres matches case by default; searches here should not.
     if (q)
       where.OR = [
-        { name: { contains: q } },
-        { ringNumber: { contains: q } },
-        { aliases: { some: { name: { contains: q } } } },
+        { name: { contains: q, mode: 'insensitive' as const } },
+        { ringNumber: { contains: q, mode: 'insensitive' as const } },
+        { aliases: { some: { name: { contains: q, mode: 'insensitive' as const } } } },
       ];
     if (sex && ['MALE', 'FEMALE', 'UNKNOWN'].includes(sex)) where.sex = sex as Sex;
     for (const [field, value] of [
@@ -143,7 +143,10 @@ router.get(
       ['region', region],
       ['breed', breed],
     ] as const)
-      if (value) Object.assign(where, { [field]: { contains: value.slice(0, 70) } });
+      if (value)
+        Object.assign(where, {
+          [field]: { contains: value.slice(0, 70), mode: 'insensitive' as const },
+        });
     if (req.query.hasPedigree === 'true') {
       const pedigreeCondition: Prisma.BirdWhereInput = {
         OR: [{ fatherId: { not: null } }, { motherId: { not: null } }],
@@ -394,13 +397,7 @@ router.delete(
       );
     await prisma.bird.delete({ where: { id: bird.id } });
     // Delete uploaded bytes after database records are removed; missing files are harmless.
-    const { unlink } = await import('node:fs/promises');
-    const { resolve } = await import('node:path');
-    await Promise.all(
-      bird.images.map((i) =>
-        unlink(resolve(process.cwd(), '../../uploads', i.fileName)).catch(() => {}),
-      ),
-    );
+    await deleteFiles(bird.images.map((i) => i.fileName));
     res.json({ ok: true });
   }),
 );

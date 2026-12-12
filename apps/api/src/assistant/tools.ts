@@ -98,15 +98,18 @@ const TOOLS: Record<string, ToolDef> = {
       if (input.query)
         and.push({
           OR: [
-            { name: { contains: input.query } },
-            { ringNumber: { contains: input.query } },
-            { loft: { contains: input.query } },
-            { bloodline: { contains: input.query } },
-            { aliases: { some: { name: { contains: input.query } } } },
+            { name: { contains: input.query, mode: 'insensitive' as const } },
+            { ringNumber: { contains: input.query, mode: 'insensitive' as const } },
+            { loft: { contains: input.query, mode: 'insensitive' as const } },
+            { bloodline: { contains: input.query, mode: 'insensitive' as const } },
+            {
+              aliases: { some: { name: { contains: input.query, mode: 'insensitive' as const } } },
+            },
           ],
         });
       if (input.sex) and.push({ sex: input.sex });
-      if (input.country) and.push({ country: { contains: input.country } });
+      if (input.country)
+        and.push({ country: { contains: input.country, mode: 'insensitive' as const } });
       const where = { AND: and };
       const [total, birds] = await Promise.all([
         prisma.bird.count({ where }),

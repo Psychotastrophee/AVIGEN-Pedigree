@@ -5,7 +5,7 @@ import {
   get,
   post,
   patch,
-  request,
+  uploadBirdPhotos,
   type BirdDetail,
   type BirdSummary,
   type Paginated,
@@ -91,9 +91,7 @@ export default function BirdForm({ existing, onDone, onCancel }: Props) {
         ? await patch<{ id: string }>(`/birds/${existing.id}`, payload)
         : await post<{ id: string }>('/birds', payload);
       if (photos.length) {
-        const f = new FormData();
-        photos.forEach((photo) => f.append('images', photo));
-        await request(`/media/birds/${bird.id}`, { method: 'POST', body: f });
+        await uploadBirdPhotos(bird.id, photos);
       }
       await Promise.all([
         cache.invalidateQueries({ queryKey: ['mine'] }),
@@ -240,7 +238,7 @@ export default function BirdForm({ existing, onDone, onCancel }: Props) {
       </label>
       <label className="photo-upload">
         <ImagePlus size={19} />
-        <span>Add bird photographs (up to 8 JPG, PNG or WebP files, 5 MB each)</span>
+        <span>Add bird photographs (up to 8 JPG, PNG or WebP files, 4 MB each)</span>
         <input
           type="file"
           multiple

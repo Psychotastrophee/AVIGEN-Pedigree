@@ -3,8 +3,6 @@ import { z } from 'zod';
 import multer from 'multer';
 import rateLimit from 'express-rate-limit';
 import { randomUUID } from 'node:crypto';
-import { resolve } from 'node:path';
-import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import { prisma } from '../lib/db.js';
 import { route, HttpError } from '../lib/http.js';
 import {
@@ -16,6 +14,7 @@ import {
 } from '../lib/auth.js';
 import { assertStrongPassword } from '../lib/security.js';
 import { ImageMetadataError, stripImageMetadata } from '../lib/imageMetadata.js';
+import { deleteFiles, putFile, sendFile } from '../lib/storage.js';
 
 /**
  * The signed-in person's own account: profile, photo, email, password,
@@ -24,8 +23,6 @@ import { ImageMetadataError, stripImageMetadata } from '../lib/imageMetadata.js'
  * and the role can never be changed here (only administrators can, in /api/admin).
  */
 const router = Router();
-const avatarDir = resolve(process.cwd(), '../../uploads/avatars');
-void mkdir(avatarDir, { recursive: true });
 
 const TYPES: Record<string, { ext: string; check: (b: Buffer) => boolean }> = {
   'image/png': {
@@ -76,7 +73,7 @@ const profileInput = z.object({
 });
 
 async function removeAvatarFile(file: string | null | undefined) {
-  if (file) await unlink(resolve(avatarDir, file)).catch(() => undefined);
+  await deleteFiles([file]);
 }
 
 async function me(id: string) {
@@ -96,8 +93,7 @@ router.get(
     const user = await prisma.user.findUnique({ where: { id: req.params.id } });
     if (!user?.avatarFile) throw new HttpError(404, 'Photo not found.');
     res.setHeader('Cache-Control', 'private, max-age=86400');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.sendFile(resolve(avatarDir, user.avatarFile));
+    await sendFile(res, user.avatarFile);
   }),
 );
 
@@ -153,7 +149,7 @@ router.put(
     }
     const current = await me(req.authUser!.id);
     const name = randomUUID() + type.ext;
-    await writeFile(resolve(avatarDir, name), clean);
+    await putFile(name, file.mimetype, clean);
     const user = await prisma.user.update({
       where: { id: current.id },
       data: { avatarFile: name },
