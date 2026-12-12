@@ -15,7 +15,7 @@ import {
   Eye,
   NotebookPen,
 } from 'lucide-react';
-import { useCurrentUser } from '../components/Layout';
+import { useCurrentUser } from '../lib/useCurrentUser';
 import { BirdCard, Empty, ErrorBlock, Loading, SectionHeader, Status } from '../components/Common';
 import BirdForm from '../components/BirdForm';
 import GenotypeEditor from '../components/GenotypeEditor';
@@ -102,8 +102,8 @@ export default function Dashboard() {
   return (
     <div className="page">
       <SectionHeader
-        eyebrow={`HELLO, ${user.name.toUpperCase()}`}
-        title="My Aviary"
+        eyebrow={`Signed in as ${user.name}`}
+        title="My aviary"
         description="Your private breeding notebook, photo collection, and lineage library."
       />
       <div className="dashboard-stats">
@@ -267,7 +267,7 @@ export default function Dashboard() {
                         onChange={(e) => setFiles((f) => ({ ...f, [b.id]: e.target.files }))}
                       />
                     </label>
-                    {files[b.id]?.length && (
+                    {!!files[b.id]?.length && (
                       <button
                         className="button button-outline button-sm"
                         disabled={working}

@@ -1,15 +1,14 @@
 import { Link } from 'react-router-dom';
 import './BrandIdentity.css';
 
-type BrandIdentityProps = { compact?: boolean; onClick?: () => void };
+type BrandIdentityProps = { compact?: boolean };
 
-/** One AVIGEN mark shared by the site header and footer. */
-export default function BrandIdentity({ compact = false, onClick }: BrandIdentityProps) {
+/** The AVIGEN mark and wordmark, shared by the site header and footer. */
+export default function BrandIdentity({ compact = false }: BrandIdentityProps) {
   return (
     <Link
       to="/"
-      onClick={onClick}
-      aria-label="AVIGEN — Home"
+      aria-label="AVIGEN home"
       className={`avigen-logo${compact ? ' avigen-logo--compact' : ''}`}
     >
       <span className="avigen-logo__mark" aria-hidden="true">
@@ -22,12 +21,8 @@ export default function BrandIdentity({ compact = false, onClick }: BrandIdentit
           <circle cx="47.3" cy="16.4" r="5.5" fill="#FF5722" />
         </svg>
       </span>
-      <span className="avigen-logo__copy">
-        <span className="avigen-logo__name">
-          AVI<span>GEN</span>
-          <span className="avigen-logo__dot">.</span>
-        </span>
-        {!compact && <span className="avigen-logo__tagline">AVIAN BREEDING INTELLIGENCE</span>}
+      <span className="avigen-logo__name">
+        AVI<span>GEN</span>
       </span>
     </Link>
   );

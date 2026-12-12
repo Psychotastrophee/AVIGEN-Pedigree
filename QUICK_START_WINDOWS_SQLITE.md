@@ -35,7 +35,8 @@ The app database is self-contained. Back up `prisma/avigen.db` before resetting 
 
 ## React Flow v12 startup fix (November 9, 2026)
 
-This archive corrects `apps/web/src/components/PedigreeGraph.tsx` to use the
+This archive corrected `apps/web/src/components/PedigreeGraph.tsx` (now replaced by
+`PedigreeTree.tsx`) to use the
 **named** `ReactFlow` export from `@xyflow/react`. It fixes:
 
 `Uncaught SyntaxError: The requested module '@xyflow/react' does not provide an export named 'default'`

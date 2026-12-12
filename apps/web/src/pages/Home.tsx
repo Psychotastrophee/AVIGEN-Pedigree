@@ -1,148 +1,133 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Layers3, Waypoints, ShieldCheck, Bird } from 'lucide-react';
+import { ArrowRight, FlaskConical, GitBranch, Percent, NotebookPen } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { get, type Paginated, type BirdSummary } from '../lib/api';
+import { MAX_GENERATIONS } from '../lib/pedigreeLayout';
 import { BirdCard } from '../components/Common';
-import PedigreeHero from '../components/PedigreeHero';
+import FeaturedPedigree from '../components/FeaturedPedigree';
+
+const features = [
+  {
+    icon: GitBranch,
+    title: 'Pedigree explorer',
+    text: `Follow sire and dam lines up to ${MAX_GENERATIONS} generations. Repeated ancestors are flagged, and gaps in the record are shown as gaps.`,
+    to: '/birds',
+    cta: 'Browse the directory',
+  },
+  {
+    icon: Percent,
+    title: 'Inbreeding at a glance',
+    text: 'Every pedigree reports its coefficient of inbreeding, the ancestors sire and dam share, and how complete the record is.',
+    to: '/birds?hasPedigree=true',
+    cta: 'See birds with pedigrees',
+  },
+  {
+    icon: FlaskConical,
+    title: 'Pairing lab',
+    text: 'Offspring odds for recessive red and Z-linked dilute, keeping carriers, visual birds and unknowns apart.',
+    to: '/simulator',
+    cta: 'Open the pairing lab',
+  },
+  {
+    icon: NotebookPen,
+    title: 'Your private loft',
+    text: 'Keep your own birds, collections, pairs and clutches private, then submit records for review when ready.',
+    to: '/dashboard',
+    cta: 'Go to my aviary',
+  },
+];
+
 export default function Home() {
-  const { data } = useQuery({
+  const { data: recent } = useQuery({
     queryKey: ['home-birds'],
     queryFn: () => get<Paginated<BirdSummary>>('/birds?pageSize=4'),
   });
+  const { data: withParents } = useQuery({
+    queryKey: ['home-with-parents'],
+    queryFn: () => get<Paginated<BirdSummary>>('/birds?hasPedigree=true&pageSize=1'),
+  });
+
   return (
     <>
-      <section className="hero-grid">
-        <div className="hero-left">
-          <div>
-            <div className="eyebrow">
-              <span className="orange-star">✳</span> BREED WITH EVIDENCE, NOT ASSUMPTIONS
-            </div>
-            <h1 className="hero-head">
-              STOP THE
-              <br />
-              <span className="strike-o">GENETIC</span>
-              <br />
-              GUESS<span className="text-orange">.</span>
-            </h1>
-            <p className="hero-description">
-              Discover generations of remarkable racing pigeons, trace shared bloodlines, and
-              understand the genetic possibilities of your next breeding pair.
-            </p>
-            <div className="hero-buttons">
-              <Link className="button button-dark" to="/birds">
-                Explore birds <ArrowUpRight size={18} />
-              </Link>
-              <Link className="text-link" to="/genetics">
-                How it works <ArrowRight size={17} />
-              </Link>
-            </div>
-          </div>
-          <div className="orange-feature">
-            <div className="feature-symbol">
-              <Bird size={37} />
-              <div>
-                <strong>PEDIGREE INTELLIGENCE</strong>
-                <small>Every ancestor has a story.</small>
-              </div>
-            </div>
-            <div className="feature-metric">
-              <span>
-                05<span className="smaller">+</span>
-              </span>
-              <small>GENERATIONS TO EXPLORE</small>
-            </div>
-            <div className="orange-orbit o1" />
-            <div className="orange-orbit o2" />
-          </div>
-        </div>
-        <div className="hero-right">
-          <PedigreeHero />
-          <div className="folder-card pairing-home">
-            <div className="eyebrow">NEXT GENERATION</div>
-            <h2>Make your next pairing count.</h2>
-            <p>
-              Select a verified inheritance rule and see genotype odds for male and female
-              offspring.
-            </p>
-            <div className="home-pair">
-              <div>
-                <span>SIRE</span>
-                <strong>ZZ</strong>
-              </div>
-              <span className="pair-plus">+</span>
-              <div>
-                <span>DAM</span>
-                <strong>ZW</strong>
-              </div>
-            </div>
-            <Link className="button button-dark" to="/simulator">
-              Open calculator <ArrowUpRight size={16} />
+      <section className="home-hero">
+        <div>
+          <span className="eyebrow">Pigeon pedigrees &amp; breeding genetics</span>
+          <h1 className="hero-title">
+            Stop the genetic guess<span className="text-accent">.</span>
+          </h1>
+          <p className="hero-lede">
+            Trace verified racing pigeon bloodlines, check how closely a pair is related before you
+            breed it, and see the documented inheritance odds for the next round.
+          </p>
+          <div className="hero-actions">
+            <Link className="button button-dark" to="/birds">
+              Explore the directory <ArrowRight size={16} />
+            </Link>
+            <Link className="button button-outline" to="/simulator">
+              Try the pairing lab
             </Link>
           </div>
+          <dl className="hero-stats">
+            <div>
+              <dt>Verified birds</dt>
+              <dd>{recent ? recent.total : '–'}</dd>
+            </div>
+            <div>
+              <dt>With recorded parents</dt>
+              <dd>{withParents ? withParents.total : '–'}</dd>
+            </div>
+            <div>
+              <dt>Generations traceable</dt>
+              <dd>{MAX_GENERATIONS}</dd>
+            </div>
+          </dl>
         </div>
+        {withParents && !withParents.items.length ? null : (
+          <FeaturedPedigree bird={withParents?.items[0]} />
+        )}
       </section>
-      <section className="features-section">
+
+      <section className="home-section">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">YOUR BREEDING WORKBENCH</div>
+            <span className="eyebrow">What you can do</span>
             <h2>Every record connected.</h2>
           </div>
-          <Link to="/dashboard" className="text-link">
-            Open my aviary <ArrowRight size={16} />
-          </Link>
         </div>
         <div className="feature-grid">
-          <div className="feature-tile">
-            <div className="feature-icon">
-              <Waypoints />
-            </div>
-            <h3>Trace the family tree</h3>
-            <p>
-              Follow the sire and dam through five generations. Open rich ancestor cards and uncover
-              repeat bloodlines.
-            </p>
-          </div>
-          <div className="feature-tile">
-            <div className="feature-icon">
-              <Layers3 />
-            </div>
-            <h3>Organize your loft</h3>
-            <p>
-              Manage private inventories, collections, pairings, clutches, and verified provenance
-              for every bird.
-            </p>
-          </div>
-          <div className="feature-tile">
-            <div className="feature-icon">
-              <ShieldCheck />
-            </div>
-            <h3>Trust the evidence</h3>
-            <p>
-              Each published record is reviewed by an administrator. Genetics calculations reveal
-              their limitations.
-            </p>
-          </div>
+          {features.map(({ icon: Icon, title, text, to, cta }) => (
+            <article className="feature-tile" key={title}>
+              <div className="feature-icon">
+                <Icon size={21} />
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <Link to={to} className="text-link">
+                {cta} <ArrowRight size={14} />
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
-      <section className="recent-section">
+
+      <section className="home-section">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">FROM THE PEDIGREE ARCHIVE</div>
-            <h2>Meet the bloodlines.</h2>
+            <span className="eyebrow">From the archive</span>
+            <h2>Recently added birds</h2>
           </div>
           <Link to="/birds" className="text-link">
-            Browse directory <ArrowRight size={16} />
+            View all birds <ArrowRight size={14} />
           </Link>
         </div>
         <div className="recent-grid">
-          {data?.items.map((b) => (
-            <BirdCard key={b.id} bird={b} />
-          ))}
-          {!data && [0, 1, 2, 3].map((n) => <div key={n} className="skeleton skeleton-card" />)}
+          {recent
+            ? recent.items.map((b) => <BirdCard key={b.id} bird={b} />)
+            : [0, 1, 2, 3].map((n) => <div key={n} className="skeleton skeleton-card" />)}
         </div>
         <div className="home-disclaimer">
-          <strong>Genetics, explained.</strong> AVIGEN models documented pigeon inheritance, not
-          guesses from photographs. Unknown parent genotypes always remain unknown.{' '}
+          <strong>Genetics, explained.</strong> AVIGEN models documented pigeon inheritance, never
+          guesses from photographs. A genotype nobody has recorded stays unknown.
           <Link to="/genetics">
             Read the guide <ArrowRight size={14} />
           </Link>

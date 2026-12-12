@@ -114,11 +114,13 @@ router.get(
       region = String(req.query.region ?? ''),
       breed = String(req.query.breed ?? '');
     const where: Prisma.BirdWhereInput = { ...publicWhere };
+    // SQLite has no `mode: 'insensitive'`; Prisma's `contains` compiles to LIKE,
+    // which is already case-insensitive for ASCII text.
     if (q)
       where.OR = [
-        { name: { contains: q, mode: 'insensitive' } },
-        { ringNumber: { contains: q, mode: 'insensitive' } },
-        { aliases: { some: { name: { contains: q, mode: 'insensitive' } } } },
+        { name: { contains: q } },
+        { ringNumber: { contains: q } },
+        { aliases: { some: { name: { contains: q } } } },
       ];
     if (sex && ['MALE', 'FEMALE', 'UNKNOWN'].includes(sex)) where.sex = sex as Sex;
     for (const [field, value] of [
@@ -127,8 +129,7 @@ router.get(
       ['region', region],
       ['breed', breed],
     ] as const)
-      if (value)
-        Object.assign(where, { [field]: { contains: value.slice(0, 70), mode: 'insensitive' } });
+      if (value) Object.assign(where, { [field]: { contains: value.slice(0, 70) } });
     if (req.query.hasPedigree === 'true') {
       const pedigreeCondition: Prisma.BirdWhereInput = {
         OR: [{ fatherId: { not: null } }, { motherId: { not: null } }],
@@ -178,7 +179,7 @@ router.get(
     const repeatedIds = new Set<string>();
     let frontier = [{ bird: root, generation: 0 }];
     while (frontier.length) {
-      const next: { bird: NonNullable<typeof root>; generation: number }[] = [];
+      const expand: NonNullable<typeof root>[] = [];
       for (const { bird, generation } of frontier) {
         if (seen.has(bird.id)) {
           repeatedIds.add(bird.id);
@@ -190,14 +191,26 @@ router.get(
           generation,
           hasHiddenAncestors: generation >= depth - 1 && !!(bird.fatherId || bird.motherId),
         });
-        if (generation >= depth - 1) continue;
-        for (const id of [bird.fatherId, bird.motherId])
-          if (id) {
-            const parent = await prisma.bird.findUnique({ where: { id }, include: birdInclude });
-            if (parent && safeBird(req.authUser, parent))
-              next.push({ bird: parent, generation: generation + 1 });
-          }
+        if (generation < depth - 1) expand.push(bird);
       }
+      // One query per generation instead of one per ancestor.
+      const parentIds = [
+        ...new Set(
+          expand.flatMap((b) => [b.fatherId, b.motherId]).filter((id): id is string => !!id),
+        ),
+      ];
+      const parents = parentIds.length
+        ? await prisma.bird.findMany({ where: { id: { in: parentIds } }, include: birdInclude })
+        : [];
+      const byId = new Map(parents.map((p) => [p.id, p]));
+      const generation = frontier[0].generation + 1;
+      const next: typeof frontier = [];
+      // Keep sire-then-dam order per child so repeated ancestors are detected as before.
+      for (const bird of expand)
+        for (const id of [bird.fatherId, bird.motherId]) {
+          const parent = id ? byId.get(id) : undefined;
+          if (parent && safeBird(req.authUser, parent)) next.push({ bird: parent, generation });
+        }
       frontier = next;
     }
     res.json({ rootId: root.id, depth, nodes, repeatedIds: [...repeatedIds] });

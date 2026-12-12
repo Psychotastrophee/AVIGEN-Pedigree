@@ -3,10 +3,19 @@ import type {
   BirdDetail,
   BirdSummary,
   Paginated,
+  PedigreeNode,
   PedigreeResponse,
   GeneticsResult,
 } from '@avigen/shared';
-export type { AuthUser, BirdDetail, BirdSummary, Paginated, PedigreeResponse, GeneticsResult };
+export type {
+  AuthUser,
+  BirdDetail,
+  BirdSummary,
+  Paginated,
+  PedigreeNode,
+  PedigreeResponse,
+  GeneticsResult,
+};
 // Use Vite's same-origin /api proxy by default; set VITE_API_URL for independently hosted frontends.
 export const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 export class ApiError extends Error {

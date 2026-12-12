@@ -11,7 +11,7 @@
     "dev:api": "npm run dev -w @avigen/api",
     "dev:web": "npm run dev -w @avigen/web",
     "build": "npm run build -w @avigen/shared && npm run build -w @avigen/api && npm run build -w @avigen/web",
-    "test": "npm run build -w @avigen/shared && npm run test -w @avigen/api",
+    "test": "npm run build -w @avigen/shared && npm run test -w @avigen/api && npm run test -w @avigen/web",
     "db:generate": "prisma generate --schema=prisma/schema.prisma",
     "db:migrate": "prisma migrate deploy --schema=prisma/schema.prisma",
     "db:dev": "prisma migrate dev --schema=prisma/schema.prisma",

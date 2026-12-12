@@ -1,39 +1,42 @@
 import { useState } from 'react';
-import BrandIdentity from './BrandIdentity';
-import { NavLink, Outlet, Link, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Menu,
   X,
-  ArrowUpRight,
   LogOut,
   UserCircle,
   ShieldCheck,
   Bird,
-  GitFork,
   FlaskConical,
   BookOpen,
   LayoutGrid,
+  LogIn,
 } from 'lucide-react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { get, post, type AuthUser } from '../lib/api';
-export const useCurrentUser = () =>
-  useQuery({
-    queryKey: ['me'],
-    queryFn: () => get<{ user: AuthUser | null }>('/auth/me'),
-    staleTime: 60_000,
-    retry: 0,
-  });
+import { useQueryClient } from '@tanstack/react-query';
+import { post } from '../lib/api';
+import { useCurrentUser } from '../lib/useCurrentUser';
+import BrandIdentity from './BrandIdentity';
+
 const links = [
-  { to: '/birds', label: 'Bird Directory', icon: Bird },
-  { to: '/simulator', label: 'Genetic Simulator', icon: FlaskConical },
-  { to: '/genetics', label: 'Genetics Guide', icon: BookOpen },
+  { to: '/birds', label: 'Bird directory', icon: Bird },
+  { to: '/simulator', label: 'Pairing lab', icon: FlaskConical },
+  { to: '/genetics', label: 'Genetics guide', icon: BookOpen },
 ];
+
 export default function Layout() {
   const [open, setOpen] = useState(false);
   const { data } = useCurrentUser();
   const user = data?.user;
   const nav = useNavigate();
   const query = useQueryClient();
+  const { pathname } = useLocation();
+  // Close the mobile menu whenever the route changes.
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
+
   async function logout() {
     try {
       await post('/auth/logout', {});
@@ -43,12 +46,13 @@ export default function Layout() {
       nav('/');
     }
   }
+
   return (
     <div className="site-body">
-      <div className="site-shell">
-        <header className="site-header">
-          <BrandIdentity onClick={() => setOpen(false)} />
-          <nav className="desktop-nav" aria-label="Main navigation">
+      <header className="site-header">
+        <div className="site-header-inner">
+          <BrandIdentity />
+          <nav className="desktop-nav" aria-label="Main">
             {links.map(({ to, label }) => (
               <NavLink
                 key={to}
@@ -63,11 +67,11 @@ export default function Layout() {
             {user ? (
               <>
                 <Link to="/dashboard" className="plain-button">
-                  <UserCircle size={16} /> My Aviary
+                  <UserCircle size={17} /> My aviary
                 </Link>
                 {user.role === 'ADMIN' && (
                   <Link to="/admin" className="plain-button">
-                    <ShieldCheck size={16} /> Admin
+                    <ShieldCheck size={17} /> Admin
                   </Link>
                 )}
                 <button
@@ -80,64 +84,75 @@ export default function Layout() {
                 </button>
               </>
             ) : (
-              <Link to="/login" className="plain-button">
-                Log in
-              </Link>
+              <>
+                <Link to="/login" className="plain-button">
+                  Log in
+                </Link>
+                <Link to="/register" className="button button-dark button-sm">
+                  Create account
+                </Link>
+              </>
             )}
-            <Link to="/simulator" className="button button-dark button-sm">
-              Pairing tool <ArrowUpRight size={15} />
-            </Link>
           </div>
           <button
             className="mobile-menu icon-button"
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
             onClick={() => setOpen(!open)}
           >
             {open ? <X /> : <Menu />}
           </button>
-        </header>
+        </div>
         {open && (
-          <div className="mobile-nav">
+          <nav className="mobile-nav" id="mobile-nav" aria-label="Main">
             {links.map(({ to, label, icon: Icon }) => (
-              <Link to={to} key={to} onClick={() => setOpen(false)}>
-                <Icon size={16} />
+              <Link to={to} key={to}>
+                <Icon size={17} />
                 {label}
               </Link>
             ))}
             {user ? (
-              <Link to="/dashboard" onClick={() => setOpen(false)}>
-                <LayoutGrid size={16} />
-                My dashboard
-              </Link>
+              <>
+                <Link to="/dashboard">
+                  <LayoutGrid size={17} /> My aviary
+                </Link>
+                {user.role === 'ADMIN' && (
+                  <Link to="/admin">
+                    <ShieldCheck size={17} /> Admin
+                  </Link>
+                )}
+                <button type="button" onClick={logout}>
+                  <LogOut size={17} /> Sign out
+                </button>
+              </>
             ) : (
-              <Link to="/login" onClick={() => setOpen(false)}>
-                Sign in / register
+              <Link to="/login">
+                <LogIn size={17} /> Log in or create an account
               </Link>
             )}
-          </div>
+          </nav>
         )}
-        <main className="main-content">
-          <Outlet />
-        </main>
-        <footer className="site-footer">
+      </header>
+      <main className="main-content">
+        <Outlet />
+      </main>
+      <footer className="site-footer">
+        <div className="site-footer-inner">
           <div>
             <BrandIdentity compact />
-            <p>Explore pedigrees. Breed with evidence.</p>
+            <p>Verified pigeon pedigrees and evidence-based breeding genetics.</p>
           </div>
-          <div className="footer-links">
-            <Link to="/birds">
-              <Bird size={14} /> Bird index
-            </Link>
-            <Link to="/genetics">
-              <GitFork size={14} /> Inheritance
-            </Link>
-            <Link to="/simulator">
-              <FlaskConical size={14} /> Pairings
-            </Link>
-          </div>
-          <small>© 2026 AVIGEN · Pigeon-first genetics · Source-aware pedigree records</small>
-        </footer>
-      </div>
+          <nav className="footer-links" aria-label="Footer">
+            {links.map(({ to, label }) => (
+              <Link key={to} to={to}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <small>© {new Date().getFullYear()} AVIGEN</small>
+        </div>
+      </footer>
     </div>
   );
 }

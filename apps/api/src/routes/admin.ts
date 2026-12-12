@@ -33,8 +33,9 @@ router.get(
       ...(q
         ? {
             OR: [
-              { name: { contains: q, mode: 'insensitive' as const } },
-              { ringNumber: { contains: q, mode: 'insensitive' as const } },
+              // SQLite LIKE is already case-insensitive for ASCII; `mode` is unsupported.
+              { name: { contains: q } },
+              { ringNumber: { contains: q } },
             ],
           }
         : {}),
@@ -79,7 +80,7 @@ router.post(
       await tx.auditLog.create({
         data: {
           actorId: req.authUser!.id,
-          action: `BIRD_${decision}D`,
+          action: decision === 'APPROVE' ? 'BIRD_APPROVED' : 'BIRD_REJECTED',
           entityType: 'Bird',
           entityId: bird.id,
           details: { note: note ?? '' },
@@ -119,10 +120,7 @@ router.get(
     const items = await prisma.user.findMany({
       where: q
         ? {
-            OR: [
-              { name: { contains: q, mode: 'insensitive' } },
-              { email: { contains: q, mode: 'insensitive' } },
-            ],
+            OR: [{ name: { contains: q } }, { email: { contains: q } }],
           }
         : {},
       select: {

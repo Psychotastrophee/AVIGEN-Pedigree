@@ -19,18 +19,19 @@ export type BirdSummary = {
   country?: string | null;
   region?: string | null;
   breed?: string | null;
+  bloodline?: string | null;
+  loft?: string | null;
   birthYear?: number | null;
   verificationStatus: VerificationStatus;
   visibility: Visibility;
   species?: { id: string; name: string; scientificName: string };
-  images?: { id: string; alt?: string | null }[];
+  images?: { id: string; alt?: string | null; isPrimary?: boolean }[];
   fatherId?: string | null;
   motherId?: string | null;
   ownerId?: string | null;
 };
 export type BirdDetail = BirdSummary & {
   notes?: string | null;
-  loft?: string | null;
   hatchDate?: string | null;
   breeder?: string | null;
   aliases?: { id: string; name: string }[];
@@ -68,8 +69,6 @@ export type PedigreeNode = BirdSummary & {
   motherId?: string | null;
   hasHiddenAncestors: boolean;
   notes?: string | null;
-  loft?: string | null;
-  bloodline?: string | null;
 };
 export type PedigreeResponse = {
   rootId: string;
@@ -100,3 +99,5 @@ export type Paginated<T> = {
   total: number;
   totalPages: number;
 };
+
+export * from './pedigree.js';

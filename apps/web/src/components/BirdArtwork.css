@@ -1,184 +1,42 @@
-/* AVIGEN imagery: single source of truth. Do not shrink pedigree image containers. */
+/* Bird imagery: uploaded photo or a portrait drawn from the recorded colour. */
 .av-bird-artwork {
   position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #f0ece5;
-  display: block;
+  background: var(--surface-sunken);
   isolation: isolate;
 }
-.av-bird-artwork > img {
+.av-bird-artwork > img,
+.av-bird-artwork > .bird-portrait {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease;
 }
-.bird-card:hover .av-bird-artwork > img {
-  transform: scale(1.045);
-}
-.av-bird-artwork-reference {
-  background: #eeeae4;
-}
-.av-bird-artwork-empty {
-  background: radial-gradient(circle at 18% 15%, #fffaf2, #e9e4dd 72%);
-}
-.av-artwork-placeholder {
-  height: 100%;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #8c847a;
-}
-.av-artwork-placeholder span {
-  font:
-    800 8px/1.2 'Plus Jakarta Sans',
-    sans-serif;
-  letter-spacing: 0.06em;
-  text-align: center;
+.bird-card:hover .av-bird-artwork > img,
+.bird-card:hover .av-bird-artwork > .bird-portrait {
+  transform: scale(1.04);
 }
 .av-bird-artwork-label {
   position: absolute;
-  bottom: 6px;
   left: 6px;
+  bottom: 6px;
   max-width: calc(100% - 12px);
-  border-radius: 6px;
-  background: rgba(25, 24, 22, 0.82);
-  color: #fff;
-  font:
-    700 9px/1.2 'Plus Jakarta Sans',
-    sans-serif;
-  padding: 5px 7px;
-  backdrop-filter: blur(4px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.86);
+  color: var(--ink-2);
+  font: 600 10px/1.4 var(--font-sans);
+  letter-spacing: 0.01em;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
   pointer-events: none;
 }
-.ped-node-image .av-bird-artwork {
-  border-radius: 11px;
-}
-.ped-node-image .av-artwork-placeholder svg {
-  width: 42px;
-  height: 42px;
-}
-.ped-node-image .av-artwork-placeholder span {
-  font-size: 7px;
-}
-.ped-drawer-hero {
-  width: 100%;
-  height: 280px;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-top: 20px;
-  background: #f4f0e9;
-}
-.ped-drawer-hero .av-bird-artwork > img {
-  object-fit: contain;
-}
-.article-bird-hero {
-  width: 100%;
-  height: 360px;
-  border-radius: 17px;
-  overflow: hidden;
-  background: #f4f0e9;
-  margin: 14px 0 24px;
-}
-.article-bird-hero .av-bird-artwork > img {
-  object-fit: contain;
-}
-.bird-avatar {
-  position: relative;
-}
-.bird-avatar .av-bird-artwork {
-  height: 100%;
-}
-.bird-card-info .bird-title {
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-}
-.bird-card-info .bird-ring {
-  font-feature-settings: 'tnum';
-  letter-spacing: 0.025em;
-}
-/* Directory cards should show the bird prominently, not as a 75 px icon. */
-.directory-grid .bird-card {
-  min-height: 164px;
-  gap: 18px;
-  padding: 12px;
-  align-items: stretch;
-}
-.directory-grid .bird-avatar {
-  width: 152px;
-  height: 140px;
-  border-radius: 15px;
-  flex: 0 0 152px;
-}
-.directory-grid .bird-card-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-.directory-grid .bird-title {
-  font-size: 18px;
-}
-.directory-grid .bird-ring {
-  font-size: 11px;
-}
-.directory-grid .bird-pills {
-  margin-top: 5px;
-}
-.profile-identity .bird-avatar-lg {
-  width: 155px;
-  height: 155px;
-}
-@media (max-width: 1050px) {
-  .directory-grid .bird-avatar {
-    width: 120px;
-    height: 133px;
-    flex-basis: 120px;
-  }
-  .directory-grid .bird-title {
-    font-size: 15px;
-  }
-}
-@media (max-width: 720px) {
-  .directory-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .directory-grid .bird-avatar {
-    width: 130px;
-    height: 130px;
-    flex-basis: 130px;
-  }
-  .directory-grid .bird-card {
-    min-height: 152px;
-  }
-  .profile-identity .bird-avatar-lg {
-    width: 108px;
-    height: 108px;
-  }
-}
-@media (max-width: 420px) {
-  .directory-grid .bird-avatar {
-    width: 108px;
-    height: 120px;
-    flex-basis: 108px;
-  }
-  .directory-grid .bird-title {
-    font-size: 15px;
-  }
-  .av-bird-artwork-label {
-    font-size: 8px;
-  }
-}
-/* AVIGEN v4: show the complete pigeon rather than crop its beak/feet. */
-.directory-grid .bird-avatar .av-bird-artwork > img {
-  object-fit: contain !important;
-}
-.directory-grid .bird-avatar .av-bird-artwork {
-  background: #eeeae3;
+.av-bird-artwork-unknown .av-bird-artwork-label {
+  color: var(--ink-3);
 }

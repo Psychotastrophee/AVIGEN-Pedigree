@@ -14,8 +14,9 @@ import Admin from './pages/Admin';
 import GeneticsGuide from './pages/GeneticsGuide';
 import RootErrorBoundary from './components/RootErrorBoundary';
 
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/space-grotesk';
 import './styles/index.css';
-import './styles/pedigree-overrides.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
