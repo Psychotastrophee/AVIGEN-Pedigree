@@ -2,8 +2,8 @@
 
 <a href="https://avigenpedigree.vercel.app">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png" />
-    <img src=".github/assets/banner-light.png" alt="AVIGEN: pigeon pedigrees you can trust, pairings you can predict" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://avigenpedigree.vercel.app/readme/banner-dark.png" />
+    <img src="https://avigenpedigree.vercel.app/readme/banner-light.png" alt="AVIGEN: pigeon pedigrees you can trust, pairings you can predict" width="100%" />
   </picture>
 </a>
 
@@ -105,14 +105,14 @@
 
 <p align="center"><b>Home</b></p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/home-dark.jpg" />
-  <img src=".github/assets/screens/home-light.jpg" alt="AVIGEN home page" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://avigenpedigree.vercel.app/readme/screens/home-dark.jpg" />
+  <img src="https://avigenpedigree.vercel.app/readme/screens/home-light.jpg" alt="AVIGEN home page" width="100%" />
 </picture>
 
 <p align="center"><b>Interactive pedigree tree</b></p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/pedigree-dark.jpg" />
-  <img src=".github/assets/screens/pedigree-light.jpg" alt="Pedigree tree of Silver Stone with sire, dam and grandparents" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://avigenpedigree.vercel.app/readme/screens/pedigree-dark.jpg" />
+  <img src="https://avigenpedigree.vercel.app/readme/screens/pedigree-light.jpg" alt="Pedigree tree of Silver Stone with sire, dam and grandparents" width="100%" />
 </picture>
 
 <table>
@@ -120,15 +120,15 @@
     <td width="50%" align="center">
       <b>Bird directory</b><br /><br />
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/directory-dark.jpg" />
-        <img src=".github/assets/screens/directory-light.jpg" alt="Bird directory" width="100%" />
+        <source media="(prefers-color-scheme: dark)" srcset="https://avigenpedigree.vercel.app/readme/screens/directory-dark.jpg" />
+        <img src="https://avigenpedigree.vercel.app/readme/screens/directory-light.jpg" alt="Bird directory" width="100%" />
       </picture>
     </td>
     <td width="50%" align="center">
       <b>Pairing lab</b><br /><br />
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/pairing-dark.jpg" />
-        <img src=".github/assets/screens/pairing-light.jpg" alt="Pairing lab" width="100%" />
+        <source media="(prefers-color-scheme: dark)" srcset="https://avigenpedigree.vercel.app/readme/screens/pairing-dark.jpg" />
+        <img src="https://avigenpedigree.vercel.app/readme/screens/pairing-light.jpg" alt="Pairing lab" width="100%" />
       </picture>
     </td>
   </tr>
@@ -137,13 +137,13 @@
 <p align="center"><b>On a phone</b></p>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/mobile-home-dark.jpg" />
-    <img src=".github/assets/screens/mobile-home-light.jpg" alt="Home page on a phone" width="260" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://avigenpedigree.vercel.app/readme/screens/mobile-home-dark.jpg" />
+    <img src="https://avigenpedigree.vercel.app/readme/screens/mobile-home-light.jpg" alt="Home page on a phone" width="260" />
   </picture>
   &nbsp;&nbsp;&nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/mobile-bird-dark.jpg" />
-    <img src=".github/assets/screens/mobile-bird-light.jpg" alt="Bird profile on a phone" width="260" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://avigenpedigree.vercel.app/readme/screens/mobile-bird-dark.jpg" />
+    <img src="https://avigenpedigree.vercel.app/readme/screens/mobile-bird-light.jpg" alt="Bird profile on a phone" width="260" />
   </picture>
 </p>
 
@@ -287,7 +287,7 @@ Sample photos of pigeons come from Wikimedia Commons under free licences. They a
 ---
 
 <div align="center">
-  <a href="https://avigenpedigree.vercel.app"><img src=".github/assets/logo.png" alt="AVIGEN logo" width="56" /></a>
+  <a href="https://avigenpedigree.vercel.app"><img src="https://avigenpedigree.vercel.app/readme/logo.png" alt="AVIGEN logo" width="56" /></a>
   <br />
   <sub><b>AVIGEN</b> · Verified pigeon pedigrees and evidence-based breeding genetics</sub>
   <br />
