@@ -2366,17 +2366,23 @@ a.parent-card:hover {
 /* Privacy notice */
 .privacy-article ul {
   display: grid;
+  list-style: disc;
   gap: 8px;
   margin: 0 0 12px;
   padding-left: 20px;
   font-size: 15px;
   color: var(--ink-2);
 }
+.privacy-article li::marker,
+.privacy-summary li::marker {
+  color: var(--accent);
+}
 .privacy-article code {
   font-size: 13px;
 }
 .privacy-summary {
   display: grid;
+  list-style: disc;
   gap: 8px;
   margin: 0;
   padding-left: 18px;
