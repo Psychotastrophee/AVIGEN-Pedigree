@@ -22,7 +22,26 @@ import account from './routes/account.js';
 const app = express();
 app.disable('x-powered-by');
 configureProxy(app);
-app.use(helmet());
+/**
+ * The API only returns JSON and images, never pages, so its responses get the
+ * strictest policy: nothing may load from them and nothing may frame them.
+ */
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      useDefaults: false,
+      directives: {
+        defaultSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+        baseUri: ["'none'"],
+        formAction: ["'none'"],
+      },
+    },
+    frameguard: { action: 'deny' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+    strictTransportSecurity: { maxAge: 63072000, includeSubDomains: true, preload: true },
+  }),
+);
 /**
  * The website's address when it is served from somewhere other than the API
  * (local development: Vite on :5173). In production the site and the API share

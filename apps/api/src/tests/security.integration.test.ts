@@ -19,6 +19,17 @@ describe.skipIf(!testDatabase)('Shared limits, quotas and data removal (isolated
   const password = 'Integration-Test-2026!';
   const email = (who: string) => `sec-${who}-${stamp}@example.test`;
 
+  it('sends the strictest browser policy on API responses', async () => {
+    const r = await supertest(app).get('/api/health');
+    expect(r.headers['content-security-policy']).toBe(
+      "default-src 'none';frame-ancestors 'none';base-uri 'none';form-action 'none'",
+    );
+    expect(r.headers['x-frame-options']).toBe('DENY');
+    expect(r.headers['strict-transport-security']).toMatch(/max-age=63072000/);
+    expect(r.headers['x-powered-by']).toBeUndefined();
+    expect(r.headers['cache-control']).toBe('no-store');
+  });
+
   it('refuses new passwords shorter than 15 characters', async () => {
     const r = await supertest(app)
       .post('/api/auth/register')

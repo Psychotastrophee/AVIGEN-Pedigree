@@ -203,7 +203,6 @@ export function weakPasswordReason(password: string, email?: string) {
   if (password.length < PASSWORD_MIN) return `Use at least ${PASSWORD_MIN} characters.`;
   if (COMMON.has(lower)) return 'That password is too common. Choose something less predictable.';
   if (/^(.)\1+$/.test(password)) return 'Don’t repeat a single character.';
-  if (/^\d+$/.test(password)) return 'Use more than just numbers.';
   const local = email?.split('@')[0]?.toLowerCase();
   if (local && local.length >= 4 && lower.includes(local))
     return 'Don’t use your email address in your password.';

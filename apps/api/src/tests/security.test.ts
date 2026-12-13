@@ -46,13 +46,14 @@ describe('shared counters', () => {
 });
 
 describe('password policy', () => {
-  it('rejects short, common, repetitive and numeric passwords', () => {
+  it('rejects short, common and repetitive passwords', () => {
     expect(weakPasswordReason('short1!')).toMatch(/15 characters/);
     expect(weakPasswordReason('Fourteen-chars')).toMatch(/15 characters/);
     expect(weakPasswordReason('Password1234567')).toMatch(/too common/);
     expect(weakPasswordReason('administrator123')).toMatch(/too common/);
     expect(weakPasswordReason('aaaaaaaaaaaaaaaa')).toMatch(/repeat/);
-    expect(weakPasswordReason('123456789098765')).toMatch(/numbers/);
+    // No composition rules (NIST SP 800-63B): a long number is judged by the blocklists only.
+    expect(weakPasswordReason('480613927755102')).toBeNull();
   });
 
   it('rejects passwords containing the email name', () => {
