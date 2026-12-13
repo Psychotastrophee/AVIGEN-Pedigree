@@ -99,7 +99,7 @@ export default function Auth({ kind }: { kind: 'login' | 'register' | 'staff' })
             <input
               type="password"
               autoComplete={register ? 'new-password' : 'current-password'}
-              minLength={register ? 10 : 1}
+              minLength={register ? 15 : 1}
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}

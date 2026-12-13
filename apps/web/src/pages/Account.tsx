@@ -409,11 +409,11 @@ function ProfileForm({ user }: { user: AuthUser }) {
   );
 }
 
-/** A rough guide only; the server's rule is simply "at least 10 characters". */
+/** A rough guide only; the server's rule is "at least 15 characters, not a known breached password". */
 function strength(password: string) {
   let score = 0;
-  if (password.length >= 10) score++;
-  if (password.length >= 14) score++;
+  if (password.length >= 15) score++;
+  if (password.length >= 20) score++;
   if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
   if (/\d/.test(password)) score++;
   if (/[^A-Za-z0-9]/.test(password)) score++;
@@ -428,7 +428,7 @@ function PasswordForm() {
   const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
-  const score = next.length < 10 ? 0 : strength(next);
+  const score = next.length < 15 ? 0 : strength(next);
   const mismatch = confirm.length > 0 && confirm !== next;
 
   async function submit(e: FormEvent) {
@@ -480,7 +480,7 @@ function PasswordForm() {
           <input
             type="password"
             required
-            minLength={10}
+            minLength={15}
             maxLength={160}
             autoComplete="new-password"
             value={next}
@@ -494,7 +494,7 @@ function PasswordForm() {
               <i />
               <i />
             </span>
-            {next ? STRENGTH[score] : 'At least 10 characters'}
+            {next ? STRENGTH[score] : 'At least 15 characters'}
           </span>
         </label>
         <label>

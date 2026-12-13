@@ -13,6 +13,7 @@ import { errorHandler } from '../lib/http.js';
 import { redactBird } from '../routes/birds.js';
 import { takeDailySlot } from '../routes/assistant.js';
 import { memoryBackend, SharedStore, useCounterBackend } from '../lib/counters.js';
+import { isBreached } from '../lib/breached.js';
 
 // The counters normally live in the database; these unit tests use the same logic in memory.
 beforeAll(() => useCounterBackend(memoryBackend()));
@@ -45,15 +46,34 @@ describe('shared counters', () => {
 
 describe('password policy', () => {
   it('rejects short, common, repetitive and numeric passwords', () => {
-    expect(weakPasswordReason('short1!')).toMatch(/10 characters/);
-    expect(weakPasswordReason('Password123')).toMatch(/too common/);
-    expect(weakPasswordReason('admin@12345678')).toMatch(/too common/);
-    expect(weakPasswordReason('aaaaaaaaaaaa')).toMatch(/repeat/);
-    expect(weakPasswordReason('12345678901234')).toMatch(/numbers/);
+    expect(weakPasswordReason('short1!')).toMatch(/15 characters/);
+    expect(weakPasswordReason('Fourteen-chars')).toMatch(/15 characters/);
+    expect(weakPasswordReason('Password1234567')).toMatch(/too common/);
+    expect(weakPasswordReason('administrator123')).toMatch(/too common/);
+    expect(weakPasswordReason('aaaaaaaaaaaaaaaa')).toMatch(/repeat/);
+    expect(weakPasswordReason('123456789098765')).toMatch(/numbers/);
   });
 
   it('rejects passwords containing the email name', () => {
     expect(weakPasswordReason('marianne-loft-2026', 'marianne@example.test')).toMatch(/email/);
+  });
+
+  it('checks breached passwords without sending the password (k-anonymity)', async () => {
+    // SHA-1 of "password" is 5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8.
+    let asked = '';
+    const fake = (async (url: string) => {
+      asked = url;
+      return new Response(
+        '1E4C9B93F3F0682250B6CF8331B7EE68FD8:9545824\r\n0000000000000000000000000000000000A:0',
+      );
+    }) as unknown as typeof fetch;
+    expect(await isBreached('password', fake)).toBe(true);
+    expect(asked).toBe('https://api.pwnedpasswords.com/range/5BAA6');
+    expect(await isBreached('a-password-nobody-has-used-yet', fake)).toBe(false);
+    const down = (async () => {
+      throw new Error('offline');
+    }) as unknown as typeof fetch;
+    expect(await isBreached('password', down)).toBe(false); // fails open
   });
 
   it('accepts a long, unpredictable password', () => {

@@ -21,6 +21,7 @@ import {
 import { ImageMetadataError, stripImageMetadata } from '../lib/imageMetadata.js';
 import { deleteFiles, putFile, sendFile } from '../lib/storage.js';
 import { assertStorageRoom } from '../lib/quotas.js';
+import { assertNotBreached } from '../lib/breached.js';
 
 /**
  * The signed-in person's own account: profile, photo, email, password,
@@ -226,12 +227,13 @@ router.patch(
     const data = z
       .object({
         currentPassword: z.string().min(1).max(160),
-        newPassword: z.string().min(10, 'Use at least 10 characters.').max(160),
+        newPassword: z.string().min(1).max(160),
       })
       .parse(req.body);
     const current = await me(req.authUser!.id);
     assertStrongPassword(data.newPassword, current.email);
     await confirmPassword(current, data.currentPassword);
+    await assertNotBreached(data.newPassword);
     if (data.currentPassword === data.newPassword)
       throw new HttpError(400, 'Choose a password you have not used here.');
     await prisma.$transaction([

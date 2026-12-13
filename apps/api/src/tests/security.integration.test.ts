@@ -19,6 +19,14 @@ describe.skipIf(!testDatabase)('Shared limits, quotas and data removal (isolated
   const password = 'Integration-Test-2026!';
   const email = (who: string) => `sec-${who}-${stamp}@example.test`;
 
+  it('refuses new passwords shorter than 15 characters', async () => {
+    const r = await supertest(app)
+      .post('/api/auth/register')
+      .send({ name: 'Short pass', email: email('short'), password: 'Fourteen-chars' });
+    expect(r.status).toBe(400);
+    expect(r.body.error).toMatch(/15 characters/);
+  });
+
   async function register(who: string) {
     const agent = supertest.agent(app);
     const r = await agent

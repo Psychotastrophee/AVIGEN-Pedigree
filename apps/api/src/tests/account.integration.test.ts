@@ -45,6 +45,10 @@ describe.skipIf(!testDatabase)('Profile management and admin access (isolated da
     expect(
       (await admin.post('/api/auth/staff-login').send({ email: email('admin'), password })).status,
     ).toBe(200);
+    // Every staff sign-in is recorded in the audit log.
+    expect(
+      await prisma.auditLog.count({ where: { action: 'STAFF_SIGNED_IN', actorId: a.id } }),
+    ).toBe(1);
   });
 
   afterAll(async () => {

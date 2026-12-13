@@ -14,10 +14,13 @@ import {
 import {
   assertNotLocked,
   assertStrongPassword,
+  accountRef,
+  securityEvent,
   clearFailures,
   recordFailure,
   sharedLimit,
 } from '../lib/security.js';
+import { assertNotBreached } from '../lib/breached.js';
 const router = Router();
 const schema = z.object({
   email: z
@@ -25,7 +28,7 @@ const schema = z.object({
     .email()
     .max(180)
     .transform((x) => x.trim().toLowerCase()),
-  password: z.string().min(10).max(160),
+  password: z.string().min(1).max(160),
 });
 const limit = sharedLimit('auth', {
   windowMs: 15 * 60 * 1000,
@@ -38,6 +41,7 @@ router.post(
   route(async (req, res) => {
     const data = schema.extend({ name: z.string().trim().min(2).max(90) }).parse(req.body);
     assertStrongPassword(data.password, data.email);
+    await assertNotBreached(data.password);
     if (await prisma.user.findUnique({ where: { email: data.email } }))
       throw new HttpError(409, 'Email already registered.');
     const user = await prisma.user.create({
@@ -80,10 +84,16 @@ router.post(
     const ok = await verifyPassword(data.password, user?.passwordHash ?? DUMMY_HASH);
     if (!user || !ok || user.role !== 'ADMIN') {
       await recordFailure(data.email);
+      if (user?.role === 'ADMIN')
+        securityEvent('staff_sign_in_failed', { account: accountRef(data.email) });
       throw new HttpError(401, 'Invalid administrator credentials.');
     }
     await clearFailures(data.email);
     await issueSession(req, res, user.id);
+    // Staff sign-ins go in the audit log, so an unexpected one can be spotted.
+    await prisma.auditLog.create({
+      data: { actorId: user.id, action: 'STAFF_SIGNED_IN', entityType: 'User', entityId: user.id },
+    });
     res.json({ user: publicUser(user) });
   }),
 );

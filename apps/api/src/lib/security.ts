@@ -1,6 +1,7 @@
 import type { Express, NextFunction, Request, Response } from 'express';
 import rateLimit, { type Options } from 'express-rate-limit';
 import { HttpError } from './http.js';
+import { createHash } from 'node:crypto';
 import { counters, SharedStore } from './counters.js';
 
 /**
@@ -121,9 +122,25 @@ export async function assertNotLocked(account: string) {
 export async function recordFailure(account: string) {
   const entry = await counters().hit(failKey(account), FAIL_WINDOW);
   // The lock runs for LOCK_FOR from the failure that triggered it.
-  if (entry.hits === MAX_FAILS)
+  if (entry.hits === MAX_FAILS) {
     await counters().extend(failKey(account), new Date(Date.now() + LOCK_FOR));
+    securityEvent('account_locked', { account: accountRef(account) });
+  }
 }
+
+/**
+ * Writes one JSON line per security event to the server log (Vercel keeps these
+ * for the project owner), so attacks can be noticed. Never log passwords or tokens;
+ * accounts are identified by accountRef, not the plain email address.
+ */
+export function securityEvent(event: string, details: Record<string, unknown> = {}) {
+  if (process.env.NODE_ENV === 'test') return;
+  console.warn(JSON.stringify({ security: event, at: new Date().toISOString(), ...details }));
+}
+
+/** A short, stable reference to an account for logs, without revealing the email. */
+export const accountRef = (account: string) =>
+  createHash('sha256').update(account.toLowerCase()).digest('hex').slice(0, 12);
 
 export const clearFailures = (account: string) => counters().remove(failKey(account));
 
@@ -158,12 +175,32 @@ const COMMON = new Set([
   'pigeons123',
   'avigen1234',
   'avigen12345',
+  // Long enough for the 15-character rule, but among the first guesses attackers try.
+  'password1234567',
+  'password12345678',
+  'passwordpassword',
+  'qwertyuiopasdfg',
+  'qwertyuiopasdfgh',
+  'abcdefghijklmno',
+  'abcdefghijklmnop',
+  'iloveyou1234567',
+  'administrator123',
+  'administrator1234',
+  'letmein12345678',
+  'pigeon123456789',
+  'avigen123456789',
 ]);
+
+/**
+ * Shortest password accepted. NIST SP 800-63B rev. 4 asks for at least 15 characters
+ * when the password is the only sign-in factor.
+ */
+export const PASSWORD_MIN = 15;
 
 /** Returns a reason the password is too weak, or null if it is acceptable. */
 export function weakPasswordReason(password: string, email?: string) {
   const lower = password.toLowerCase();
-  if (password.length < 10) return 'Use at least 10 characters.';
+  if (password.length < PASSWORD_MIN) return `Use at least ${PASSWORD_MIN} characters.`;
   if (COMMON.has(lower)) return 'That password is too common. Choose something less predictable.';
   if (/^(.)\1+$/.test(password)) return 'Don’t repeat a single character.';
   if (/^\d+$/.test(password)) return 'Use more than just numbers.';
