@@ -187,6 +187,25 @@ strong {
     0 1px 2px rgb(22 22 21 / 0.04),
     0 14px 34px -14px rgb(22 22 21 / 0.2);
 }
+/* Inside the pill, the logo tile and the buttons round off to match its shape. */
+.site-header .avigen-logo__mark,
+.site-header .header-actions .button,
+.site-header .header-actions .plain-button,
+.site-header .icon-button {
+  transition:
+    border-radius 0.45s var(--ease-out),
+    background-color 0.18s,
+    border-color 0.18s,
+    color 0.18s,
+    box-shadow 0.2s,
+    transform 0.2s var(--ease-out, ease);
+}
+.site-header.is-scrolled .avigen-logo__mark,
+.site-header.is-scrolled .header-actions .button,
+.site-header.is-scrolled .header-actions .plain-button,
+.site-header.is-scrolled .icon-button {
+  border-radius: 999px;
+}
 .desktop-nav {
   display: flex;
   align-items: center;
