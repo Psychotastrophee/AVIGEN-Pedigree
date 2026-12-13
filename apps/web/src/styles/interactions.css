@@ -188,9 +188,6 @@ a.parent-card:hover .parent-card-photo img,
   .pt-item:hover .disc {
     transform: scale(1.08);
   }
-  .pt-item:hover .disc-photo img {
-    transform: scale(1.06);
-  }
 }
 .av-bird-artwork-label {
   transition: opacity 0.2s;

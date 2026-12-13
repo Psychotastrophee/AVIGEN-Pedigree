@@ -290,7 +290,7 @@
     0 0 0 4px #1b1a18,
     0 14px 26px -14px rgb(0 0 0 / 0.8);
 }
-:root[data-theme='dark'] .pt-item.is-active .pt-float .disc {
+:root[data-theme='dark'] .pt-item.is-selected .pt-float .disc {
   box-shadow:
     0 0 0 4px var(--accent),
     0 14px 26px -14px rgb(0 0 0 / 0.8);

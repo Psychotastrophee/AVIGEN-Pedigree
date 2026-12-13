@@ -1159,7 +1159,8 @@
    - neighbours' centres are 2 × 36.5 × sin(22.5°) = 27.9cqw apart, so even an
      enlarged photo (23 × 1.08 = 24.8cqw plus its 4px border) leaves a gap;
    - the outer edge, 36.5 + 12.4cqw + 4px, stays inside the ring's 50cqw radius;
-   - the centre label (34 × 20cqw) stays inside the photos' inner edge. */
+   - an enlarged photo's inner edge is 36.5 − 12.4 = 24.1cqw from the centre, so the
+     42cqw round centre (radius 21cqw) never touches it. */
 .pt-cluster {
   position: relative;
   width: min(100%, 540px);
@@ -1180,9 +1181,18 @@
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+/* The bottom third of the ring fades into shadow. Photos change to the next bird
+   at the very bottom, where they are also faded out completely (see .pt-item). */
+.pt-track {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 66.7%, rgb(0 0 0 / 0.12) 100%);
+  mask-image: linear-gradient(to bottom, #000 66.7%, rgb(0 0 0 / 0.12) 100%);
+}
 .pt-item {
   --size: 23cqw;
-  --turn: calc(var(--ring-angle, 0deg) + var(--slot, 0deg) - 90deg);
+  --pos: calc(var(--ring-angle, 0deg) + var(--slot, 0deg));
+  --turn: calc(var(--pos) - 90deg);
   position: absolute;
   top: calc(50% - var(--size) / 2);
   left: calc(50% - var(--size) / 2);
@@ -1190,7 +1200,9 @@
   height: var(--size);
   /* Out to the rim, then turned back so every photo stays upright. */
   transform: rotate(var(--turn)) translateX(36.5cqw) rotate(calc(-1 * var(--turn)));
-  will-change: transform;
+  /* Fully shown in the top two thirds, invisible within 14° of the bottom. */
+  opacity: clamp(0, calc((cos(var(--pos)) + 0.97) * 2.2), 1);
+  will-change: transform, opacity;
 }
 .pt-float {
   position: relative;
@@ -1204,58 +1216,132 @@
     0 0 0 4px #fff,
     0 14px 26px -14px rgb(22 22 21 / 0.4);
 }
-.pt-item.is-active .pt-float .disc {
+.pt-item.is-selected .pt-float .disc {
   box-shadow:
     0 0 0 4px var(--accent),
     0 14px 26px -14px rgb(22 22 21 / 0.4);
 }
-.pt-float img {
+/* The whole photo fits inside the circle (sized in PhotoRing.tsx so its corners
+   touch the rim); a blurred copy of it fills the space around it. */
+.pt-photo img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   -webkit-user-drag: none;
   pointer-events: none;
+}
+.disc.pt-photo .pt-photo-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(6px) saturate(1.1);
+  transform: scale(1.2);
+  opacity: 0.7;
+}
+.disc.pt-photo .pt-photo-img {
+  width: 70.71%;
+  height: 70.71%;
+  object-fit: contain;
 }
 .pt-core {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.6cqw;
-  width: 34cqw;
-  height: 20cqw;
+  display: grid;
+  place-items: center;
+  width: 42cqw;
+  height: 42cqw;
   margin: auto;
-  padding: 0 2.5cqw;
-  border-radius: 6cqw;
+  border-radius: 50%;
   background: #fff;
   box-shadow:
     inset 0 -2px 0 rgb(0 0 0 / 0.04),
     0 24px 40px -16px rgb(22 22 21 / 0.32);
   color: var(--accent);
-  pointer-events: none;
+}
+.pt-core-body {
+  display: grid;
+  place-items: center;
+  width: 33cqw;
+}
+.pt-core-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqw;
+  max-width: 100%;
+  text-align: center;
+  animation: pt-core-in 0.35s var(--ease-out, ease) both;
+}
+@keyframes pt-core-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 .pt-core-icon {
   width: clamp(18px, 6cqw, 28px);
   height: clamp(18px, 6cqw, 28px);
 }
-.pt-core-label {
+.pt-core-label,
+.pt-core-meta {
+  display: -webkit-box;
   max-width: 100%;
   overflow: hidden;
-  font-size: clamp(12px, 3.6cqw, 17px);
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-  /* Long names wrap onto a second line instead of being cut off. */
-  display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow-wrap: anywhere;
+}
+.pt-core-label {
+  font-size: clamp(11px, 3.4cqw, 18px);
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--ink);
+  /* Long names, like "Daughter of Olympic Rosita's Brother", get a third line. */
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.pt-core-meta {
+  font-size: clamp(10px, 2.5cqw, 13px);
+  line-height: 1.25;
+  color: var(--ink-3);
+}
+.pt-core-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 0.6cqw;
+  padding: 0.8cqw 2.4cqw;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: clamp(10px, 2.5cqw, 13px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+  cursor: pointer;
+}
+.pt-core-link:hover {
+  filter: brightness(1.08);
+}
+.pt-core-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 /* On the smallest rings the centre is too short for the icon and two lines. */
 @container (max-width: 300px) {
   .pt-core-icon {
     display: none;
+  }
+  .pt-core-body {
+    width: 31cqw;
+  }
+  .pt-core-content {
+    gap: 0.6cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-core-content {
+    animation: none;
   }
 }
 

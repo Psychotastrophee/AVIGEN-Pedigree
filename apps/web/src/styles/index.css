@@ -404,10 +404,6 @@ strong {
   font-weight: 600;
   color: var(--accent-ink);
 }
-.text-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .back-link {
   display: inline-flex;
   align-items: center;
