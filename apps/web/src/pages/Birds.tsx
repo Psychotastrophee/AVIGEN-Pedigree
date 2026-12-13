@@ -136,26 +136,19 @@ export default function Birds() {
               ))}
             </select>
           </label>
-          <fieldset className="seg-field">
-            <legend>Parents</legend>
-            <div className={`segmented ${hasParents ? 'is-second' : ''}`}>
-              {[
-                ['', 'Any'],
-                ['true', 'With parents'],
-              ].map(([value, text]) => (
-                <label key={text}>
-                  <input
-                    type="radio"
-                    name="hasPedigree"
-                    value={value}
-                    checked={hasParents === (value === 'true')}
-                    onChange={() => filter('hasPedigree', value)}
-                  />
-                  <span>{text}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <div className="switch-field">
+            <span className="switch-field-title">Parents</span>
+            <label className="switch-row">
+              <span>With parents</span>
+              <input
+                type="checkbox"
+                role="switch"
+                checked={hasParents}
+                onChange={(e) => filter('hasPedigree', e.target.checked ? 'true' : '')}
+              />
+              <span className="switch" aria-hidden="true" />
+            </label>
+          </div>
           <button
             className="button button-ghost button-sm"
             onClick={() => {
