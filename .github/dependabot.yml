@@ -1,4 +1,6 @@
-# Weekly checks for outdated or vulnerable dependencies; Dependabot opens a pull request for each.
+# Weekly checks for outdated dependencies; Dependabot opens a pull request for each.
+# Major upgrades (TypeScript 7, Prisma 7, React 19 ...) need code changes and are done by hand,
+# so routine pull requests cover minor and patch versions only. Security alerts still raise fixes.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -6,6 +8,9 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         update-types: [minor, patch]
