@@ -1163,7 +1163,7 @@
      42cqw round centre (radius 21cqw) never touches it. */
 .pt-cluster {
   position: relative;
-  width: min(100%, 540px);
+  width: min(100%, 640px);
   aspect-ratio: 1;
   margin: 0 auto;
   border-radius: 50%;
@@ -1181,13 +1181,13 @@
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
-/* The bottom third of the ring fades into shadow. Photos change to the next bird
-   at the very bottom, where they are also faded out completely (see .pt-item). */
+/* The right third of the ring fades into shadow. Photos change to the next bird
+   at the far right, where they are also faded out completely (see .pt-item). */
 .pt-track {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(to bottom, #000 66.7%, rgb(0 0 0 / 0.12) 100%);
-  mask-image: linear-gradient(to bottom, #000 66.7%, rgb(0 0 0 / 0.12) 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 66.7%, rgb(0 0 0 / 0.12) 100%);
+  mask-image: linear-gradient(to right, #000 66.7%, rgb(0 0 0 / 0.12) 100%);
 }
 .pt-item {
   --size: 23cqw;
@@ -1200,8 +1200,8 @@
   height: var(--size);
   /* Out to the rim, then turned back so every photo stays upright. */
   transform: rotate(var(--turn)) translateX(36.5cqw) rotate(calc(-1 * var(--turn)));
-  /* Fully shown in the top two thirds, invisible within 14° of the bottom. */
-  opacity: clamp(0, calc((cos(var(--pos)) + 0.97) * 2.2), 1);
+  /* Fully shown on the left two thirds, invisible within 14° of the far right. */
+  opacity: clamp(0, calc((0.97 - sin(var(--pos))) * 2.2), 1);
   will-change: transform, opacity;
 }
 .pt-float {
@@ -1221,27 +1221,9 @@
     0 0 0 4px var(--accent),
     0 14px 26px -14px rgb(22 22 21 / 0.4);
 }
-/* The whole photo fits inside the circle (sized in PhotoRing.tsx so its corners
-   touch the rim); a blurred copy of it fills the space around it. */
 .pt-photo img {
-  position: absolute;
-  inset: 0;
-  margin: auto;
   -webkit-user-drag: none;
   pointer-events: none;
-}
-.disc.pt-photo .pt-photo-fill {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(6px) saturate(1.1);
-  transform: scale(1.2);
-  opacity: 0.7;
-}
-.disc.pt-photo .pt-photo-img {
-  width: 70.71%;
-  height: 70.71%;
-  object-fit: contain;
 }
 .pt-core {
   position: absolute;

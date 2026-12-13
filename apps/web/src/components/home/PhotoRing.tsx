@@ -1,11 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type PointerEvent,
-  type SyntheticEvent,
-} from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -25,8 +18,10 @@ const AUTO_SPEED = 360 / 60000;
 const MAX_FLING = 1.2;
 /** A press that moves less than this many pixels is a tap, not a drag. */
 const TAP_SLOP = 6;
-/** Photos further than this from the top are in the shadow and can't be picked. */
-const SHADOW_FROM = 135;
+/** Where the shadow is deepest: the right of the ring, in degrees clockwise from the top. */
+const SHADE = 90;
+/** Photos closer than this to the deepest shadow can't be picked. */
+const SHADOW_REACH = 40;
 
 /** What one photo on the ring shows. */
 type Entry = {
@@ -46,13 +41,17 @@ const wrap = (deg: number) => mod(deg + 180, 360) - 180;
 
 /**
  * Each slot shows one bird from an endless strip: bird `order` sits at ring angle
- * `angle - order × STEP`. A slot holds the strip position nearest the top, so it
- * moves on to the next (or previous) bird exactly as it passes the bottom of the
- * ring, where it is fully in shadow. Turning forwards walks through the directory,
- * newest first; turning back walks the other way, and both wrap around.
+ * `angle - order × STEP`. A slot holds the strip position within half a turn of the
+ * side opposite the shadow, so it moves on to the next (or previous) bird exactly
+ * as it passes the right of the ring, where it is fully in shadow. Turning forwards
+ * walks through the directory, newest first; turning back walks the other way, and
+ * both wrap around.
  */
 const slotOrders = (angle: number) =>
-  Array.from({ length: SLOTS }, (_, i) => -(i + SLOTS * Math.round(-(angle + i * STEP) / 360)));
+  Array.from(
+    { length: SLOTS },
+    (_, i) => -(i + SLOTS * Math.round(-(angle + i * STEP + 180 - SHADE) / 360)),
+  );
 const sameOrders = (a: number[], b: number[]) => a.every((v, i) => v === b[i]);
 
 function toEntry(bird: BirdSummary): Entry {
@@ -88,19 +87,10 @@ const FALLBACK: Entry[] = SAMPLE_PHOTOS.filter((p) => !/-2\.jpg$/.test(p.file)).
   to: null,
 }));
 
-/** Sizes a photo so the whole of it fits inside the circle, corners touching the rim. */
-const fitInside = (e: SyntheticEvent<HTMLImageElement>) => {
-  const img = e.currentTarget;
-  const aspect = img.naturalWidth / img.naturalHeight || 1;
-  const diagonal = Math.hypot(aspect, 1);
-  img.style.width = `${(aspect / diagonal) * 100}%`;
-  img.style.height = `${(1 / diagonal) * 100}%`;
-};
-
 /**
  * A ring of photos that walks through the whole bird directory. It turns slowly by
  * itself and can be spun by dragging with a mouse, finger or pen, flicked, or turned
- * with the arrow keys. The bottom third of the ring is in shadow; photos change to
+ * with the arrow keys. The right third of the ring is in shadow; photos change to
  * the next bird there, out of sight, and their records and images are fetched ahead
  * of time. Tapping a photo stops the ring where it is, outlines the photo, and shows
  * the bird's name and a link to its page in the centre. Sizes are fractions of the
@@ -247,7 +237,8 @@ export default function PhotoRing() {
   };
 
   /** Whether slot `index` is out of the shadow, where it can be picked. */
-  const inLight = (index: number) => Math.abs(wrap(st.current.angle + index * STEP)) <= SHADOW_FROM;
+  const inLight = (index: number) =>
+    Math.abs(wrap(st.current.angle + index * STEP - SHADE)) >= SHADOW_REACH;
 
   /** Angle of the pointer around the ring's centre, in degrees. */
   const pointerAngle = (e: PointerEvent<HTMLDivElement>) => {
@@ -390,18 +381,7 @@ export default function PhotoRing() {
               transition={{ duration: 0.8, ease: EASE, delay: 0.1 + i * 0.07 }}
             >
               <span className="disc pt-photo">
-                {entry && (
-                  <>
-                    <img className="pt-photo-fill" src={entry.src} alt="" draggable={false} />
-                    <img
-                      className="pt-photo-img"
-                      src={entry.src}
-                      alt={entry.alt}
-                      draggable={false}
-                      onLoad={fitInside}
-                    />
-                  </>
-                )}
+                {entry && <img src={entry.src} alt={entry.alt} draggable={false} />}
               </span>
             </motion.div>
           </div>
