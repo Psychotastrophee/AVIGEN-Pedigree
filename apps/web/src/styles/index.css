@@ -676,6 +676,86 @@ strong {
   text-overflow: ellipsis;
   cursor: pointer;
 }
+/* Two-way switch built from real radio buttons (directory "Parents" filter).
+   The highlight slides to the chosen side. */
+.seg-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.seg-field legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.segmented {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 42px;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.segmented::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  transition: transform 0.35s var(--ease-out, ease);
+}
+.segmented.is-second::before {
+  transform: translateX(100%);
+}
+.filters-panel .segmented label {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.segmented input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.segmented span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.filters-panel .segmented label:hover {
+  color: var(--ink);
+}
+.filters-panel .segmented label:has(input:checked) {
+  color: var(--accent-ink);
+}
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .segmented::before {
+    transition: none;
+  }
+}
 .stack-form {
   display: flex;
   flex-direction: column;

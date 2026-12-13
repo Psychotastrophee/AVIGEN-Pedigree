@@ -29,6 +29,7 @@ export default function Birds() {
       : (list ?? []);
   const country = searchParams.get('country') || '';
   const color = searchParams.get('color') || '';
+  const hasParents = searchParams.get('hasPedigree') === 'true';
   // Open the filter panel when the page is loaded with a filter already applied.
   const [filtersOpen, setFiltersOpen] = useState(() =>
     ['sex', 'country', 'color', 'hasPedigree'].some((k) => !!searchParams.get(k)),
@@ -135,16 +136,26 @@ export default function Birds() {
               ))}
             </select>
           </label>
-          <label>
-            Parents
-            <select
-              value={searchParams.get('hasPedigree') === 'true' ? 'true' : ''}
-              onChange={(e) => filter('hasPedigree', e.target.value)}
-            >
-              <option value="">Any</option>
-              <option value="true">Has recorded parent(s)</option>
-            </select>
-          </label>
+          <fieldset className="seg-field">
+            <legend>Parents</legend>
+            <div className={`segmented ${hasParents ? 'is-second' : ''}`}>
+              {[
+                ['', 'Any'],
+                ['true', 'With parents'],
+              ].map(([value, text]) => (
+                <label key={text}>
+                  <input
+                    type="radio"
+                    name="hasPedigree"
+                    value={value}
+                    checked={hasParents === (value === 'true')}
+                    onChange={() => filter('hasPedigree', value)}
+                  />
+                  <span>{text}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <button
             className="button button-ghost button-sm"
             onClick={() => {
