@@ -27,7 +27,7 @@ function Contact({ contact }: { contact: string | null }) {
 export default function Privacy() {
   const contact = usePrivacyContact();
   return (
-    <div className="page">
+    <div className="page privacy-page">
       <SectionHeader
         eyebrow="Privacy notice"
         title="How AVIGEN handles your data"
