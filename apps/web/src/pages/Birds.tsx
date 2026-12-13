@@ -17,6 +17,18 @@ export default function Birds() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [q, setQ] = useState(searchParams.get('q') || '');
   const [requesting, setRequesting] = useState(false);
+  const { data: options } = useQuery({
+    queryKey: ['bird-filters'],
+    queryFn: () => get<{ countries: string[]; colors: string[] }>('/birds/filters'),
+    staleTime: 10 * 60 * 1000,
+  });
+  /** The menu's choices, keeping a value from the address bar even if it is not listed. */
+  const choices = (list: string[] | undefined, current: string) =>
+    current && !list?.some((v) => v.toLowerCase() === current.toLowerCase())
+      ? [current, ...(list ?? [])]
+      : (list ?? []);
+  const country = searchParams.get('country') || '';
+  const color = searchParams.get('color') || '';
   // Open the filter panel when the page is loaded with a filter already applied.
   const [filtersOpen, setFiltersOpen] = useState(() =>
     ['sex', 'country', 'color', 'hasPedigree'].some((k) => !!searchParams.get(k)),
@@ -103,27 +115,35 @@ export default function Birds() {
           </label>
           <label>
             Country
-            <input
-              value={searchParams.get('country') || ''}
-              onChange={(e) => filter('country', e.target.value)}
-              placeholder="e.g. Belgium"
-            />
+            <select value={country} onChange={(e) => filter('country', e.target.value)}>
+              <option value="">All countries</option>
+              {choices(options?.countries, country).map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
           </label>
           <label>
             Colour
-            <input
-              value={searchParams.get('color') || ''}
-              onChange={(e) => filter('color', e.target.value)}
-              placeholder="e.g. Blue"
-            />
+            <select value={color} onChange={(e) => filter('color', e.target.value)}>
+              <option value="">All colours</option>
+              {choices(options?.colors, color).map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
           </label>
-          <label className="checkbox-label">
-            <input
-              type="checkbox"
-              checked={searchParams.get('hasPedigree') === 'true'}
-              onChange={(e) => filter('hasPedigree', e.target.checked ? 'true' : '')}
-            />{' '}
-            Has recorded parent(s)
+          <label>
+            Parents
+            <select
+              value={searchParams.get('hasPedigree') === 'true' ? 'true' : ''}
+              onChange={(e) => filter('hasPedigree', e.target.value)}
+            >
+              <option value="">Any</option>
+              <option value="true">Has recorded parent(s)</option>
+            </select>
           </label>
           <button
             className="button button-ghost button-sm"

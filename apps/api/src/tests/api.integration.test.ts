@@ -31,4 +31,51 @@ describe.skipIf(!testDatabase)('REST API integration (isolated database)', () =>
       .send({ name: 'x', email: 'invalid', password: 'bad' });
     expect(response.status).toBe(400);
   });
+  it('lists filter choices from public birds only, once each', async () => {
+    const tag = `filters-${Date.now()}`;
+    const species = await prisma.species.create({
+      data: { name: `${tag} species`, scientificName: `${tag} sp.` },
+    });
+    const base = { speciesId: species.id, name: tag };
+    try {
+      await prisma.bird.createMany({
+        data: [
+          {
+            ...base,
+            ringNumber: `${tag}-1`,
+            country: 'Zedland',
+            color: 'Zed blue',
+            visibility: 'PUBLIC',
+            verificationStatus: 'VERIFIED',
+          },
+          {
+            ...base,
+            ringNumber: `${tag}-2`,
+            country: ' zedland ',
+            color: 'Zed blue',
+            visibility: 'PUBLIC',
+            verificationStatus: 'VERIFIED',
+          },
+          {
+            ...base,
+            ringNumber: `${tag}-3`,
+            country: 'Secretland',
+            color: 'Secret red',
+            visibility: 'PRIVATE',
+            verificationStatus: 'PENDING',
+          },
+        ],
+      });
+      const response = await supertest(app).get('/api/birds/filters');
+      expect(response.status).toBe(200);
+      const zed = response.body.countries.filter((c: string) => c.toLowerCase() === 'zedland');
+      expect(zed).toHaveLength(1);
+      expect(response.body.colors).toContain('Zed blue');
+      expect(response.body.countries).not.toContain('Secretland');
+      expect(response.body.colors).not.toContain('Secret red');
+    } finally {
+      await prisma.bird.deleteMany({ where: { speciesId: species.id } });
+      await prisma.species.delete({ where: { id: species.id } });
+    }
+  });
 });

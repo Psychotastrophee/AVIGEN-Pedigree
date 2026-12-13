@@ -188,6 +188,31 @@ router.get(
     });
   }),
 );
+/** Countries and colours recorded on public birds, for the directory's filter menus. */
+router.get(
+  '/filters',
+  route(async (_req, res) => {
+    const distinctValues = async (field: 'country' | 'color') => {
+      const rows = await prisma.bird.findMany({
+        where: { ...publicWhere, [field]: { not: null } },
+        distinct: [field],
+        select: { [field]: true },
+      });
+      // Same value written with different case or spacing is listed once.
+      const seen = new Map<string, string>();
+      for (const row of rows) {
+        const value = String((row as Record<string, unknown>)[field] ?? '').trim();
+        if (value && !seen.has(value.toLowerCase())) seen.set(value.toLowerCase(), value);
+      }
+      return [...seen.values()].sort((a, b) => a.localeCompare(b));
+    };
+    const [countries, colors] = await Promise.all([
+      distinctValues('country'),
+      distinctValues('color'),
+    ]);
+    res.json({ countries, colors });
+  }),
+);
 router.get(
   '/mine',
   requireUser,

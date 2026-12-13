@@ -657,6 +657,25 @@ strong {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
+/* Every dropdown gets the same chevron, inset from the right edge and centred
+   vertically, instead of the browser's own arrow pressed against the border. */
+.form-field select,
+.sim-parent select,
+.stack-form select,
+.filters-panel select,
+.admin-filter-bar select,
+.compact-label select,
+.sim-bird-lookup select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a857b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
 .stack-form {
   display: flex;
   flex-direction: column;
@@ -791,7 +810,7 @@ strong {
 }
 .filters-panel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   align-items: end;
   gap: 14px;
   margin-bottom: 16px;
