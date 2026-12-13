@@ -281,6 +281,10 @@ Sample photos of pigeons come from Wikimedia Commons under free licences. They a
 
 **More documentation:** [Architecture & API](docs/ARCHITECTURE_AND_API.md) · [Genetics engine](docs/GENETICS.md) · [Seed data provenance](docs/SEED_PROVENANCE.md)
 
+## 📄 Licence
+
+The code is released under the [MIT License](LICENSE). The sample photos keep their own Wikimedia Commons licences (see [/credits](https://avigenpedigree.vercel.app/credits)), and the pedigree records are source-derived data, not part of the MIT grant.
+
 ---
 
 <div align="center">
