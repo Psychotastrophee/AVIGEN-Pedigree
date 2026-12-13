@@ -1,21 +1,19 @@
 # AVIGEN: Avian Genetics & Pedigree Platform
 
-### 🌐 Live site: **[avigen-six.vercel.app](https://avigen-six.vercel.app)**
+### 🌐 Live site: **[avigenpedigree.vercel.app](https://avigenpedigree.vercel.app)**
 
 AVIGEN is a web platform for racing-pigeon breeders. It has a public directory of birds with multi-generation pedigree trees, a genetics calculator for pairings, a private workspace where breeders manage their own loft, an AI assistant, and a staff portal where submissions are reviewed before they become public.
 
 Everything runs online. The website, API, database and uploaded photos are all hosted, so nothing needs to be installed to use it.
 
-| Open                | Link                                     |
-| ------------------- | ---------------------------------------- |
-| Home                | https://avigen-six.vercel.app            |
-| Bird directory      | https://avigen-six.vercel.app/birds      |
-| Genetics calculator | https://avigen-six.vercel.app/simulator  |
-| Genetics guide      | https://avigen-six.vercel.app/genetics   |
-| Create an account   | https://avigen-six.vercel.app/register   |
-| API health check    | https://avigen-six.vercel.app/api/health |
-
-A full written report of the project covers its history, architecture, every module and tool, and the security measures. It is at [docs/AVIGEN_Project_Report.docx](docs/AVIGEN_Project_Report.docx).
+| Open                | Link                                         |
+| ------------------- | -------------------------------------------- |
+| Home                | https://avigenpedigree.vercel.app            |
+| Bird directory      | https://avigenpedigree.vercel.app/birds      |
+| Genetics calculator | https://avigenpedigree.vercel.app/simulator  |
+| Genetics guide      | https://avigenpedigree.vercel.app/genetics   |
+| Create an account   | https://avigenpedigree.vercel.app/register   |
+| API health check    | https://avigenpedigree.vercel.app/api/health |
 
 ---
 
@@ -63,13 +61,13 @@ api/index.mjs     Vercel entry point that runs the Express API as a serverless f
 prisma/           Database schema, migrations and seed script
 scripts/          Maintenance scripts (including the SQLite to Postgres copy)
 data/             Source pedigree PDF, design reference and transcribed records
-docs/             Project report, architecture, API, genetics and data-source notes
+docs/             Architecture, API, genetics and data-source notes
 vercel.json       Build settings, URL routing, security headers and the cron job
 ```
 
 ## Security
 
-Security was built into every layer. Section 7 of the [project report](docs/AVIGEN_Project_Report.docx) explains each measure in detail. In short:
+Security was built into every layer. In short:
 
 - **Passwords** are stored as salted scrypt hashes and compared in constant time. Weak and common passwords are refused.
 - **Sessions** use random tokens that are stored only as hashes, in cookies marked `HttpOnly`, `SameSite=Lax` and `Secure`. Members can see their signed-in devices and sign them out.
@@ -157,11 +155,10 @@ Genetics references:
 - OMIA, [Recessive red in pigeons](https://omia.org/OMIA002190/8932/)
 - [Scientific study of pigeon pigmentation genes](https://pmc.ncbi.nlm.nih.gov/articles/PMC3990261/) (PubMed Central)
 
-Sample photos of pigeons come from Wikimedia Commons under free licences. They are labelled as samples, and their credits are listed at [/credits](https://avigen-six.vercel.app/credits).
+Sample photos of pigeons come from Wikimedia Commons under free licences. They are labelled as samples, and their credits are listed at [/credits](https://avigenpedigree.vercel.app/credits).
 
 ## More documentation
 
-- [docs/AVIGEN_Project_Report.docx](docs/AVIGEN_Project_Report.docx): the full project report
 - [docs/ARCHITECTURE_AND_API.md](docs/ARCHITECTURE_AND_API.md): architecture and API endpoints
 - [docs/GENETICS.md](docs/GENETICS.md): how the genetics engine works, with test cases
 - [docs/SEED_PROVENANCE.md](docs/SEED_PROVENANCE.md): where the starter data came from
