@@ -19,3 +19,6 @@ prisma/*.sqlite-*
 
 .vercel
 .env*
+
+# Project report (kept locally, not in the repository)
+docs/*.docx
