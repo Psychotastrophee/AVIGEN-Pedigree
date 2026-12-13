@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import rateLimit from 'express-rate-limit';
 import { route, HttpError } from '../lib/http.js';
+import { counters } from '../lib/counters.js';
+import { sharedLimit } from '../lib/security.js';
 import { assistantConfig } from '../assistant/config.js';
 import { AssistantError, type StreamEvent } from '../assistant/chat.js';
 import { anthropicErrorMessage, runAnthropic } from '../assistant/anthropic.js';
@@ -34,12 +35,10 @@ const chatInput = z.object({
     }),
 });
 
-const chatLimit = rateLimit({
+const chatLimit = sharedLimit('assistant', {
   windowMs: 10 * 60 * 1000,
   limit: 30,
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: { error: 'You are sending messages very quickly. Please wait a few minutes.' },
+  message: 'You are sending messages very quickly. Please wait a few minutes.',
 });
 
 /**
@@ -48,14 +47,17 @@ const chatLimit = rateLimit({
  * alone don't stop many addresses working together. ASSISTANT_DAILY_LIMIT
  * overrides the default; 0 means no ceiling.
  */
-const usage = { day: '', count: 0 };
-export function takeDailySlot() {
+export async function takeDailySlot() {
   const configured = Number(process.env.ASSISTANT_DAILY_LIMIT ?? 500);
   const limit = Number.isFinite(configured) && configured >= 0 ? configured : 500;
+  if (limit === 0) return true;
+  // One shared counter per UTC day, kept a little longer than the day itself.
   const today = new Date().toISOString().slice(0, 10);
-  if (usage.day !== today) Object.assign(usage, { day: today, count: 0 });
-  if (limit > 0 && usage.count >= limit) return false;
-  usage.count += 1;
+  const { hits } = await counters().hit(`assistant-day:${today}`, 26 * 60 * 60 * 1000);
+  if (hits > limit) {
+    await counters().undo(`assistant-day:${today}`);
+    return false;
+  }
   return true;
 }
 
@@ -74,7 +76,7 @@ router.post(
     if (!config) throw new HttpError(503, 'The assistant is not set up on this server yet.');
     const { messages: visible } = chatInput.parse(req.body);
     const viewer = req.authUser;
-    if (!takeDailySlot())
+    if (!(await takeDailySlot()))
       throw new HttpError(
         429,
         'The assistant has answered as many questions as it can today. Please try again tomorrow.',

@@ -22,3 +22,7 @@ prisma/*.sqlite-*
 
 # Project report (kept locally, not in the repository)
 docs/*.docx
+
+# The scanned source pedigrees contain breeders' names, phone numbers, emails and
+# addresses. They stay on the maintainer's computer and are never published.
+data/sources/*.pdf

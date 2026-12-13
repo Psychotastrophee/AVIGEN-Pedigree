@@ -6,6 +6,7 @@ import { route, HttpError } from '../lib/http.js';
 import { requireUser } from '../lib/auth.js';
 import { ImageMetadataError, stripImageMetadata } from '../lib/imageMetadata.js';
 import { deleteFiles, putFile, sendFile } from '../lib/storage.js';
+import { assertStorageRoom } from '../lib/quotas.js';
 
 const MAX_PHOTOS_PER_BIRD = 24;
 /**
@@ -87,6 +88,10 @@ router.post(
         throw new HttpError(400, 'One or more photos could not be read. Try saving them again.');
       throw err;
     }
+    await assertStorageRoom(
+      bird.ownerId,
+      cleaned.reduce((n, b) => n + b.length, 0),
+    );
     const created = [];
     for (const [i, f] of files.entries()) {
       const key = randomUUID() + extension(f.mimetype);

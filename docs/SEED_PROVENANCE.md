@@ -1,6 +1,6 @@
 # Source data and verification policy
 
-- Original source: `data/sources/INFO_COMBINED.pdf`, 11 scanned pages supplied by the user.
+- Original source: `INFO_COMBINED.pdf`, 11 scanned pages supplied by the project owner. The scans include breeders' names, phone numbers, email and postal addresses, so the file is kept privately (in `data/sources/`, which Git ignores) and is not part of the public repository. Records cite it by file name and page.
 - Curated import: `data/sample-data/pedigree-transcriptions.json`; each record has a source `page` and internal seed key. It is **not** a claim of independent historical verification.
 - Seeded identities are linked using source-local `key` values and stable database IDs (`seed-<key>`), with source IDs preserved on rerun.
 - Visible annotations (`color`, `loft`, `country`, `notes`) are only included where apparent in pedigree boxes. **No genotype was inferred from phenotype.**

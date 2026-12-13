@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import supertest from 'supertest';
 // These tests are opt-in to avoid writing into a developer's normal database.
-// Create a SEPARATE migrated SQLite test database and export TEST_DATABASE_URL (file:./avigen-test.db) before running.
+// Create a SEPARATE migrated Postgres test database and export TEST_DATABASE_URL before running.
 const testDatabase = process.env.TEST_DATABASE_URL;
 describe.skipIf(!testDatabase)('REST API integration (isolated database)', () => {
   let app: typeof import('../app.js').default;
@@ -10,6 +10,8 @@ describe.skipIf(!testDatabase)('REST API integration (isolated database)', () =>
     process.env.DATABASE_URL = testDatabase;
     app = (await import('../app.js')).default;
     prisma = (await import('../lib/db.js')).prisma;
+    // Rate-limit counters persist in the database; start each run with a clean slate.
+    await prisma.rateLimitCounter.deleteMany();
   });
   afterAll(async () => {
     if (prisma) await prisma.$disconnect();

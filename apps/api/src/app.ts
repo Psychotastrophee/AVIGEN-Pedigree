@@ -3,10 +3,12 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { attachUser } from './lib/auth.js';
 import { apiLimit, configureProxy, noStore, sameOriginWrites, writeLimit } from './lib/security.js';
 import { errorHandler, HttpError } from './lib/http.js';
 import { prisma } from './lib/db.js';
+import { removeExpiredCounters } from './lib/counters.js';
 import auth from './routes/auth.js';
 import birds from './routes/birds.js';
 import collections from './routes/collections.js';
@@ -21,8 +23,16 @@ const app = express();
 app.disable('x-powered-by');
 configureProxy(app);
 app.use(helmet());
-const origin = process.env.WEB_ORIGIN || 'http://localhost:5173';
-app.use(cors({ origin, credentials: true }));
+/**
+ * The website's address when it is served from somewhere other than the API
+ * (local development: Vite on :5173). In production the site and the API share
+ * one address, so no cross-origin access is granted unless WEB_ORIGIN says so:
+ * a missing setting fails closed instead of trusting a development address.
+ */
+const origin =
+  process.env.WEB_ORIGIN?.trim() ||
+  (process.env.NODE_ENV === 'production' ? undefined : 'http://localhost:5173');
+if (origin) app.use(cors({ origin, credentials: true }));
 // Every write must come from the site itself (cross-site request forgery guard).
 app.use(sameOriginWrites(origin));
 app.use('/api', apiLimit, writeLimit, noStore);
@@ -34,12 +44,18 @@ app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'avigen-api'
 app.get('/api/cron/sessions', async (req, res, next) => {
   try {
     const secret = process.env.CRON_SECRET;
-    if (!secret || req.get('authorization') !== `Bearer ${secret}`)
+    // Compare digests in constant time, so response timing reveals nothing about the secret.
+    const digest = (s: string) => createHash('sha256').update(s).digest();
+    if (
+      !secret ||
+      !timingSafeEqual(digest(req.get('authorization') ?? ''), digest(`Bearer ${secret}`))
+    )
       throw new HttpError(401, 'Not allowed.');
     const { count } = await prisma.session.deleteMany({
       where: { expiresAt: { lte: new Date() } },
     });
-    res.json({ ok: true, removed: count });
+    const counters = await removeExpiredCounters();
+    res.json({ ok: true, removed: count, counters });
   } catch (e) {
     next(e);
   }

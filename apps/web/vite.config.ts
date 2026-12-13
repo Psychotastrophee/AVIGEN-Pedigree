@@ -48,7 +48,9 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), cspPlugin],
     server: {
-      host: '0.0.0.0',
+      // Only this computer can open the dev server. To try the site on a phone on
+      // the same network, run `npm run dev:web -- --host` while you need it.
+      host: 'localhost',
       port: 5173,
       strictPort: true,
       // Same-origin proxy avoids CORS and "localhost points to the wrong device" problems.

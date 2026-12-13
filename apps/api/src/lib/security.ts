@@ -1,6 +1,7 @@
 import type { Express, NextFunction, Request, Response } from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { type Options } from 'express-rate-limit';
 import { HttpError } from './http.js';
+import { counters, SharedStore } from './counters.js';
 
 /**
  * Cross-cutting protections. Each one is small; together they cover request
@@ -21,7 +22,31 @@ export function configureProxy(app: Express) {
 
 const limitMessage = (text: string) => ({ error: text });
 
-/** A ceiling on all API traffic per address, so one client cannot flood the server. */
+/**
+ * A per-address limit whose counts live in the shared counters (see counters.ts),
+ * so every server instance enforces the same total. `name` keeps each limit's
+ * counts separate.
+ */
+export function sharedLimit(
+  name: string,
+  options: Pick<Options, 'windowMs' | 'limit'> &
+    Partial<Pick<Options, 'skip'>> & { message: string },
+) {
+  return rateLimit({
+    ...options,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: limitMessage(options.message),
+    store: new SharedStore(`rl:${name}`),
+  });
+}
+
+/**
+ * A coarse ceiling on all API traffic per address, so one client cannot flood a
+ * server instance. Kept in memory on purpose: it covers every request, including
+ * each photo, and a database write per request would slow the whole site. The
+ * limits that protect accounts, writes and costs below are shared.
+ */
 export const apiLimit = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 1500,
@@ -31,13 +56,11 @@ export const apiLimit = rateLimit({
 });
 
 /** A lower ceiling on anything that writes, uploads or calls the AI. */
-export const writeLimit = rateLimit({
+export const writeLimit = sharedLimit('write', {
   windowMs: 15 * 60 * 1000,
   limit: 300,
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
   skip: (req) => req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS',
-  message: limitMessage('Too many changes from this connection. Please wait a few minutes.'),
+  message: 'Too many changes from this connection. Please wait a few minutes.',
 });
 
 const UNSAFE = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
@@ -48,7 +71,7 @@ const UNSAFE = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
  * Requests without either header (curl, server-to-server) carry no cookies a
  * visitor didn't choose to send, so they are allowed.
  */
-export function sameOriginWrites(allowedOrigin: string) {
+export function sameOriginWrites(allowedOrigin?: string) {
   return (req: Request, _res: Response, next: NextFunction) => {
     if (!UNSAFE.has(req.method)) return next();
     const origin = req.get('Origin');
@@ -77,38 +100,32 @@ export function noStore(_req: Request, res: Response, next: NextFunction) {
 /**
  * Locks an account for a while after repeated wrong passwords, whatever
  * address the guesses come from (per-address limits alone don't stop a
- * spread-out attack). Kept in memory: a restart clears it, which is acceptable.
+ * spread-out attack). The count is kept in the shared counters, so it holds
+ * across server instances and restarts.
  */
 const FAIL_WINDOW = 15 * 60 * 1000;
 const MAX_FAILS = 8;
 const LOCK_FOR = 15 * 60 * 1000;
-const failures = new Map<string, { count: number; first: number; lockedUntil: number }>();
+const failKey = (account: string) => `fail:${account}`;
 
-export function assertNotLocked(account: string) {
-  const entry = failures.get(account);
-  if (!entry || entry.lockedUntil <= Date.now()) return;
-  const minutes = Math.ceil((entry.lockedUntil - Date.now()) / 60000);
+export async function assertNotLocked(account: string) {
+  const entry = await counters().get(failKey(account));
+  if (!entry || entry.hits < MAX_FAILS) return;
+  const minutes = Math.max(1, Math.ceil((entry.resetAt.getTime() - Date.now()) / 60000));
   throw new HttpError(
     429,
     `Too many wrong passwords for this account. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.`,
   );
 }
 
-export function recordFailure(account: string) {
-  const now = Date.now();
-  if (failures.size > 10000)
-    for (const [key, e] of failures)
-      if (e.lockedUntil <= now && now - e.first > FAIL_WINDOW) failures.delete(key);
-  const entry = failures.get(account);
-  if (!entry || now - entry.first > FAIL_WINDOW) {
-    failures.set(account, { count: 1, first: now, lockedUntil: 0 });
-    return;
-  }
-  entry.count += 1;
-  if (entry.count >= MAX_FAILS) entry.lockedUntil = now + LOCK_FOR;
+export async function recordFailure(account: string) {
+  const entry = await counters().hit(failKey(account), FAIL_WINDOW);
+  // The lock runs for LOCK_FOR from the failure that triggered it.
+  if (entry.hits === MAX_FAILS)
+    await counters().extend(failKey(account), new Date(Date.now() + LOCK_FOR));
 }
 
-export const clearFailures = (account: string) => failures.delete(account);
+export const clearFailures = (account: string) => counters().remove(failKey(account));
 
 /** Common passwords that pass a length check but are guessed first. */
 const COMMON = new Set([

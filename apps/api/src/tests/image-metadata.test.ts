@@ -68,6 +68,42 @@ describe('photo metadata removal', () => {
     if (vp8x >= 0) expect(clean[vp8x + 8] & 0x0c).toBe(0);
   });
 
+  it('drops chunks and markers it does not recognise, which could hide data', () => {
+    const hidden = Buffer.from('hidden-loft-address', 'latin1');
+    // PNG: a private chunk just before IEND (the last 12 bytes).
+    const png = fixture('photo-meta.png');
+    const pngChunk = Buffer.alloc(12 + hidden.length);
+    pngChunk.writeUInt32BE(hidden.length, 0);
+    pngChunk.write('prVt', 4, 'latin1');
+    hidden.copy(pngChunk, 8);
+    const pngIn = Buffer.concat([png.subarray(0, -12), pngChunk, png.subarray(-12)]);
+    const pngOut = stripImageMetadata(pngIn, 'image/png');
+    expect(pngOut.includes(hidden)).toBe(false);
+    expect(pngOut.subarray(-8, -4).toString('latin1')).toBe('IEND');
+    // WebP: an unknown chunk at the end of the container.
+    const webp = fixture('photo-meta.webp');
+    const webpChunk = Buffer.alloc(8 + hidden.length + (hidden.length % 2));
+    webpChunk.write('UNKN', 0, 'latin1');
+    webpChunk.writeUInt32LE(hidden.length, 4);
+    hidden.copy(webpChunk, 8);
+    const webpIn = Buffer.concat([webp, webpChunk]);
+    webpIn.writeUInt32LE(webpIn.length - 8, 4);
+    const webpOut = stripImageMetadata(webpIn, 'image/webp');
+    expect(webpOut.includes(hidden)).toBe(false);
+    expect(webpOut.readUInt32LE(4)).toBe(webpOut.length - 8);
+    // JPEG: an extension marker (0xFFF5) straight after the start of the image.
+    const jpeg = fixture('photo-exif.jpg');
+    const ext = Buffer.alloc(4 + hidden.length);
+    ext.writeUInt16BE(0xfff5, 0);
+    ext.writeUInt16BE(hidden.length + 2, 2);
+    hidden.copy(ext, 4);
+    const jpegOut = stripImageMetadata(
+      Buffer.concat([jpeg.subarray(0, 2), ext, jpeg.subarray(2)]),
+      'image/jpeg',
+    );
+    expect(jpegOut.includes(hidden)).toBe(false);
+  });
+
   it('rejects damaged files instead of storing them', () => {
     const jpeg = fixture('photo-exif.jpg');
     expect(() => stripImageMetadata(jpeg.subarray(0, 30), 'image/jpeg')).toThrow(

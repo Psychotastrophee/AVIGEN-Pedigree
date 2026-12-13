@@ -190,18 +190,19 @@ vercel.json       Build settings, URL routing, security headers and the cron job
 
 Security was built into every layer.
 
-| Area                  | Protection                                                                                                                             |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 🔑 Passwords          | Salted scrypt hashes compared in constant time. Weak and common passwords are refused.                                                 |
-| 🍪 Sessions           | Random tokens stored only as hashes, in `HttpOnly`, `SameSite=Lax`, `Secure` cookies. Members can see their devices and sign them out. |
-| 🚦 Brute force        | Rate limits on sign-in, writes and the assistant, plus a 15-minute account lock after 8 wrong passwords.                               |
-| 🧱 Forged requests    | Changes are refused unless they come from the site itself (`Origin` and `Sec-Fetch-Site` checks).                                      |
-| 👮 Access control     | Every staff endpoint checks the administrator role on the server. Private birds and owner details are never shown to others.           |
-| 🧾 Input & uploads    | Every request is validated with Zod. Photos are checked by their real contents, and GPS and camera metadata are removed.               |
-| 🌐 Browser protection | Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and HTTPS everywhere.                            |
-| 🤖 AI assistant       | Read-only tools limited to what the visitor can already see, a cap on lookups per answer, daily usage limits and safe link rendering.  |
-| 📜 Accountability     | Every staff action is written to an audit log.                                                                                         |
-| 🗝️ Secrets            | The database password, AI key and cron secret live in Vercel's encrypted environment variables and are never committed.                |
+| Area                  | Protection                                                                                                                                                                         |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🔑 Passwords          | Salted scrypt hashes compared in constant time. Weak and common passwords are refused.                                                                                             |
+| 🍪 Sessions           | Random tokens stored only as hashes, in `HttpOnly`, `SameSite=Lax`, `Secure` cookies. Members can see their devices and sign them out.                                             |
+| 🚦 Brute force        | Rate limits on sign-in, writes and the assistant, plus a 15-minute account lock after 8 wrong passwords. Counters live in the database, so they hold across every server instance. |
+| 📦 Abuse limits       | Per-member and site-wide photo storage ceilings, and caps on how many birds, collections, pairs and saved simulations one account keeps.                                           |
+| 🧱 Forged requests    | Changes are refused unless they come from the site itself (`Origin` and `Sec-Fetch-Site` checks), and no other website may read the API.                                           |
+| 👮 Access control     | Every staff endpoint checks the administrator role on the server. Private birds and owner details are never shown to others.                                                       |
+| 🧾 Input & uploads    | Every request is validated with Zod. Photos are checked by their real contents, and only the image data is kept: GPS, camera and any other metadata is removed.                    |
+| 🌐 Browser protection | Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and HTTPS everywhere.                                                                        |
+| 🤖 AI assistant       | Read-only tools limited to what the visitor can already see, a cap on lookups per answer, daily usage limits and safe link rendering.                                              |
+| 📜 Accountability     | Every staff action is written to an audit log.                                                                                                                                     |
+| 🗝️ Secrets            | The database password, AI key and cron secret live in Vercel's encrypted environment variables and are never committed.                                                            |
 
 ## 💻 Run it yourself
 
@@ -275,7 +276,7 @@ Environment variables in Vercel: `DATABASE_URL` and `DATABASE_URL_UNPOOLED` (add
 
 ## 📚 Data sources and accuracy
 
-The starter birds were transcribed by hand from a scanned pedigree collection (`data/sources/INFO_COMBINED.pdf`), and each bird links back to the page it came from. These are source-derived records, not an official registry. Seeded birds have no assumed genotypes, and uncertain entries are kept private for staff review. See [docs/SEED_PROVENANCE.md](docs/SEED_PROVENANCE.md).
+The starter birds were transcribed by hand from a scanned pedigree collection, and each bird cites the page it came from. The scans themselves are not in this repository, because they contain breeders' personal contact details. These are source-derived records, not an official registry. Seeded birds have no assumed genotypes, and uncertain entries are kept private for staff review. See [docs/SEED_PROVENANCE.md](docs/SEED_PROVENANCE.md).
 
 **Genetics references:** University of Utah, [Pigeon genetics](https://learn.genetics.utah.edu/content/pigeons/) · OMIA, [Recessive red in pigeons](https://omia.org/OMIA002190/8932/) · [Scientific study of pigeon pigmentation genes](https://pmc.ncbi.nlm.nih.gov/articles/PMC3990261/) (PubMed Central)
 

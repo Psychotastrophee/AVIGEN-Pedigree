@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import supertest from 'supertest';
-// Opt-in, like api.integration.test.ts: point TEST_DATABASE_URL at a SEPARATE migrated SQLite database.
+// Opt-in, like api.integration.test.ts: point TEST_DATABASE_URL at a SEPARATE migrated Postgres database.
 // The tests create their own accounts and requests there and never touch the normal database.
 const testDatabase = process.env.TEST_DATABASE_URL;
 describe.skipIf(!testDatabase)('Bird requests and assistant (isolated database)', () => {
@@ -16,6 +16,8 @@ describe.skipIf(!testDatabase)('Bird requests and assistant (isolated database)'
     process.env.ASSISTANT_ENABLED = 'false';
     app = (await import('../app.js')).default;
     prisma = (await import('../lib/db.js')).prisma;
+    // Rate-limit counters persist in the database; start each run with a clean slate.
+    await prisma.rateLimitCounter.deleteMany();
 
     breeder = supertest.agent(app);
     const b = await breeder

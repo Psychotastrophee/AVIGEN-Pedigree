@@ -118,8 +118,10 @@ function stripJpeg(data: Buffer): Buffer {
       continue;
     }
     const isApp = marker >= 0xe0 && marker <= 0xef;
+    // JPEG extension markers (0xF0–0xFD) carry no image data a viewer needs, but can hide data.
+    const isExtension = marker >= 0xf0 && marker <= 0xfd;
     const keep =
-      !isApp && marker !== 0xfe // tables, frame headers… (not comments)
+      !isApp && !isExtension && marker !== 0xfe // tables, frame headers… (not comments)
         ? true
         : marker === 0xe0 // JFIF
           ? true
@@ -141,8 +143,31 @@ function stripJpeg(data: Buffer): Buffer {
 // ---------------------------------------------------------------- PNG
 
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-/** Text, time and EXIF chunks; everything else (pixels, palette, colour) stays. */
-const PNG_DROP = new Set(['eXIf', 'tEXt', 'zTXt', 'iTXt', 'tIME']);
+/**
+ * Chunks needed to show the picture: header, palette, pixels, transparency,
+ * colour information and animation frames. Everything else (EXIF, text,
+ * timestamps, and private chunks a program may have added) is dropped.
+ */
+const PNG_KEEP = new Set([
+  'IHDR',
+  'PLTE',
+  'IDAT',
+  'IEND',
+  'tRNS',
+  'cHRM',
+  'gAMA',
+  'iCCP',
+  'sBIT',
+  'sRGB',
+  'cICP',
+  'mDCV',
+  'cLLI',
+  'bKGD',
+  'pHYs',
+  'acTL',
+  'fcTL',
+  'fdAT',
+]);
 
 function stripPng(data: Buffer): Buffer {
   if (!data.subarray(0, 8).equals(PNG_SIGNATURE)) throw new ImageMetadataError('Not a PNG file.');
@@ -155,7 +180,7 @@ function stripPng(data: Buffer): Buffer {
     const type = data.toString('latin1', pos + 4, pos + 8);
     const end = pos + 12 + length;
     if (end > data.length) throw new ImageMetadataError('Malformed PNG chunk.');
-    if (!PNG_DROP.has(type)) kept.push(data.subarray(pos, end));
+    if (PNG_KEEP.has(type)) kept.push(data.subarray(pos, end));
     pos = end;
     if (type === 'IEND') {
       ended = true;
@@ -167,6 +192,8 @@ function stripPng(data: Buffer): Buffer {
 }
 
 // ---------------------------------------------------------------- WebP
+
+const WEBP_KEEP = new Set(['VP8 ', 'VP8L', 'VP8X', 'ALPH', 'ANIM', 'ANMF', 'ICCP']);
 
 function stripWebp(data: Buffer): Buffer {
   if (
@@ -183,7 +210,8 @@ function stripWebp(data: Buffer): Buffer {
     const size = data.readUInt32LE(pos + 4);
     const end = pos + 8 + size + (size % 2); // chunks are padded to an even length
     if (pos + 8 + size > data.length) throw new ImageMetadataError('Malformed WebP chunk.');
-    if (type !== 'EXIF' && type !== 'XMP ') {
+    // Only the chunks needed to show the picture; EXIF, XMP and anything unknown is dropped.
+    if (WEBP_KEEP.has(type)) {
       const chunk = Buffer.from(data.subarray(pos, Math.min(end, data.length)));
       // The extended header flags which optional chunks exist; clear EXIF (0x08) and XMP (0x04).
       if (type === 'VP8X' && size >= 1) chunk[8] &= ~(0x08 | 0x04);

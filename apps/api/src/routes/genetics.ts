@@ -4,6 +4,7 @@ import { prisma } from '../lib/db.js';
 import { route, HttpError } from '../lib/http.js';
 import { simulate } from '../genetics/engine.js';
 import { requireUser } from '../lib/auth.js';
+import { assertBelow, RECORD_LIMITS } from '../lib/quotas.js';
 const router = Router();
 router.get(
   '/rules',
@@ -30,7 +31,12 @@ router.post(
     const rule = await prisma.geneticRule.findUnique({ where: { ruleKey: data.ruleKey } });
     if (!rule || !rule.enabled) throw new HttpError(404, 'Inheritance rule not available.');
     const result = simulate(data.ruleKey, data.sireGenotype, data.damGenotype);
-    if (data.save && req.authUser)
+    if (data.save && req.authUser) {
+      assertBelow(
+        await prisma.simulation.count({ where: { ownerId: req.authUser.id } }),
+        RECORD_LIMITS.simulations,
+        'saved predictions',
+      );
       await prisma.simulation.create({
         data: {
           ownerId: req.authUser.id,
@@ -40,6 +46,7 @@ router.post(
           resultJson: JSON.parse(JSON.stringify(result)),
         },
       });
+    }
     res.json(result);
   }),
 );
