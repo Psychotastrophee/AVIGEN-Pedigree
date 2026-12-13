@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '../lib/db.js';
 import { requireUser } from '../lib/auth.js';
 import { route, HttpError } from '../lib/http.js';
+import { assertBelow, RECORD_LIMITS } from '../lib/quotas.js';
 const router = Router();
 router.use(requireUser);
 router.get(
@@ -33,6 +34,11 @@ router.post(
       .parse(req.body);
     if (data.sireId === data.damId)
       throw new HttpError(400, 'Sire and dam must be different birds.');
+    assertBelow(
+      await prisma.breedingPair.count({ where: { ownerId: req.authUser!.id } }),
+      RECORD_LIMITS.breedingPairs,
+      'breeding pairs',
+    );
     const birds = await prisma.bird.findMany({ where: { id: { in: [data.sireId, data.damId] } } });
     if (birds.length !== 2) throw new HttpError(400, 'Both birds must exist.');
     for (const b of birds) {

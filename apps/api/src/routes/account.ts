@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import multer from 'multer';
-import rateLimit from 'express-rate-limit';
 import { randomUUID } from 'node:crypto';
 import { prisma } from '../lib/db.js';
 import { route, HttpError } from '../lib/http.js';
@@ -12,9 +11,16 @@ import {
   requireUser,
   verifyPassword,
 } from '../lib/auth.js';
-import { assertStrongPassword } from '../lib/security.js';
+import {
+  assertNotLocked,
+  assertStrongPassword,
+  clearFailures,
+  recordFailure,
+  sharedLimit,
+} from '../lib/security.js';
 import { ImageMetadataError, stripImageMetadata } from '../lib/imageMetadata.js';
 import { deleteFiles, putFile, sendFile } from '../lib/storage.js';
+import { assertStorageRoom } from '../lib/quotas.js';
 
 /**
  * The signed-in person's own account: profile, photo, email, password,
@@ -42,13 +48,25 @@ const upload = multer({
 });
 
 // Password-protected changes get the same brute-force limit as signing in.
-const sensitive = rateLimit({
+const sensitive = sharedLimit('account', {
   windowMs: 15 * 60 * 1000,
   limit: 15,
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: { error: 'Too many attempts. Try again later.' },
+  message: 'Too many attempts. Try again later.',
 });
+
+/**
+ * Checks the account's own password before a sensitive change. Wrong guesses
+ * count towards the same lockout as signing in, so a stolen session can't be
+ * used to guess the password here instead.
+ */
+async function confirmPassword(user: { email: string; passwordHash: string }, password: string) {
+  await assertNotLocked(user.email);
+  if (!(await verifyPassword(password, user.passwordHash))) {
+    await recordFailure(user.email);
+    throw new HttpError(401, 'Your current password is not correct.');
+  }
+  await clearFailures(user.email);
+}
 
 const optionalText = (max: number) =>
   z
@@ -148,6 +166,7 @@ router.put(
       throw err;
     }
     const current = await me(req.authUser!.id);
+    await assertStorageRoom(current.id, clean.length);
     const name = randomUUID() + type.ext;
     await putFile(name, file.mimetype, clean);
     const user = await prisma.user.update({
@@ -187,15 +206,15 @@ router.patch(
       })
       .parse(req.body);
     const current = await me(req.authUser!.id);
-    if (!(await verifyPassword(data.password, current.passwordHash)))
-      throw new HttpError(401, 'Your current password is not correct.');
+    await confirmPassword(current, data.password);
     if (data.email === current.email) throw new HttpError(400, 'That is already your email.');
     if (await prisma.user.findUnique({ where: { email: data.email } }))
       throw new HttpError(409, 'Another account already uses that email.');
-    const user = await prisma.user.update({
-      where: { id: current.id },
-      data: { email: data.email },
-    });
+    const [user] = await prisma.$transaction([
+      prisma.user.update({ where: { id: current.id }, data: { email: data.email } }),
+      // Like a password change, a new sign-in email signs out every other device.
+      prisma.session.deleteMany({ where: { userId: current.id, id: { not: req.sessionId } } }),
+    ]);
     res.json({ user: publicUser(user) });
   }),
 );
@@ -212,8 +231,7 @@ router.patch(
       .parse(req.body);
     const current = await me(req.authUser!.id);
     assertStrongPassword(data.newPassword, current.email);
-    if (!(await verifyPassword(data.currentPassword, current.passwordHash)))
-      throw new HttpError(401, 'Your current password is not correct.');
+    await confirmPassword(current, data.currentPassword);
     if (data.currentPassword === data.newPassword)
       throw new HttpError(400, 'Choose a password you have not used here.');
     await prisma.$transaction([
@@ -313,23 +331,30 @@ router.delete(
       .object({ password: z.string().min(1).max(160), confirm: z.literal('DELETE') })
       .parse(req.body);
     const current = await me(req.authUser!.id);
-    if (!(await verifyPassword(data.password, current.passwordHash)))
-      throw new HttpError(401, 'Your current password is not correct.');
+    await confirmPassword(current, data.password);
     if (current.role === 'ADMIN' && (await prisma.user.count({ where: { role: 'ADMIN' } })) <= 1)
       throw new HttpError(
         400,
         'You are the only administrator. Appoint another administrator before deleting this account.',
       );
+    // Published records stay in the public directory without an owner;
+    // anything private or unreviewed is removed with the account, photos included.
+    const removedBirds = {
+      ownerId: current.id,
+      NOT: { verificationStatus: 'VERIFIED' as const, visibility: 'PUBLIC' as const },
+    };
+    const photos = await prisma.birdImage.findMany({
+      where: { bird: removedBirds },
+      select: { fileName: true },
+    });
     await prisma.$transaction(async (tx) => {
       // Pairs (with their clutches) go first: they hold references to the birds.
       await tx.breedingPair.deleteMany({ where: { ownerId: current.id } });
-      // Published records stay in the public directory without an owner;
-      // anything private or unreviewed is removed with the account.
-      await tx.bird.deleteMany({
-        where: {
-          ownerId: current.id,
-          NOT: { verificationStatus: 'VERIFIED', visibility: 'PUBLIC' },
-        },
+      await tx.bird.deleteMany({ where: removedBirds });
+      // Requests stay for the team's records, but no longer say who sent them.
+      await tx.birdRequest.updateMany({
+        where: { userId: current.id },
+        data: { contactName: null, contactEmail: null },
       });
       await tx.auditLog.create({
         data: {
@@ -342,7 +367,7 @@ router.delete(
       });
       await tx.user.delete({ where: { id: current.id } });
     });
-    await removeAvatarFile(current.avatarFile);
+    await deleteFiles([current.avatarFile, ...photos.map((p) => p.fileName)]);
     await clearSession(req, res);
     res.json({ ok: true });
   }),

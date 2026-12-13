@@ -309,3 +309,13 @@ model BirdRequest {
   @@index([status,createdAt])
   @@index([userId])
 }
+
+// Shared hit counters for rate limits, account lockouts and the assistant's daily
+// ceiling. In the database (not in memory) so every serverless instance sees the
+// same totals; rows whose window has ended are removed by the daily cleanup job.
+model RateLimitCounter {
+  key String @id
+  hits Int
+  resetAt DateTime
+  @@index([resetAt])
+}

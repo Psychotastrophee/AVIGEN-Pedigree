@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
 import express from 'express';
 import multer from 'multer';
 import supertest from 'supertest';
@@ -12,6 +12,36 @@ import {
 import { errorHandler } from '../lib/http.js';
 import { redactBird } from '../routes/birds.js';
 import { takeDailySlot } from '../routes/assistant.js';
+import { memoryBackend, SharedStore, useCounterBackend } from '../lib/counters.js';
+
+// The counters normally live in the database; these unit tests use the same logic in memory.
+beforeAll(() => useCounterBackend(memoryBackend()));
+
+describe('shared counters', () => {
+  afterEach(() => vi.useRealTimers());
+
+  it('counts hits within a window and starts again once it ends', async () => {
+    vi.useFakeTimers();
+    const store = new SharedStore('test');
+    store.init({ windowMs: 60_000 } as never);
+    expect((await store.increment('1.2.3.4')).totalHits).toBe(1);
+    expect((await store.increment('1.2.3.4')).totalHits).toBe(2);
+    expect((await store.increment('5.6.7.8')).totalHits).toBe(1); // other addresses are separate
+    await store.decrement('1.2.3.4');
+    expect((await store.increment('1.2.3.4')).totalHits).toBe(2);
+    vi.advanceTimersByTime(60_001);
+    expect((await store.increment('1.2.3.4')).totalHits).toBe(1);
+  });
+
+  it('keeps separate limits apart', async () => {
+    const a = new SharedStore('a');
+    const b = new SharedStore('b');
+    a.init({ windowMs: 60_000 } as never);
+    b.init({ windowMs: 60_000 } as never);
+    await a.increment('same-key');
+    expect((await b.increment('same-key')).totalHits).toBe(1);
+  });
+});
 
 describe('password policy', () => {
   it('rejects short, common, repetitive and numeric passwords', () => {
@@ -34,23 +64,33 @@ describe('password policy', () => {
 describe('account lockout', () => {
   afterEach(() => vi.useRealTimers());
 
-  it('locks an account after eight wrong passwords and unlocks it later', () => {
+  it('locks an account after eight wrong passwords and unlocks it later', async () => {
     vi.useFakeTimers();
     const account = `lock-${Date.now()}@example.test`;
-    for (let i = 0; i < 7; i++) recordFailure(account);
-    expect(() => assertNotLocked(account)).not.toThrow();
-    recordFailure(account);
-    expect(() => assertNotLocked(account)).toThrow(/Too many wrong passwords/);
+    for (let i = 0; i < 7; i++) await recordFailure(account);
+    await expect(assertNotLocked(account)).resolves.toBeUndefined();
+    await recordFailure(account);
+    await expect(assertNotLocked(account)).rejects.toThrow(/Too many wrong passwords/);
     vi.advanceTimersByTime(15 * 60 * 1000 + 1000);
-    expect(() => assertNotLocked(account)).not.toThrow();
+    await expect(assertNotLocked(account)).resolves.toBeUndefined();
   });
 
-  it('forgets failures after a correct sign-in', () => {
+  it('keeps the lock for the full period after the last failure', async () => {
+    vi.useFakeTimers();
+    const account = `late-${Date.now()}@example.test`;
+    await recordFailure(account);
+    vi.advanceTimersByTime(14 * 60 * 1000); // near the end of the failure window
+    for (let i = 0; i < 7; i++) await recordFailure(account);
+    vi.advanceTimersByTime(5 * 60 * 1000); // the first failure's window has ended
+    await expect(assertNotLocked(account)).rejects.toThrow(/Too many wrong passwords/);
+  });
+
+  it('forgets failures after a correct sign-in', async () => {
     const account = `clear-${Date.now()}@example.test`;
-    for (let i = 0; i < 7; i++) recordFailure(account);
-    clearFailures(account);
-    recordFailure(account);
-    expect(() => assertNotLocked(account)).not.toThrow();
+    for (let i = 0; i < 7; i++) await recordFailure(account);
+    await clearFailures(account);
+    await recordFailure(account);
+    await expect(assertNotLocked(account)).resolves.toBeUndefined();
   });
 });
 
@@ -147,12 +187,15 @@ describe('assistant daily ceiling', () => {
     delete process.env.ASSISTANT_DAILY_LIMIT;
   });
 
-  it('stops answering once the daily limit is used up', () => {
+  it('stops answering once the daily limit is used up', async () => {
     process.env.ASSISTANT_DAILY_LIMIT = '1000000';
-    takeDailySlot(); // make sure today's counter exists
+    expect(await takeDailySlot()).toBe(true); // today's counter now holds 1
     process.env.ASSISTANT_DAILY_LIMIT = '0';
-    expect(takeDailySlot()).toBe(true); // 0 means unlimited
+    expect(await takeDailySlot()).toBe(true); // 0 means unlimited
     process.env.ASSISTANT_DAILY_LIMIT = '1';
-    expect(takeDailySlot()).toBe(false);
+    expect(await takeDailySlot()).toBe(false);
+    expect(await takeDailySlot()).toBe(false); // refusals don't use up anything
+    process.env.ASSISTANT_DAILY_LIMIT = '2';
+    expect(await takeDailySlot()).toBe(true);
   });
 });

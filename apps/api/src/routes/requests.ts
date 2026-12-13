@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import rateLimit from 'express-rate-limit';
 import { prisma } from '../lib/db.js';
 import { route, HttpError } from '../lib/http.js';
 import { requireUser } from '../lib/auth.js';
+import { sharedLimit } from '../lib/security.js';
 
 const router = Router();
 const MAX_REQUESTS_PER_DAY = 10;
@@ -93,12 +93,10 @@ export async function createBirdRequest(
   return { request, duplicate: false };
 }
 
-const submitLimit = rateLimit({
+const submitLimit = sharedLimit('requests', {
   windowMs: 60 * 60 * 1000,
   limit: 8,
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: { error: 'Too many requests from this connection. Please try again later.' },
+  message: 'Too many requests from this connection. Please try again later.',
 });
 
 router.post(

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import supertest from 'supertest';
 // Opt-in, like the other integration tests: point TEST_DATABASE_URL at a SEPARATE
-// migrated SQLite database. These tests create and delete their own accounts there.
+// migrated Postgres database. These tests create and delete their own accounts there.
 const testDatabase = process.env.TEST_DATABASE_URL;
 
 // A 1×1 PNG.
@@ -35,6 +35,8 @@ describe.skipIf(!testDatabase)('Profile management and admin access (isolated da
     process.env.ASSISTANT_ENABLED = 'false';
     app = (await import('../app.js')).default;
     prisma = (await import('../lib/db.js')).prisma;
+    // Rate-limit counters persist in the database; start each run with a clean slate.
+    await prisma.rateLimitCounter.deleteMany();
     ({ agent: client, id: clientId } = await register('client'));
     ({ agent: other } = await register('other'));
     const a = await register('admin');

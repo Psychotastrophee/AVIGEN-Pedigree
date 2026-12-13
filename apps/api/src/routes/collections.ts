@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '../lib/db.js';
 import { HttpError, route } from '../lib/http.js';
 import { requireUser } from '../lib/auth.js';
+import { assertBelow, RECORD_LIMITS } from '../lib/quotas.js';
 import { redactBird, safeBird } from './birds.js';
 const router = Router();
 router.use(requireUser);
@@ -39,6 +40,11 @@ router.post(
     const data = z
       .object({ name: z.string().min(2).max(90), description: z.string().max(1000).optional() })
       .parse(req.body);
+    assertBelow(
+      await prisma.collection.count({ where: { ownerId: req.authUser!.id } }),
+      RECORD_LIMITS.collections,
+      'collections',
+    );
     const collection = await prisma.collection.create({
       data: { ...data, ownerId: req.authUser!.id },
     });

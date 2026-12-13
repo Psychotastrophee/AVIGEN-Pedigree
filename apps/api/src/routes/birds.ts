@@ -5,6 +5,7 @@ import { prisma } from '../lib/db.js';
 import { route, HttpError, numberParam } from '../lib/http.js';
 import { requireUser } from '../lib/auth.js';
 import { deleteFiles } from '../lib/storage.js';
+import { assertBelow, RECORD_LIMITS } from '../lib/quotas.js';
 const router = Router();
 export const publicWhere = {
   visibility: 'PUBLIC' as const,
@@ -24,11 +25,12 @@ const detailInclude = {
   sources: true,
   owner: { select: { id: true, name: true } },
 } as const;
-export const editableBird = z.object({
+/** A bird's editable fields, without defaults (so a partial edit never resets anything). */
+const birdFields = z.object({
   name: z.string().trim().min(2).max(120),
   ringNumber: z.string().trim().min(1).max(100),
   ringAuthority: z.string().max(80).nullish(),
-  sex: z.nativeEnum(Sex).default('UNKNOWN'),
+  sex: z.nativeEnum(Sex),
   color: z.string().max(100).nullish(),
   pattern: z.string().max(100).nullish(),
   breed: z.string().max(100).nullish(),
@@ -44,6 +46,13 @@ export const editableBird = z.object({
   speciesId: z.string().min(1),
   aliases: z.array(z.string().trim().min(1).max(120)).max(20).optional(),
 });
+/** A new bird: sex may be left out and is then recorded as unknown. */
+export const editableBird = birdFields.extend({ sex: z.nativeEnum(Sex).default('UNKNOWN') });
+/**
+ * An edit: only the fields sent change. Built from the fields without defaults,
+ * because Zod applies a default even inside .partial(), which would reset them.
+ */
+export const birdEdit = birdFields.partial();
 export function safeBird(
   reqUser: Express.Request['authUser'],
   bird: { visibility: string; verificationStatus: string; ownerId: string | null },
@@ -264,6 +273,12 @@ router.post(
     await validateParentLinks(data, undefined, req.authUser);
     const { aliases, ...birdData } = data;
     const isAdmin = req.authUser!.role === 'ADMIN';
+    if (!isAdmin)
+      assertBelow(
+        await prisma.bird.count({ where: { ownerId: req.authUser!.id } }),
+        RECORD_LIMITS.birds,
+        'birds',
+      );
     const created = await prisma.bird.create({
       data: {
         ...birdData,
@@ -289,7 +304,7 @@ router.patch(
       (current.ownerId !== req.authUser!.id || current.verificationStatus === 'VERIFIED')
     )
       throw new HttpError(403, 'Published records can only be edited by administrators.');
-    const data = editableBird.partial().parse(req.body);
+    const data = birdEdit.parse(req.body);
     await validateParentLinks(
       { fatherId: data.fatherId ?? current.fatherId, motherId: data.motherId ?? current.motherId },
       current.id,

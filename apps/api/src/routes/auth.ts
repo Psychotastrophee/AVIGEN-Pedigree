@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import rateLimit from 'express-rate-limit';
 import { prisma } from '../lib/db.js';
 import { route, HttpError } from '../lib/http.js';
 import {
@@ -17,6 +16,7 @@ import {
   assertStrongPassword,
   clearFailures,
   recordFailure,
+  sharedLimit,
 } from '../lib/security.js';
 const router = Router();
 const schema = z.object({
@@ -27,12 +27,10 @@ const schema = z.object({
     .transform((x) => x.trim().toLowerCase()),
   password: z.string().min(10).max(160),
 });
-const limit = rateLimit({
+const limit = sharedLimit('auth', {
   windowMs: 15 * 60 * 1000,
   limit: 15,
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: { error: 'Too many attempts. Try again later.' },
+  message: 'Too many attempts. Try again later.',
 });
 router.post(
   '/register',
@@ -59,15 +57,15 @@ router.post(
   limit,
   route(async (req, res) => {
     const data = schema.extend({ password: z.string().min(1).max(160) }).parse(req.body);
-    assertNotLocked(data.email);
+    await assertNotLocked(data.email);
     const user = await prisma.user.findUnique({ where: { email: data.email } });
     // Always run the password check, so the response time doesn't reveal whether the email exists.
     const ok = await verifyPassword(data.password, user?.passwordHash ?? DUMMY_HASH);
     if (!user || !ok || user.role === 'ADMIN') {
-      recordFailure(data.email);
+      await recordFailure(data.email);
       throw new HttpError(401, 'Invalid public-account credentials.');
     }
-    clearFailures(data.email);
+    await clearFailures(data.email);
     await issueSession(req, res, user.id);
     res.json({ user: publicUser(user) });
   }),
@@ -77,14 +75,14 @@ router.post(
   limit,
   route(async (req, res) => {
     const data = schema.extend({ password: z.string().min(1).max(160) }).parse(req.body);
-    assertNotLocked(data.email);
+    await assertNotLocked(data.email);
     const user = await prisma.user.findUnique({ where: { email: data.email } });
     const ok = await verifyPassword(data.password, user?.passwordHash ?? DUMMY_HASH);
     if (!user || !ok || user.role !== 'ADMIN') {
-      recordFailure(data.email);
+      await recordFailure(data.email);
       throw new HttpError(401, 'Invalid administrator credentials.');
     }
-    clearFailures(data.email);
+    await clearFailures(data.email);
     await issueSession(req, res, user.id);
     res.json({ user: publicUser(user) });
   }),
