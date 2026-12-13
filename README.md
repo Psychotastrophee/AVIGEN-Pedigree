@@ -209,8 +209,8 @@ Security was built into every layer.
 **You need:** Node.js 20.19 or newer (22 LTS recommended), npm 10+, and a PostgreSQL database. A free [Neon](https://neon.tech) database works well.
 
 ```powershell
-git clone https://github.com/Psychotastrophee/avigen-pedigree.git
-cd avigen-pedigree
+git clone https://github.com/Psychotastrophee/AVIGEN-Pedigree.git
+cd AVIGEN-Pedigree
 
 Copy-Item .env.example .env     # on macOS/Linux: cp .env.example .env
 # Edit .env: set DATABASE_URL and DATABASE_URL_UNPOOLED to your Postgres database,
