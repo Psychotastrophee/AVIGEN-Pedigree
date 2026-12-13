@@ -79,6 +79,15 @@ app.get('/api/cron/sessions', async (req, res, next) => {
     next(e);
   }
 });
+/**
+ * Where privacy requests go, shown on the privacy notice. Kept in an environment
+ * variable (PRIVACY_CONTACT_EMAIL) rather than in the code, so the address is not
+ * committed to the public repository and can change without a code change.
+ */
+app.get('/api/privacy', (_req, res) => {
+  const contact = process.env.PRIVACY_CONTACT_EMAIL?.trim() ?? '';
+  res.json({ contact: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : null });
+});
 app.get('/api/meta', async (_req, res, next) => {
   try {
     res.json({ species: await prisma.species.findMany({ include: { breeds: true } }) });

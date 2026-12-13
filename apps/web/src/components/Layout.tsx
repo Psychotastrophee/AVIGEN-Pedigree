@@ -228,6 +228,7 @@ export default function Layout() {
               </Link>
             ))}
             <Link to="/credits">Photo credits</Link>
+            <Link to="/privacy">Privacy</Link>
           </nav>
           <small>© {new Date().getFullYear()} AVIGEN</small>
         </div>

@@ -15,6 +15,7 @@ import AdminGate from './components/AdminGate';
 import Account from './pages/Account';
 import GeneticsGuide from './pages/GeneticsGuide';
 import Credits from './pages/Credits';
+import Privacy from './pages/Privacy';
 import RootErrorBoundary from './components/RootErrorBoundary';
 
 import '@fontsource-variable/plus-jakarta-sans';
@@ -51,6 +52,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                 <Route path="simulator" element={<Simulator />} />
                 <Route path="genetics" element={<GeneticsGuide />} />
                 <Route path="credits" element={<Credits />} />
+                <Route path="privacy" element={<Privacy />} />
                 <Route path="login" element={<Auth kind="login" />} />
                 <Route path="register" element={<Auth kind="register" />} />
                 <Route path="staff/sign-in" element={<Auth kind="staff" />} />

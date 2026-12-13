@@ -19,6 +19,23 @@ describe.skipIf(!testDatabase)('Shared limits, quotas and data removal (isolated
   const password = 'Integration-Test-2026!';
   const email = (who: string) => `sec-${who}-${stamp}@example.test`;
 
+  it('serves the privacy contact only when it is a valid address', async () => {
+    const before = process.env.PRIVACY_CONTACT_EMAIL;
+    try {
+      delete process.env.PRIVACY_CONTACT_EMAIL;
+      expect((await supertest(app).get('/api/privacy')).body).toEqual({ contact: null });
+      process.env.PRIVACY_CONTACT_EMAIL = 'not an address';
+      expect((await supertest(app).get('/api/privacy')).body).toEqual({ contact: null });
+      process.env.PRIVACY_CONTACT_EMAIL = ' privacy@example.test ';
+      expect((await supertest(app).get('/api/privacy')).body).toEqual({
+        contact: 'privacy@example.test',
+      });
+    } finally {
+      if (before === undefined) delete process.env.PRIVACY_CONTACT_EMAIL;
+      else process.env.PRIVACY_CONTACT_EMAIL = before;
+    }
+  });
+
   it('sends the strictest browser policy on API responses', async () => {
     const r = await supertest(app).get('/api/health');
     expect(r.headers['content-security-policy']).toBe(

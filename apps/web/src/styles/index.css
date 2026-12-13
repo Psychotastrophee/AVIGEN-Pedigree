@@ -2362,3 +2362,32 @@ a.parent-card:hover {
   outline: 2px solid var(--accent, currentColor);
   outline-offset: 1px;
 }
+
+/* Privacy notice */
+.privacy-article ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-left: 20px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.privacy-article code {
+  font-size: 13px;
+}
+.privacy-summary {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.sidebar-card h3 svg {
+  vertical-align: -3px;
+  margin-right: 4px;
+}
+.auth-privacy-note {
+  margin: 4px 0 0;
+  text-align: center;
+}

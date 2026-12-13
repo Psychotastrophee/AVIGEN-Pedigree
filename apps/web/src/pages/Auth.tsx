@@ -114,6 +114,12 @@ export default function Auth({ kind }: { kind: 'login' | 'register' | 'staff' })
             {busy ? 'Please wait…' : register ? 'Create account' : 'Sign in'}{' '}
             <ArrowRight size={16} />
           </button>
+          {register && (
+            <p className="muted small auth-privacy-note">
+              We keep your aviary private and never sell your data. See the{' '}
+              <Link to="/privacy">privacy notice</Link> for how we handle it.
+            </p>
+          )}
         </form>
         {!isStaff && (
           <div className="auth-switch">
