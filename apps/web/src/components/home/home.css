@@ -1153,15 +1153,44 @@
 .pt-cta {
   margin-top: 32px;
 }
+/* A ring of photos (PhotoRing.tsx). Every size is a fraction of the ring's width
+   (cqw = 1% of it), so the circle is identical on phones and desktops.
+   Geometry, for 8 photos 23cqw wide on a 36.5cqw radius:
+   - neighbours' centres are 2 × 36.5 × sin(22.5°) = 27.9cqw apart, so even an
+     enlarged photo (23 × 1.08 = 24.8cqw plus its 4px border) leaves a gap;
+   - the outer edge, 36.5 + 12.4cqw + 4px, stays inside the ring's 50cqw radius;
+   - the centre label (34 × 20cqw) stays inside the photos' inner edge. */
 .pt-cluster {
   position: relative;
-  /* Tall enough that floating discs and their shadows stay inside the fade mask. */
-  height: 560px;
-  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent);
-  mask-image: linear-gradient(to right, #000 72%, transparent);
+  width: min(100%, 540px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  container-type: inline-size;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pt-cluster.is-dragging {
+  cursor: grabbing;
+}
+.pt-cluster:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 .pt-item {
+  --size: 23cqw;
+  --turn: calc(var(--ring-angle, 0deg) + var(--slot, 0deg) - 90deg);
   position: absolute;
+  top: calc(50% - var(--size) / 2);
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  /* Out to the rim, then turned back so every photo stays upright. */
+  transform: rotate(var(--turn)) translateX(36.5cqw) rotate(calc(-1 * var(--turn)));
+  will-change: transform;
 }
 .pt-float {
   position: relative;
@@ -1173,40 +1202,61 @@
   height: 100%;
   box-shadow:
     0 0 0 4px #fff,
-    0 26px 44px -18px rgb(22 22 21 / 0.38);
+    0 14px 26px -14px rgb(22 22 21 / 0.4);
 }
-.pt-item.is-faded .disc {
-  filter: grayscale(0.55);
+.pt-item.is-active .pt-float .disc {
+  box-shadow:
+    0 0 0 4px var(--accent),
+    0 14px 26px -14px rgb(22 22 21 / 0.4);
 }
-.pt-caption {
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  padding: 3px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--ink-2);
-  transform: translateX(-50%);
+.pt-float img {
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 .pt-core {
   position: absolute;
-  top: 44%;
-  left: 52%;
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  border-radius: 20px;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  width: 34cqw;
+  height: 20cqw;
+  margin: auto;
+  padding: 0 2.5cqw;
+  border-radius: 6cqw;
   background: #fff;
   box-shadow:
     inset 0 -2px 0 rgb(0 0 0 / 0.04),
     0 24px 40px -16px rgb(22 22 21 / 0.32);
   color: var(--accent);
+  pointer-events: none;
+}
+.pt-core-icon {
+  width: clamp(18px, 6cqw, 28px);
+  height: clamp(18px, 6cqw, 28px);
+}
+.pt-core-label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(12px, 3.6cqw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  /* Long names wrap onto a second line instead of being cut off. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+/* On the smallest rings the centre is too short for the icon and two lines. */
+@container (max-width: 300px) {
+  .pt-core-icon {
+    display: none;
+  }
 }
 
 /* ---------- FAQ ---------- */
@@ -1365,29 +1415,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .bn-record-side {
-    display: none;
-  }
-  /* Phones: the scattered cluster becomes a tidy wrapping group, so photos
-     never overlap each other or run off the screen. */
-  .pt-cluster {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px 16px;
-    height: auto;
-    padding: 6px 0 18px;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .pt-item {
-    position: relative;
-    top: auto !important;
-    left: auto !important;
-    width: 104px !important;
-    height: 104px !important;
-  }
-  .pt-item.is-faded,
-  .pt-core {
     display: none;
   }
   .cta-band {
