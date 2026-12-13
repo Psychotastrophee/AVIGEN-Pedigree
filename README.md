@@ -1,49 +1,165 @@
-# AVIGEN: Avian Genetics & Pedigree Platform
+<div align="center">
 
-### 🌐 Live site: **[avigenpedigree.vercel.app](https://avigenpedigree.vercel.app)**
+<a href="https://avigenpedigree.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png" />
+    <img src=".github/assets/banner-light.png" alt="AVIGEN: pigeon pedigrees you can trust, pairings you can predict" width="100%" />
+  </picture>
+</a>
 
-AVIGEN is a web platform for racing-pigeon breeders. It has a public directory of birds with multi-generation pedigree trees, a genetics calculator for pairings, a private workspace where breeders manage their own loft, an AI assistant, and a staff portal where submissions are reviewed before they become public.
+<h3>
+  <a href="https://avigenpedigree.vercel.app"><b>🌐 Open the live site → avigenpedigree.vercel.app</b></a>
+</h3>
 
-Everything runs online. The website, API, database and uploaded photos are all hosted, so nothing needs to be installed to use it.
+<p>
+  <a href="https://avigenpedigree.vercel.app"><img alt="Live on Vercel" src="https://img.shields.io/badge/live-avigenpedigree.vercel.app-FF5722?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+  <a href="https://avigenpedigree.vercel.app/api/health"><img alt="API status" src="https://img.shields.io/website?url=https%3A%2F%2Favigenpedigree.vercel.app%2Fapi%2Fhealth&style=for-the-badge&label=API&up_message=online&down_message=offline" /></a>
+</p>
 
-| Open                | Link                                         |
-| ------------------- | -------------------------------------------- |
-| Home                | https://avigenpedigree.vercel.app            |
-| Bird directory      | https://avigenpedigree.vercel.app/birds      |
-| Genetics calculator | https://avigenpedigree.vercel.app/simulator  |
-| Genetics guide      | https://avigenpedigree.vercel.app/genetics   |
-| Create an account   | https://avigenpedigree.vercel.app/register   |
-| API health check    | https://avigenpedigree.vercel.app/api/health |
+<p>
+  <img alt="React 18" src="https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8" />
+  <img alt="React Flow" src="https://img.shields.io/badge/React_Flow-FF0072?style=flat-square&logo=reactflow&logoColor=white" />
+  <img alt="Express" src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" />
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" />
+  <img alt="Prisma" src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white" />
+  <img alt="PostgreSQL on Neon" src="https://img.shields.io/badge/Postgres_·_Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" />
+</p>
+
+<p>
+  <a href="#-features">Features</a> ·
+  <a href="#-screenshots">Screenshots</a> ·
+  <a href="#-how-it-works">How it works</a> ·
+  <a href="#-security">Security</a> ·
+  <a href="#-run-it-yourself">Run it yourself</a> ·
+  <a href="#-deployment">Deployment</a>
+</p>
+
+</div>
 
 ---
 
-## Features
+**AVIGEN** is a web platform for racing-pigeon breeders. It has a public directory of birds with interactive multi-generation pedigree trees, a genetics lab that predicts what a pairing can produce, a private workspace for each breeder's loft, an AI assistant, and a staff portal where every submission is reviewed before it goes public.
 
-**For everyone**
+> [!TIP]
+> Everything runs in the cloud: the website, API, database and photos. Nothing needs to be installed to use it. Just open **[avigenpedigree.vercel.app](https://avigenpedigree.vercel.app)**.
 
-- **Bird directory:** search by name, ring number or alias. Each bird has a profile with its photos, race results, source citations and family.
-- **Pedigree tree:** an interactive tree of ancestors. Click **+** on a bird to show its parents, and click any bird to open its profile.
-- **Genetics calculator:** expected offspring ratios for recessive red and dilute, two well-documented pigeon colour genes. The calculator only gives odds when both parents' genotypes are known; otherwise it says so instead of guessing.
-- **Genetics guide:** a plain-language explanation of how these genes are inherited, with scientific references.
-- **Ask AVIGEN:** an AI assistant that answers questions about birds, pedigrees and pairings using only the records the visitor is allowed to see.
-- **Bird requests:** a visitor who can't find a bird can ask for it to be added.
-- **Light and dark mode.**
+<div align="center">
 
-**For registered breeders** (`/dashboard`)
+| 🏠 [Home](https://avigenpedigree.vercel.app) | 🐦 [Bird directory](https://avigenpedigree.vercel.app/birds) | 🧬 [Pairing lab](https://avigenpedigree.vercel.app/simulator) | 📖 [Genetics guide](https://avigenpedigree.vercel.app/genetics) | ✍️ [Create an account](https://avigenpedigree.vercel.app/register) |
+| :------------------------------------------: | :----------------------------------------------------------: | :-----------------------------------------------------------: | :-------------------------------------------------------------: | :----------------------------------------------------------------: |
 
-- A private inventory of birds, with photos, genotypes and notes.
-- Collections, breeding pairs and clutch records.
-- Saved genetics simulations.
-- Submitting a bird for publication in the public directory.
-- Profile settings: photo, loft details, password, signed-in devices, data download and account deletion.
+</div>
 
-**For staff** (`/admin`, administrators only)
+## ✨ Features
 
-- A review queue to approve or reject submitted birds.
-- Editing of published records, race results and source citations.
-- User roles, genetics rule switches, the bird-request inbox and an audit log of every staff action.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🌳 Pedigree explorer</h3>
+      An interactive family tree for every bird. Press <b>+</b> to reveal earlier generations, click any ancestor to open its profile, and switch between horizontal and vertical layouts.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🧬 Pairing lab</h3>
+      Expected offspring ratios for recessive red and dilute, two well-documented pigeon colour genes. Odds are only given when both parents' genotypes are known. Otherwise it says so instead of guessing.
+    </td>
+    <td width="33%" valign="top">
+      <h3>📊 Inbreeding analysis</h3>
+      The inbreeding coefficient (COI) by Wright's method, shared ancestors between the sire and dam, and how complete each generation of the pedigree is.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🔎 Bird directory</h3>
+      Search verified records by name, ring number or alias. Each profile has photos, race results, characteristics and the source page the record came from.
+    </td>
+    <td valign="top">
+      <h3>🤖 Ask AVIGEN</h3>
+      An AI assistant that answers questions about birds, pedigrees and pairings, using only the records the visitor is allowed to see.
+    </td>
+    <td valign="top">
+      <h3>🏡 Breeder workspace</h3>
+      A private loft inventory with photos, genotypes, collections, breeding pairs, clutch records and saved simulations. Birds can be submitted for publication.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>🛡️ Staff portal</h3>
+      Approve or reject submissions, edit records, race results and citations, manage roles and genetics rules, answer bird requests, and see an audit log of every action.
+    </td>
+    <td valign="top">
+      <h3>📮 Bird requests</h3>
+      Visitors who can't find a bird can ask for it to be added, from the directory or through the assistant, and follow its status.
+    </td>
+    <td valign="top">
+      <h3>🌗 Light &amp; dark, any screen</h3>
+      A theme switch that follows the device by default, responsive layouts for phones, and smooth motion that respects reduced-motion settings.
+    </td>
+  </tr>
+</table>
 
-## How it is built
+## 📸 Screenshots
+
+<p align="center"><b>Home</b></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/home-dark.jpg" />
+  <img src=".github/assets/screens/home-light.jpg" alt="AVIGEN home page" width="100%" />
+</picture>
+
+<p align="center"><b>Interactive pedigree tree</b></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/pedigree-dark.jpg" />
+  <img src=".github/assets/screens/pedigree-light.jpg" alt="Pedigree tree of Silver Stone with sire, dam and grandparents" width="100%" />
+</picture>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>Bird directory</b><br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/directory-dark.jpg" />
+        <img src=".github/assets/screens/directory-light.jpg" alt="Bird directory" width="100%" />
+      </picture>
+    </td>
+    <td width="50%" align="center">
+      <b>Pairing lab</b><br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/pairing-dark.jpg" />
+        <img src=".github/assets/screens/pairing-light.jpg" alt="Pairing lab" width="100%" />
+      </picture>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><b>On a phone</b></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/mobile-home-dark.jpg" />
+    <img src=".github/assets/screens/mobile-home-light.jpg" alt="Home page on a phone" width="260" />
+  </picture>
+  &nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screens/mobile-bird-dark.jpg" />
+    <img src=".github/assets/screens/mobile-bird-light.jpg" alt="Bird profile on a phone" width="260" />
+  </picture>
+</p>
+
+<p align="center"><sub>Screenshots switch between light and dark to match your GitHub theme.</sub></p>
+
+## 🧩 How it works
+
+```mermaid
+flowchart LR
+    U(["👤 Visitor's browser"]) -->|HTTPS| V["Vercel edge"]
+    V -->|"pages, scripts, images"| W["React website<br/>(static files)"]
+    V -->|"/api/*"| A["Express API<br/>(serverless function)"]
+    A -->|Prisma| D[("Neon Postgres<br/>records · sessions · photos")]
+    A -->|"read-only tools"| AI["AI provider"]
+    C["⏰ Daily cron"] -->|"cleans expired sessions"| A
+```
 
 | Part     | Technology                                                                                                       |
 | -------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -52,6 +168,9 @@ Everything runs online. The website, API, database and uploaded photos are all h
 | Database | PostgreSQL on [Neon](https://neon.tech), accessed through [Prisma](https://www.prisma.io)                        |
 | Hosting  | [Vercel](https://vercel.com): the website as static files, the API as a serverless function, a daily cleanup job |
 | AI       | Any OpenAI-compatible provider, or Claude, configured through environment variables                              |
+
+<details>
+<summary><b>📁 Project layout</b></summary>
 
 ```text
 apps/web/         React website
@@ -65,26 +184,31 @@ docs/             Architecture, API, genetics and data-source notes
 vercel.json       Build settings, URL routing, security headers and the cron job
 ```
 
-## Security
+</details>
 
-Security was built into every layer. In short:
+## 🔐 Security
 
-- **Passwords** are stored as salted scrypt hashes and compared in constant time. Weak and common passwords are refused.
-- **Sessions** use random tokens that are stored only as hashes, in cookies marked `HttpOnly`, `SameSite=Lax` and `Secure`. Members can see their signed-in devices and sign them out.
-- **Brute-force protection:** rate limits on sign-in, writes and the assistant, and a 15-minute account lock after 8 wrong passwords.
-- **Forged requests:** changes are refused unless they come from the site itself, checked with the `Origin` and `Sec-Fetch-Site` headers.
-- **Access control:** every staff endpoint checks the administrator role on the server. Private birds and owner details are never shown to other users, and the admin portal's code is only downloaded by administrators.
-- **Input and uploads:** every request is validated with Zod. Photos are checked by their actual file contents, not their name, and GPS and camera metadata are removed before storage.
-- **Browser protection:** a Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and HTTPS on every page.
-- **AI assistant:** read-only tools limited to what the visitor can already see, a cap on lookups per answer, daily usage limits, and safe rendering of links in replies.
-- **Accountability:** every staff action is written to an audit log.
-- **Secrets** such as the database password, AI key and cron secret live in Vercel's encrypted environment variables and are never committed.
+Security was built into every layer.
 
-## Run it on your own computer (optional)
+| Area                  | Protection                                                                                                                             |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 🔑 Passwords          | Salted scrypt hashes compared in constant time. Weak and common passwords are refused.                                                 |
+| 🍪 Sessions           | Random tokens stored only as hashes, in `HttpOnly`, `SameSite=Lax`, `Secure` cookies. Members can see their devices and sign them out. |
+| 🚦 Brute force        | Rate limits on sign-in, writes and the assistant, plus a 15-minute account lock after 8 wrong passwords.                               |
+| 🧱 Forged requests    | Changes are refused unless they come from the site itself (`Origin` and `Sec-Fetch-Site` checks).                                      |
+| 👮 Access control     | Every staff endpoint checks the administrator role on the server. Private birds and owner details are never shown to others.           |
+| 🧾 Input & uploads    | Every request is validated with Zod. Photos are checked by their real contents, and GPS and camera metadata are removed.               |
+| 🌐 Browser protection | Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and HTTPS everywhere.                            |
+| 🤖 AI assistant       | Read-only tools limited to what the visitor can already see, a cap on lookups per answer, daily usage limits and safe link rendering.  |
+| 📜 Accountability     | Every staff action is written to an audit log.                                                                                         |
+| 🗝️ Secrets            | The database password, AI key and cron secret live in Vercel's encrypted environment variables and are never committed.                |
 
-This is only needed if you want to change the code. The live site doesn't depend on your computer.
+## 💻 Run it yourself
 
-**Requirements:** Node.js 20.19 or newer (22 LTS recommended), npm 10+, and a PostgreSQL database. A free [Neon](https://neon.tech) database works well.
+> [!NOTE]
+> This is only needed to change the code. The live site doesn't depend on anyone's computer.
+
+**You need:** Node.js 20.19 or newer (22 LTS recommended), npm 10+, and a PostgreSQL database. A free [Neon](https://neon.tech) database works well.
 
 ```powershell
 git clone https://github.com/Psychotastrophee/avigen-project.git
@@ -102,9 +226,8 @@ npm run dev          # starts the website and the API together
 
 Then open http://localhost:5173. The API runs on http://localhost:4000/api/health, and staff sign in at http://localhost:5173/staff/sign-in.
 
-To work against the live database, run `vercel env pull .env.local` and copy the two `DATABASE_URL` values into `.env`. Changes you make locally will then appear on the live site.
-
-### Useful commands
+<details>
+<summary><b>🛠️ Useful commands</b></summary>
 
 | Command                  | What it does                                                |
 | ------------------------ | ----------------------------------------------------------- |
@@ -120,7 +243,10 @@ To work against the live database, run `vercel env pull .env.local` and copy the
 | `npm run db:copy-sqlite` | Copy an old local SQLite database into Postgres             |
 | `npm run admin:create`   | Create an administrator account                             |
 
-### AI assistant settings
+</details>
+
+<details>
+<summary><b>🤖 AI assistant settings</b></summary>
 
 The assistant stays hidden until a provider is configured. Set these in `.env` locally, or in the Vercel project's environment variables for the live site:
 
@@ -133,32 +259,36 @@ AI_FALLBACK_MODELS=...        # optional backups, used when a model's free quota
 
 For Claude, set `ANTHROPIC_API_KEY` instead. `ASSISTANT_ENABLED=false` switches the assistant off.
 
-## Deployment
+</details>
 
-The live site deploys automatically: every push to `main` makes Vercel build and publish a new version. Each build:
+## 🚀 Deployment
 
-1. installs dependencies with `npm ci`, which also generates the Prisma client;
-2. applies any new database migrations to Neon (`npm run db:migrate`);
-3. builds the website and API (`npm run build`).
+Every push to `main` makes Vercel build and publish a new version automatically:
+
+1. **Install:** `npm ci`, which also generates the Prisma client.
+2. **Migrate:** any new database migrations are applied to Neon (`npm run db:migrate`).
+3. **Build:** the website and API are compiled (`npm run build`).
 
 URLs starting with `/api/` go to the Express API, which runs as a serverless function. Every other URL is served by the React app. A daily job at 03:00 UTC deletes expired sessions.
 
-Environment variables set in Vercel: `DATABASE_URL` and `DATABASE_URL_UNPOOLED` (added by the Neon integration), `TRUST_PROXY=1`, `CRON_SECRET` and the `AI_*` assistant settings.
+Environment variables in Vercel: `DATABASE_URL` and `DATABASE_URL_UNPOOLED` (added by the Neon integration), `TRUST_PROXY=1`, `CRON_SECRET` and the `AI_*` assistant settings.
 
-## Data sources and accuracy
+## 📚 Data sources and accuracy
 
-The starter birds were transcribed by hand from a scanned pedigree collection (`data/sources/INFO_COMBINED.pdf`). Each bird links back to the page it came from. These are source-derived records, not an official registry. Seeded birds have no assumed genotypes, and uncertain entries are kept private for staff review. See [docs/SEED_PROVENANCE.md](docs/SEED_PROVENANCE.md).
+The starter birds were transcribed by hand from a scanned pedigree collection (`data/sources/INFO_COMBINED.pdf`), and each bird links back to the page it came from. These are source-derived records, not an official registry. Seeded birds have no assumed genotypes, and uncertain entries are kept private for staff review. See [docs/SEED_PROVENANCE.md](docs/SEED_PROVENANCE.md).
 
-Genetics references:
-
-- University of Utah, [Pigeon genetics](https://learn.genetics.utah.edu/content/pigeons/)
-- OMIA, [Recessive red in pigeons](https://omia.org/OMIA002190/8932/)
-- [Scientific study of pigeon pigmentation genes](https://pmc.ncbi.nlm.nih.gov/articles/PMC3990261/) (PubMed Central)
+**Genetics references:** University of Utah, [Pigeon genetics](https://learn.genetics.utah.edu/content/pigeons/) · OMIA, [Recessive red in pigeons](https://omia.org/OMIA002190/8932/) · [Scientific study of pigeon pigmentation genes](https://pmc.ncbi.nlm.nih.gov/articles/PMC3990261/) (PubMed Central)
 
 Sample photos of pigeons come from Wikimedia Commons under free licences. They are labelled as samples, and their credits are listed at [/credits](https://avigenpedigree.vercel.app/credits).
 
-## More documentation
+**More documentation:** [Architecture & API](docs/ARCHITECTURE_AND_API.md) · [Genetics engine](docs/GENETICS.md) · [Seed data provenance](docs/SEED_PROVENANCE.md)
 
-- [docs/ARCHITECTURE_AND_API.md](docs/ARCHITECTURE_AND_API.md): architecture and API endpoints
-- [docs/GENETICS.md](docs/GENETICS.md): how the genetics engine works, with test cases
-- [docs/SEED_PROVENANCE.md](docs/SEED_PROVENANCE.md): where the starter data came from
+---
+
+<div align="center">
+  <a href="https://avigenpedigree.vercel.app"><img src=".github/assets/logo.png" alt="AVIGEN logo" width="56" /></a>
+  <br />
+  <sub><b>AVIGEN</b> · Verified pigeon pedigrees and evidence-based breeding genetics</sub>
+  <br />
+  <sub><a href="https://avigenpedigree.vercel.app">avigenpedigree.vercel.app</a></sub>
+</div>

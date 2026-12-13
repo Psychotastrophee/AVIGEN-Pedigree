@@ -328,6 +328,7 @@
   color: var(--ink-3);
 }
 .pe-hint svg {
+  display: inline; /* the base styles make svg a block, which broke the sentence */
   vertical-align: -2px;
 }
 
