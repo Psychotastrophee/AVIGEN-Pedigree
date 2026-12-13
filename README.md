@@ -151,15 +151,12 @@
 
 ## 🧩 How it works
 
-```mermaid
-flowchart LR
-    U(["👤 Visitor's browser"]) -->|HTTPS| V["Vercel edge"]
-    V -->|"pages, scripts, images"| W["React website<br/>(static files)"]
-    V -->|"/api/*"| A["Express API<br/>(serverless function)"]
-    A -->|Prisma| D[("Neon Postgres<br/>records · sessions · photos")]
-    A -->|"read-only tools"| AI["AI provider"]
-    C["⏰ Daily cron"] -->|"cleans expired sessions"| A
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://avigenpedigree.vercel.app/readme/architecture-dark.png" />
+    <img src="https://avigenpedigree.vercel.app/readme/architecture-light.png" width="760" alt="How AVIGEN runs: the visitor's browser connects over HTTPS to the Vercel edge. The edge serves the React website's static files from its CDN and sends /api requests to the Express API, a serverless function. The API reads and writes Neon Postgres through Prisma over TLS, and gives the AI provider (Google Gemini) read-only lookup tools. A daily cron job at 03:00 UTC calls the API to clear old sessions." />
+  </picture>
+</p>
 
 | Part     | Technology                                                                                                       |
 | -------- | ---------------------------------------------------------------------------------------------------------------- |
