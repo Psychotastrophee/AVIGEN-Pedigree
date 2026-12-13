@@ -177,8 +177,10 @@ strong {
   max-width: 1120px;
   height: 60px;
   margin-top: 10px;
-  padding-left: 22px;
-  padding-right: 10px;
+  /* (60px pill - 2px border - 36px logo) / 2: the round logo and the round
+     buttons sit concentric with the pill's rounded ends. */
+  padding-left: 11px;
+  padding-right: 11px;
   border-color: rgb(229 225 216 / 0.9);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.8);
