@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { LockKeyhole, ArrowRight, Bird, ShieldCheck } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { post, type AuthUser } from '../lib/api';
+import { PasswordInput } from '../components/PasswordInput';
 export default function Auth({ kind }: { kind: 'login' | 'register' | 'staff' }) {
   const isStaff = kind === 'staff',
     register = kind === 'register';
@@ -96,8 +97,7 @@ export default function Auth({ kind }: { kind: 'login' | 'register' | 'staff' })
           </label>
           <label>
             Password
-            <input
-              type="password"
+            <PasswordInput
               autoComplete={register ? 'new-password' : 'current-password'}
               minLength={register ? 15 : 1}
               required

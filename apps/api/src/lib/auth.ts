@@ -23,9 +23,14 @@ export const publicUser = (u: User) => ({
   bio: u.bio,
   website: u.website,
 });
+/**
+ * Passwords are Unicode-normalised (NFKC) before hashing, so the same password typed
+ * on different keyboards or devices matches (NIST SP 800-63B).
+ */
+const normalise = (password: string) => password.normalize('NFKC');
 export async function passwordHash(password: string) {
   const salt = randomBytes(16).toString('hex');
-  const derived = (await derive(password, salt, 64)) as Buffer;
+  const derived = (await derive(normalise(password), salt, 64)) as Buffer;
   return `scrypt:${salt}:${derived.toString('hex')}`;
 }
 /**
@@ -36,8 +41,12 @@ export const DUMMY_HASH = `scrypt:${'0'.repeat(32)}:${'0'.repeat(128)}`;
 export async function verifyPassword(password: string, hash: string) {
   const [algorithm, salt, hex] = hash.split(':');
   if (algorithm !== 'scrypt' || !salt || !hex || hex.length !== 128) return false;
-  const guess = (await derive(password, salt, 64)) as Buffer;
-  return timingSafeEqual(guess, Buffer.from(hex, 'hex'));
+  const stored = Buffer.from(hex, 'hex');
+  const guess = (await derive(normalise(password), salt, 64)) as Buffer;
+  if (timingSafeEqual(guess, stored)) return true;
+  // Passwords set before normalisation was added were hashed as typed.
+  if (normalise(password) === password) return false;
+  return timingSafeEqual((await derive(password, salt, 64)) as Buffer, stored);
 }
 function sessionHash(raw: string) {
   return createHash('sha256').update(raw).digest('hex');

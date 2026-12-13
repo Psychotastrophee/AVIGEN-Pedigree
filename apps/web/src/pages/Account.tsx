@@ -34,6 +34,7 @@ import { Loading, SectionHeader } from '../components/Common';
 import TabIndicator from '../components/TabIndicator';
 import UserAvatar from '../components/UserAvatar';
 import AvatarEditor from '../components/AvatarEditor';
+import { PasswordInput } from '../components/PasswordInput';
 
 const TABS = [
   ['profile', 'Profile'],
@@ -466,8 +467,7 @@ function PasswordForm() {
       <input type="text" autoComplete="username" hidden readOnly value="" />
       <label>
         Current password
-        <input
-          type="password"
+        <PasswordInput
           required
           autoComplete="current-password"
           value={current}
@@ -477,8 +477,7 @@ function PasswordForm() {
       <div className="form-grid">
         <label>
           New password
-          <input
-            type="password"
+          <PasswordInput
             required
             minLength={15}
             maxLength={160}
@@ -499,8 +498,7 @@ function PasswordForm() {
         </label>
         <label>
           Repeat new password
-          <input
-            type="password"
+          <PasswordInput
             required
             autoComplete="new-password"
             value={confirm}
@@ -514,7 +512,7 @@ function PasswordForm() {
       <div className="form-actions">
         <button
           className="button button-dark"
-          disabled={busy || !current || next.length < 10 || mismatch}
+          disabled={busy || !current || next.length < 15 || mismatch}
         >
           {busy ? 'Changing…' : 'Change password'}
         </button>
@@ -663,8 +661,7 @@ function EmailForm({ user }: { user: AuthUser }) {
         </label>
         <label>
           Current password
-          <input
-            type="password"
+          <PasswordInput
             required
             autoComplete="current-password"
             value={password}
@@ -788,8 +785,7 @@ function DeleteAccount({ user }: { user: AuthUser }) {
           <div className="form-grid">
             <label>
               Current password
-              <input
-                type="password"
+              <PasswordInput
                 required
                 autoComplete="current-password"
                 value={password}

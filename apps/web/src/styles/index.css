@@ -2330,3 +2330,35 @@ a.parent-card:hover {
 .float-c {
   animation: float 8s ease-in-out -4s infinite;
 }
+
+/* Password field with a show/hide button */
+.password-field {
+  position: relative;
+  display: block;
+}
+.stack-form .password-field input {
+  padding-right: 44px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.password-toggle:hover {
+  color: var(--ink);
+}
+.password-toggle:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 1px;
+}

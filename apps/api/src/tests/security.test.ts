@@ -14,6 +14,7 @@ import { redactBird } from '../routes/birds.js';
 import { takeDailySlot } from '../routes/assistant.js';
 import { memoryBackend, SharedStore, useCounterBackend } from '../lib/counters.js';
 import { isBreached } from '../lib/breached.js';
+import { passwordHash, verifyPassword } from '../lib/auth.js';
 
 // The counters normally live in the database; these unit tests use the same logic in memory.
 beforeAll(() => useCounterBackend(memoryBackend()));
@@ -74,6 +75,14 @@ describe('password policy', () => {
       throw new Error('offline');
     }) as unknown as typeof fetch;
     expect(await isBreached('password', down)).toBe(false); // fails open
+  });
+
+  it('matches Unicode passwords however they were typed (NFKC)', async () => {
+    const composed = 'Caf\u00e9-au-lait-2026!'; // é as one character
+    const decomposed = 'Cafe\u0301-au-lait-2026!'; // e + combining accent
+    const hash = await passwordHash(composed);
+    expect(await verifyPassword(decomposed, hash)).toBe(true);
+    expect(await verifyPassword('Cafe-au-lait-2026!', hash)).toBe(false);
   });
 
   it('accepts a long, unpredictable password', () => {
